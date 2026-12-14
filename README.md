@@ -1,6 +1,6 @@
 # Mahjong Ways Hiburan
 
-Web test v1.14 untuk permainan Mahjong Ways versi hiburan/prank.
+Web test v1.15 untuk permainan Mahjong Ways versi hiburan/prank.
 
 > Mode hiburan — bukan uang asli. Tidak ada deposit sungguhan, withdraw, link judi, atau nama/logo provider asli. Semua tampilan dan aset digambar ulang dengan CSS/canvas.
 
@@ -23,7 +23,9 @@ State screenshot/test:
 ## Catatan performa
 
 - Ubin di-pre-render sekali menjadi sprite canvas.
-- Reel bergerak per kolom dengan `requestAnimationFrame`.
+- Reel bergerak per kolom dengan profil akselerasi, kecepatan stabil, deselerasi berurutan, dan settle kecil saat mendarat.
+- Cascade mempertahankan ubin yang tidak menang, lalu ubin baru jatuh dengan stagger dan easing gravitasi.
+- Sprite ubin dirender mendekati ukuran piksel layar dan DPR canvas dibatasi 1,75 agar repaint lebih ringan.
 - Tidak memakai `backdrop-filter`, `filter`, animasi `box-shadow`, atau `setInterval` saat gameplay.
 - Partikel koin memakai pool maksimal 24.
 - Tombol merespons pada `pointerdown`; hasil spin dihitung sebelum animasi.
