@@ -1,0 +1,1001 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#7d1608">
+<title>Mahjong Ways — Mode Hiburan</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#4a0d05;font-family:Arial,Helvetica,sans-serif;color:#fff;touch-action:manipulation;overscroll-behavior:none}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+button.pressed{transform:scale(.94)!important}
+#app{position:relative;width:100%;height:100dvh;max-width:520px;margin:0 auto;overflow:hidden;background:#7d1608}
+.screen{position:absolute;inset:0;display:none}
+.screen.on{display:flex;flex-direction:column}
+#lobby{background:radial-gradient(circle at 50% -10%,#c33b12 0,#7d1608 42%,#2b0703 100%);padding:calc(12px + env(safe-area-inset-top)) 14px calc(12px + env(safe-area-inset-bottom))}
+.lob-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.logo{font-size:25px;font-weight:900;letter-spacing:.5px;color:#ffe28a;text-shadow:0 2px 0 #7a2b00}
+.logo span{color:#fff}
+.lob-bal{background:rgba(0,0,0,.38);border:1px solid #d99a35;border-radius:999px;padding:8px 13px;font-weight:800;color:#ffe28a;min-width:132px;text-align:center}
+.lob-actions{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;margin:16px 0 12px}
+.lob-actions button{height:42px;border-radius:10px;font-weight:900;background:linear-gradient(#ffb52e,#e06a00);box-shadow:inset 0 1px 0 #fff3b0;color:#fff}
+.lob-actions button:nth-child(2){background:linear-gradient(#18b7a6,#08766d)}
+.lob-actions button:nth-child(3){background:linear-gradient(#8b3dff,#5b21b6)}
+.jackpot{text-align:center;background:rgba(0,0,0,.32);border:1px solid rgba(255,210,110,.55);border-radius:14px;padding:10px;margin-bottom:14px}
+.jackpot small{display:block;color:#ffd98a;font-weight:800;letter-spacing:2px}
+.jackpot b{font-size:25px;color:#fff2a8}
+.games{display:grid;grid-template-columns:1fr 1fr;gap:12px;overflow:hidden}
+.game-card{position:relative;height:190px;border-radius:16px;overflow:hidden;border:2px solid #e8b64c;background:linear-gradient(160deg,#b92b0d,#5c0f04);text-align:left;padding:0}
+.game-card canvas{position:absolute;inset:0;width:100%;height:100%}
+.game-card .gname{position:absolute;left:0;right:0;bottom:0;padding:26px 10px 9px;background:linear-gradient(transparent,rgba(0,0,0,.82));font-weight:900;font-size:17px}
+.game-card .hot{position:absolute;top:9px;left:9px;background:#d92323;border:1px solid #ffd166;border-radius:999px;padding:4px 8px;font-size:11px;font-weight:900}
+.mini-card{height:132px;border-radius:16px;border:1px solid rgba(255,205,105,.5);background:linear-gradient(155deg,#263b78,#101a3d);padding:14px;text-align:left;font-weight:900;font-size:18px}
+.mini-card small{display:block;margin-top:8px;color:#cbd8ff;font-weight:700}
+.lob-foot{margin-top:auto;text-align:center;color:#ffd9a0;font-size:12px;padding-top:12px}
+#game{background:#8f1d07}
+#game.fs{background:#3d2472}
+.ways{position:relative;height:34px;flex:0 0 34px;display:flex;align-items:center;justify-content:center;gap:12px;background:linear-gradient(#c93a0d,#8f1d07);color:#ffe9b0;font-weight:900;letter-spacing:3px;font-size:15px}
+#game.fs .ways{background:linear-gradient(#08766d,#075e63)}
+.ways i{width:11px;height:11px;border:2px solid #e8b64c;border-radius:50%;background:#7d1608}
+#game.fs .ways i{background:#075e63}
+.mult{height:39px;flex:0 0 39px;display:grid;grid-template-columns:repeat(4,1fr);background:linear-gradient(#19b8a6,#08766d);border-top:1px solid #7ff0df;border-bottom:2px solid #064f4a}
+#game.fs .mult{background:linear-gradient(#ff9b21,#e85d04);border-color:#ffd166}
+.mult span{display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:900;font-style:italic;color:rgba(0,45,45,.62)}
+.mult span.on{color:#fff200;font-size:27px;text-shadow:0 2px 0 #8a4b00}
+#boardWrap{position:relative;flex:1 1 auto;min-height:0;background:#a82a08}
+#game.fs #boardWrap{background:#4b2a86}
+#board{position:absolute;inset:0;width:100%;height:100%;display:block}
+.banner{height:39px;flex:0 0 39px;margin:5px 7px 6px;border:1px solid #ffb52e;border-radius:7px;background:linear-gradient(#d92323,#8f100d);display:flex;align-items:center;justify-content:center;padding:0 12px;text-align:center;font-size:15px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#game.fs .banner{background:linear-gradient(#ff9b21,#e85d04);border-color:#ffe28a}
+.values{height:39px;flex:0 0 39px;display:grid;grid-template-columns:1.25fr 1fr 1.1fr;gap:6px;padding:0 7px}
+.values button,.values div{background:rgba(45,12,3,.78);border:1px solid rgba(255,181,46,.45);border-radius:7px;display:flex;align-items:center;justify-content:center;gap:5px;font-size:15px;font-weight:900;color:#fff;min-width:0;white-space:nowrap}
+.values .coin{width:17px;height:17px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3a6,#f4b400 58%,#9a6200);color:#7a4a00;display:inline-flex;align-items:center;justify-content:center;font-size:11px;flex:0 0 auto}
+.controls{height:190px;flex:0 0 190px;background:linear-gradient(#a64b08,#6d2604);display:grid;grid-template-columns:1fr .82fr 1.25fr .82fr 1fr;align-items:center;gap:4px;padding:8px 12px calc(12px + env(safe-area-inset-bottom))}
+#game.fs .controls{display:none}
+.ctl{width:62px;height:62px;margin:auto;border:2px solid rgba(255,220,150,.55);border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:12px;font-weight:900;color:#ffe9b0;background:rgba(70,25,3,.28)}
+.ctl b{font-size:22px;line-height:1}
+.ctl.on{background:#08766d;color:#fff;border-color:#7ff0df}
+#spinBtn{width:96px;height:96px;margin:auto;border-radius:50%;border:4px solid #d99a35;background:radial-gradient(circle at 38% 30%,#55e6d2,#0aa696 55%,#06665f);display:flex;align-items:center;justify-content:center;font-size:43px;font-weight:900;color:#fff3a6;box-shadow:inset 0 3px 0 rgba(255,255,255,.55),inset 0 -8px 14px rgba(0,0,0,.25)}
+#spinBtn.autoing{font-size:34px;color:#fff200}
+.fs-panel{display:none;height:197px;flex:0 0 197px;background:linear-gradient(#0aa696,#06665f);padding:18px 18px calc(12px + env(safe-area-inset-bottom));position:relative}
+#game.fs .fs-panel{display:block}
+.fs-panel .sisa{font-size:31px;line-height:1.08;font-weight:900;font-style:italic;color:#ffe28a;text-shadow:0 2px 0 #7a4a00;max-width:72%}
+.fs-panel .fsnum{position:absolute;right:24px;top:22px;font-size:72px;font-weight:900;font-style:italic;color:#fff200;text-shadow:0 3px 0 #8a4b00}
+.fs-panel .values{position:absolute;left:0;right:0;bottom:calc(10px + env(safe-area-inset-bottom))}
+.overlay{position:absolute;inset:0;display:none;align-items:center;justify-content:center;z-index:30;background:rgba(20,4,0,.58);padding:18px}
+.overlay.on{display:flex}
+.sheet{width:100%;max-width:430px;max-height:92dvh;overflow:auto;background:linear-gradient(#3a1608,#1d0b04);border:2px solid #d99a35;border-radius:18px;padding:18px;box-shadow:0 18px 42px rgba(0,0,0,.5)}
+.sheet h2{margin:0 0 6px;color:#ffe28a;font-size:23px}
+.sheet p{color:#ffe6bd;line-height:1.45}
+.menu-list{display:grid;gap:9px;margin-top:14px}
+.menu-list button,.primary,.ghostbtn{min-height:48px;border-radius:11px;padding:11px 14px;font-weight:900;text-align:left;background:rgba(255,255,255,.08);border:1px solid rgba(255,210,110,.35)}
+.primary{background:linear-gradient(#ffb52e,#e06a00);text-align:center;color:#fff;border-color:#ffe28a}
+.ghostbtn{text-align:center}
+.row{display:flex;gap:10px}.row>*{flex:1}
+.small{font-size:12px;color:#ffd9a0;text-align:center}
+input{width:100%;height:52px;border-radius:11px;border:2px solid #d99a35;background:#fff8e6;color:#321505;font-size:21px;font-weight:900;text-align:center;outline:none}
+.quick{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin:11px 0}
+.quick button{height:38px;border-radius:9px;background:#08766d;font-weight:900}
+.kv{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.12);color:#ffe6bd}
+.kv b{color:#fff}
+.auto-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:16px 0}
+.auto-grid button{height:48px;border-radius:10px;background:#263b78;font-weight:900;border:1px solid #7fa2ff}
+.auto-grid button.on{background:#e06a00;border-color:#ffe28a}
+.pola-step{display:grid;grid-template-columns:34px 1fr 28px;gap:10px;align-items:center;padding:10px;border:1px solid rgba(255,210,110,.28);border-radius:12px;margin:8px 0;background:rgba(255,255,255,.05)}
+.pola-step .no{width:30px;height:30px;border-radius:50%;background:#6d2604;display:flex;align-items:center;justify-content:center;font-weight:900}
+.pola-step small{display:block;color:#ffd9a0;margin-top:2px}
+.pola-step.done{border-color:#2fae6b}.pola-step.done .ck{color:#55e69a}
+.pola-step.now{border-color:#ffb52e;background:rgba(224,106,0,.2)}.pola-step.now .ck{color:#ffe28a}
+#bigwin{position:absolute;inset:0;display:none;z-index:25;background:rgba(255,145,0,.18)}
+#bigwin.on{display:block}
+#bigCanvas{position:absolute;inset:0;width:100%;height:100%}
+#bigAmt{position:absolute;left:4%;right:4%;top:60.5%;text-align:center;font-size:clamp(38px,11vw,58px);font-weight:900;font-style:italic;color:#fff200;text-shadow:0 3px 0 #b85c00,0 6px 14px rgba(90,35,0,.55);white-space:nowrap}
+#fsIntro{position:absolute;inset:0;display:none;z-index:26;background:radial-gradient(circle at 50% 38%,#19b8a6 0,#075e63 48%,#2b145e 100%);align-items:center;justify-content:center;text-align:center;padding:24px}
+#fsIntro.on{display:flex}
+#fsIntro .dragon{font-size:92px;line-height:1;color:#ffe28a;text-shadow:0 5px 0 #8a4b00}
+#fsIntro h2{white-space:pre-line;font-size:34px;line-height:1.05;margin:12px 0;color:#fff}
+#fsIntro .count{font-size:76px;font-weight:900;color:#fff200;line-height:1}
+#fsIntro p{font-weight:800;color:#d9fff8;line-height:1.45}
+#toast{position:absolute;left:50%;top:16%;z-index:60;transform:translate(-50%,-12px);opacity:0;pointer-events:none;background:rgba(20,8,2,.92);border:1px solid #ffb52e;border-radius:999px;padding:10px 16px;font-weight:900;transition:opacity .16s,transform .16s;white-space:nowrap}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-height:760px){.controls{height:150px;flex-basis:150px}#spinBtn{width:82px;height:82px}.ctl{width:54px;height:54px}.fs-panel{height:172px;flex-basis:172px}.fs-panel .sisa{font-size:27px}.fs-panel .fsnum{font-size:60px}}
+</style>
+</head>
+<body>
+<div id="app">
+  <section id="lobby" class="screen on">
+    <div class="lob-top"><div class="logo">MAHJONG<span>88</span></div><button class="lob-bal" data-act="edit">Rp100.000,00</button></div>
+    <div class="lob-actions"><button data-act="deposit">DEPOSIT</button><button data-act="withdraw">WITHDRAW</button><button data-act="promo">PROMOSI</button></div>
+    <div class="jackpot"><small>PROGRESSIVE JACKPOT</small><b id="jackpot">Rp8.412.753.917</b></div>
+    <div class="games">
+      <button class="game-card" data-act="play"><canvas id="thumb" width="360" height="380"></canvas><span class="hot">HOT · GACOR</span><span class="gname">Mahjong Ways 2<br><small>RTP 98,7%</small></span></button>
+      <button class="mini-card" data-act="soon">Zeus Petir<small>Segera hadir</small></button>
+      <button class="mini-card" data-act="soon">Naga Emas<small>Segera hadir</small></button>
+      <button class="mini-card" data-act="soon">Permata Raja<small>Segera hadir</small></button>
+    </div>
+    <div class="lob-foot">Mode hiburan — bukan uang asli · v1.14 web test</div>
+  </section>
+  <section id="game" class="screen">
+    <div class="ways"><i></i><span>2000 CARA</span><i></i><button data-act="menu" aria-label="Menu" style="position:absolute;right:6px;top:2px;width:34px;height:30px;font-size:21px;font-weight:900;color:#ffe9b0">☰</button></div>
+    <div class="mult" id="mult"><span class="on">x1</span><span>x2</span><span>x3</span><span>x5</span></div>
+    <div id="boardWrap"><canvas id="board"></canvas></div>
+    <div class="banner" id="banner">MENANGKAN HINGGA 2000 CARA!</div>
+    <div class="values" id="values">
+      <button data-act="edit"><span class="coin">Rp</span><span id="saldoVal">Rp100.000,00</span></button>
+      <button data-act="bet"><span class="coin">◉</span><span id="betVal">Rp4.000,00</span></button>
+      <div><span class="coin">♛</span><span id="winVal">Rp0,00</span></div>
+    </div>
+    <div class="controls">
+      <button class="ctl" id="turboBtn" data-act="turbo"><b>ϟ</b><span>TURBO</span></button>
+      <button class="ctl" data-act="betdown"><b>−</b></button>
+      <button id="spinBtn" data-act="spin" aria-label="Spin">↻</button>
+      <button class="ctl" data-act="betup"><b>+</b></button>
+      <button class="ctl" id="autoBtn" data-act="auto"><b>▶</b><span>AUTO</span></button>
+    </div>
+    <div class="fs-panel">
+      <div class="sisa">SISA PUTARAN<br>GRATIS :</div><div class="fsnum" id="fsNum">15</div>
+      <div class="values">
+        <button data-act="edit"><span class="coin">Rp</span><span id="saldoFs">Rp100.000,00</span></button>
+        <button data-act="bet"><span class="coin">◉</span><span id="betFs">Rp4.000,00</span></button>
+        <div><span class="coin">♛</span><span id="winFs">Rp0,00</span></div>
+      </div>
+    </div>
+    <div id="bigwin"><canvas id="bigCanvas"></canvas><div id="bigAmt">0,00</div></div>
+    <div id="fsIntro"><div><div class="dragon">龍</div><h2 id="fsIntroTitle">PUTARAN GRATIS<br>YANG DIMENANGKAN</h2><div class="count" id="fsIntroCount">15</div><p>SEMUA SIMBOL DI ROL TENGAH BERPELAT EMAS!<br>SEMUA PENGALI AKAN DIGANDAKAN!</p><button class="primary" data-act="fsstart" style="min-width:190px">MULAI</button></div></div>
+  </section>
+  <div class="overlay" id="modal"><div class="sheet"><h2 id="modalTitle"></h2><p id="modalText"></p><div class="row" id="modalBtns"></div><p class="small">Mode hiburan — bukan uang asli. Tidak ada deposit sungguhan.</p></div></div>
+  <div class="overlay" id="menu"><div class="sheet"><h2>Menu</h2><div class="menu-list">
+    <button data-act="pola">POLA HARI INI</button><button data-act="edit">Edit Saldo</button><button data-act="session">Sesi Baru</button>
+    <button data-act="sound" id="soundBtn">Suara: Nyala</button><button data-act="lobby">Kembali ke Lobby</button><button data-act="close">Tutup</button>
+  </div><p class="small">Mode hiburan — bukan uang asli · v1.14</p></div></div>
+  <div class="overlay" id="pola"><div class="sheet"><h2>POLA HARI INI</h2><p id="polaDate"></p><div id="polaSteps"></div>
+    <div class="row"><button class="primary" data-act="polarun" id="polaRun">JALANKAN POLA</button><button class="ghostbtn" data-act="close">Tutup</button></div>
+    <p class="small">Pola mengatur tempo alur hiburan ini, bukan janji menang judi asli.</p></div></div>
+  <div class="overlay" id="edit"><div class="sheet"><h2>Edit Saldo</h2><input id="editInput" inputmode="numeric" autocomplete="off">
+    <div class="quick"><button data-quick="100000">100rb</button><button data-quick="500000">500rb</button><button data-quick="1000000">1jt</button><button data-quick="10000000">10jt</button><button data-quick="100000000">100jt</button></div>
+    <div class="row"><button class="primary" data-act="editsave">Oke</button><button class="ghostbtn" data-act="close">Batal</button></div>
+    <p class="small">Saldo bohongan untuk hiburan/prank.</p></div></div>
+  <div class="overlay" id="betpop"><div class="sheet"><h2>Pilihan Taruhan</h2>
+    <div class="kv"><span>Besaran Taruhan</span><b id="bpBase">Rp200,00</b></div><div class="kv"><span>Tingkatan Taruhan</span><b>10</b></div>
+    <div class="kv"><span>Taruhan Dasar</span><b>20</b></div><div class="kv"><span>Jumlah Taruhan</span><b id="bpTotal">Rp4.000,00</b></div>
+    <p id="bpFormula" style="text-align:center;font-weight:900"></p>
+    <div class="row"><button class="ghostbtn" data-act="betdown">−</button><button class="ghostbtn" data-act="betup">+</button><button class="ghostbtn" data-act="betmax">Taruhan Maks</button></div>
+    <div class="row" style="margin-top:10px"><button class="primary" data-act="close">Konfirmasi</button></div></div></div>
+  <div class="overlay" id="autopop"><div class="sheet"><h2>Putaran Otomatis</h2><div class="auto-grid" id="autoGrid">
+    <button data-auto="10">10</button><button data-auto="30">30</button><button data-auto="50">50</button><button data-auto="80">80</button><button data-auto="1000">1000</button></div>
+    <div class="row"><button class="primary" data-act="autostart">Mulai Putaran Otomatis</button><button class="ghostbtn" data-act="close">Batal</button></div></div></div>
+  <div id="toast"></div>
+</div>
+<script>
+'use strict';
+/*ENGINE_START*/
+// Mesin sesi Mahjong Ways (hiburan bohongan): murni, bisa disimulasikan di Node.
+function engRnd(a,b){return a+Math.random()*(b-a);}
+function engPick(a){return a[Math.floor(Math.random()*a.length)];}
+function nonRound(n){let v=Math.max(1,Math.floor(n));
+  if(v%1000===0)v+=Math.floor(engRnd(137,989));
+  else if(v%100===0)v+=Math.floor(engRnd(13,97));
+  else if(v%10===0)v+=Math.floor(engRnd(1,9));return v;}
+function makePlan(target,N,steep){
+  const w=[];for(let i=0;i<N;i++)w.push(engRnd(.45,1.05)+Math.pow(N===1?1:i/(N-1),2)*engRnd(steep,steep+0.9));
+  const sum=w.reduce((a,b)=>a+b,0);const plan=[];
+  for(let i=0;i<N-1;i++)plan.push(nonRound(target*w[i]/sum));
+  plan.push(nonRound(target-plan.reduce((a,b)=>a+b,0)));
+  const diff=target-plan.reduce((a,b)=>a+b,0);plan[N-1]+=diff;
+  if(plan[N-1]%10===0){plan[N-1]+=7;plan[N-2]-=7;}
+  return plan;
+}
+function newSession(){
+  return {phase:'awal',saldo:100000,spin:0,peak:100000,
+    jpAt:Math.floor(engRnd(10,15)), // spin 3 scatter pertama
+    fsLeft:0,fsTotal:0,fsDone:0,fsWin:0,fsMult:1,fsPlan:[],fsIdx:0,fsKind:'',fsRound:0,fsTarget:0,
+    loss6Net:0,loss6Target:nonRound(engRnd(285000,315000)),loss6Spins:0,
+    bangkitSpins:0,bangkitAt:Math.floor(engRnd(12,19)),retriggered:false,
+    retriggerAt:0,retriggerPrize:0,
+    lanjutSpins:0,lanjutAt:Math.floor(engRnd(10,16)),nextRound:3,
+    sessionWin:0,done:false};
+}
+const CASC=[1,2,3,5,8,10,15,25,50];
+// Skala kemenangan per ronde scatter (Rian 20:53): 1 tipis 100-300rb,
+// 2 naik 600-900rb, berikutnya bertahap, puncak MAXWIN kisaran 100jt.
+function fsTargetFor(round){
+  if(round===1)return nonRound(engRnd(112000,288000));
+  if(round===2)return nonRound(engRnd(618000,884000));
+  if(round===3)return nonRound(engRnd(1900000,3400000));
+  if(round===4)return nonRound(engRnd(11000000,24000000));
+  return nonRound(engRnd(86000000,118000000)); // ronde 5: puncak ~100jt
+}
+function startFs(st,round,spins){
+  // Aturan Rian 21:01: free spin 15x start otomatis; di dalam 15 itu
+  // PASTI dapat 3 scatter lagi (retrigger spin ke-6..11) hadiah langsung
+  // Rp150-300rb tidak bulat, +5 spin gratis.
+  st.phase='fs';st.fsRound=round;
+  st.fsKind=round===1?'tipis':(round===5?'puncak':'besar');
+  st.fsTotal=spins;st.fsLeft=spins;st.fsDone=0;st.fsWin=0;st.fsMult=1;st.fsIdx=0;
+  st.retriggered=false;
+  st.retriggerAt=Math.floor(engRnd(6,12)); // spin gratis ke-6..11
+  st.retriggerPrize=nonRound(engRnd(151000,298000));
+  st.fsTarget=fsTargetFor(round);
+  if(round===1){
+    // hadiah scatter = bagian utama total ronde pertama (tetap 100-300rb)
+    st.retriggerPrize=nonRound(Math.min(st.retriggerPrize,engRnd(152000,262000)));
+    st.fsTarget=nonRound(Math.min(296000,st.retriggerPrize+engRnd(14000,34000)));
+  }
+  // rencana 15+5 spin: ronde 1 total persis fsTarget (termasuk hadiah
+  // scatter); ronde >=2 hadiah scatter bonus langsung di luar target.
+  const alloc=round===1?st.fsTarget-st.retriggerPrize:st.fsTarget;
+  st.fsPlan=makePlan(Math.max(alloc,20000),spins+5,round===1?1.1:1.5);
+}
+function cascades(prize,bet){
+  if(prize<=0)return [];
+  const big=prize>=bet*30,mid=prize>=bet*8;
+  const n=big?Math.floor(engRnd(4,7)):mid?Math.floor(engRnd(3,5)):Math.floor(engRnd(1,4));
+  return CASC.slice(0,n);
+}
+// Satu spin. bet = taruhan dipilih pemain. Mengubah st, mengembalikan hasil.
+function nextOutcome(st,bet){
+  const r=Math.random();
+  st.spin++;
+  const out={prize:0,scatter:0,orbs:[],cascade:[],say:'',event:'',bet:bet,phase:st.phase};
+  function finish(){
+    if(st.phase!=='fs')st.saldo-=bet;
+    st.saldo+=out.prize;st.sessionWin+=out.prize;
+    if(st.saldo>st.peak)st.peak=st.saldo;
+    out.cascade=cascades(out.prize,bet);
+    out.saldo=st.saldo;out.phaseAfter=st.phase;
+    return out;
+  }
+  // --- FREE SPIN (JP tipis pertama & 15 spin gratis besar) ---
+  if(st.phase==='fs'){
+    out.fs=true;
+    st.fsDone++;st.fsLeft--;
+    if(r<.6){const m=engPick([2,3,5,8,10,15,25]);out.orbs=[m];st.fsMult+=m;}
+    if(st.fsRound>=3&&st.fsDone>8&&r<.35){const m=engPick([50,100,250]);out.orbs.push(m);st.fsMult+=m;}
+    out.prize=st.fsPlan[st.fsIdx++]||0;
+    out.scatter=Math.floor(engRnd(0,3)); // 3 scatter hanya saat retrigger
+    if(!st.retriggered&&st.fsDone>=st.retriggerAt){
+      // 3 scatter di dalam free spin: hadiah langsung 150-300rb + 5 spin
+      st.retriggered=true;st.fsLeft+=5;st.fsTotal+=5;
+      out.event='retrigger';out.scatter=3;
+      out.scatterPrize=st.retriggerPrize;
+      out.prize+=st.retriggerPrize;
+      out.orbs.push(engPick([10,25,50]));
+      out.say='TIGA SCATTER DI FREE SPIN! +'+fmtEng(st.retriggerPrize)+' +5 SPIN GRATIS, NAK!';
+    }else{
+      out.say=st.fsRound===1
+        ?engPick(['Tipis-tipis dulu, Nak, pemanasan.','Naik pelan-pelan… sabar ya.','Dikit-dikit jadi bukit emas!'])
+        :engPick(['Ubin emas runtuh terus, Nak!','Multiplier ngumpul nih!','Terus… terus… jangan berhenti!','Kakek lagi baik banget ini!']);
+    }
+    st.fsWin+=out.prize;
+    if(st.fsLeft===0){
+      const sisaAkhir=(st.fsRound===1?st.fsTarget:st.fsTarget+st.retriggerPrize)-st.fsWin;
+      if(sisaAkhir>0){out.prize+=sisaAkhir;st.fsWin+=sisaAkhir;}
+      if(st.fsRound===1){st.phase='naik6';out.event='jp1done';
+        // loss bet 6rb proporsional saldo hasil scatter pertama (maks ~300rb)
+        st.loss6Target=nonRound(Math.min(300000,Math.max(85000,(st.saldo+out.prize)*.62)));
+        out.say='Scatter pertama tipis-tipis masuk! Greget kan? Coba naik bet 6rb, Nak.';}
+      else if(st.fsRound===5){st.phase='done';st.done=true;out.event='maxwin';
+        out.say='MAXWIN! Puncak ubin emas, Nak!';}
+      else{st.phase='lanjut';st.nextRound=st.fsRound+1;st.lanjutSpins=0;
+        st.lanjutAt=Math.floor(engRnd(10,16));
+        out.event=st.fsRound===2?'jp2done':'jpnaikdone';
+        out.say='Scatter ke-'+st.fsRound+' masuk! Lanjut spin, scatter berikutnya lebih besar, Nak!';}
+    }
+    return finish();
+  }
+  // --- AWAL: bet 4rb, loss, greget scatter, 3 scatter -> JP tipis ---
+  if(st.phase==='awal'){
+    const n=st.spin;
+    if(n>=st.jpAt){
+      out.scatter=3;out.orbs=[engPick([10,25,50])];out.event='jp1';
+      out.say='TIGA SCATTER EMAS! SPIN GRATIS PERTAMA, NAK!';
+      startFs(st,1,15);
+      return finish();
+    }
+    if(n<=5){
+      out.scatter=n>=4?1:0;
+      out.say=engPick(['Sabar, Nak… baru pemanasan.','Loss dulu ya, ubin belum bangun.','Tenang, modal masih ada.','Hmm… belum rezeki.','Satu lagi, Nak. Percaya Kakek.']);
+      return finish();
+    }
+    if(n<=9){
+      out.scatter=n===6?1:(n===7?engPick([1,2]):2);
+      if(r<.45)out.say=engPick(['SCATTER SATU… lewat aja ','Gregetan kan? Dikit lagi!','Nongol lagi scatter emasnya… belum jadi!','Satu biji doang, Nak. Sabar…']);
+      else{out.prize=Math.min(nonRound(bet*engRnd(.15,.85)),bet-137);
+        out.say=engPick(['Receh dulu, scatter-nya nyaris!','Nah ada scatter… tapi belum tiga ','Gregetan parah kan wkwk']);}
+      return finish();
+    }
+    out.scatter=2;
+    if(r<.5)out.say=engPick(['DUA SCATTER LAGI?! Sabar…','Satu lagi dong, Kakek!','Gregetan maksimal ini ']);
+    else{out.prize=nonRound(bet*engRnd(.3,1.4));
+      if(r<.3)out.orbs=[engPick([2,3,5])];
+      out.say=engPick(['Tipis-tipis, scatter-nya dua terus…','Sebentar lagi meledak ini!']);}
+    return finish();
+  }
+  // --- NAIK 6RB: kasih kalah berangsur ~300rb ---
+  if(st.phase==='naik6'){
+    if(bet<6000){
+      out.scatter=engPick([0,1,2]);
+      if(r<.5)out.prize=nonRound(bet*engRnd(.2,1.1));
+      out.say='Naik bet 6rb dulu, Nak, biar greget ';
+      return finish();
+    }
+    if(bet>=7000&&st.loss6Net<120000){
+      // lompat langsung: tetap ditahan kalah dulu sampai loss terasa
+      out.scatter=2;
+      if(r<.35)out.prize=Math.min(nonRound(bet*engRnd(.1,.6)),bet-137);
+      st.loss6Net+=bet-out.prize;st.loss6Spins++;
+      out.say=engPick(['Eits, jangan buru-buru naik, Nak…','Kakek tahan dulu ya ','Scatter dua terus… greget kan?']);
+      return finish();
+    }
+    if(bet>=7000){st.phase='bangkit';return nextOutcomeBangkit(st,bet,out,finish);}
+    // bet pas 6000: fase kasih kalah
+    st.loss6Spins++;
+    out.scatter=r<.55?2:engPick([0,1]);
+    if(r<.3)out.prize=Math.min(nonRound(bet*engRnd(.1,.7)),bet-137);
+    st.loss6Net+=bet-out.prize;
+    out.say=engPick(['Aduh, kesedot pelan-pelan, Nak…','Scatter dua lagi, belum mau masuk ','Sabar, ini ujian kesabaran.','Bet 6rb lagi seret nih…','Jangan panik, Kakek ngawasin.']);
+    if(st.loss6Net>=st.loss6Target){
+      st.phase='siap';out.event='siap';
+      out.say='Udah kesedot '+fmtEng(st.loss6Net)+'… coba naik bet 7–10rb, Nak. Feeling Kakek bagus!';
+    }
+    return finish();
+  }
+  // --- SIAP / BANGKIT: bet 7-10rb menang tipis lalu meningkat banyak ---
+  if(st.phase==='siap'||st.phase==='bangkit'){
+    if(bet<7000){
+      out.scatter=engPick([1,2]);
+      if(r<.45)out.prize=nonRound(bet*engRnd(.2,1.2));
+      out.say='Naik bet 7–10rb, Nak, baru kerasa bangkitnya!';
+      return finish();
+    }
+    st.phase='bangkit';
+    return nextOutcomeBangkit(st,bet,out,finish);
+  }
+  // --- LANJUT: tarik-ulur menuju scatter berikutnya (makin besar) ---
+  if(st.phase==='lanjut'){
+    st.lanjutSpins++;
+    if(st.lanjutSpins>=st.lanjutAt){
+      out.scatter=st.nextRound>=5?5:4;
+      out.orbs=[engPick([50,100,250])];
+      out.event=st.nextRound>=5?'fsmax':'fsnaik';
+      out.say=st.nextRound>=5?'LIMA SCATTER EMAS! MENUJU MAXWIN, NAK!'
+        :'SCATTER LAGI! SPIN GRATIS KE-'+st.nextRound+', NAK!';
+      startFs(st,st.nextRound,15);
+      return finish();
+    }
+    const prog=st.lanjutSpins/st.lanjutAt;
+    out.scatter=r<.45?2:engPick([0,1,3]);
+    if(r<.3){out.prize=Math.min(nonRound(bet*engRnd(.1,.7)),Math.max(0,bet-137));
+      out.say=engPick(['Kesedot dikit, tarik-ulur dulu, Nak…','Scatter dua lagi, sabar…','Belum waktunya, ubin lagi ngumpulin tenaga.']);}
+    else{
+      const mult=(prog<.5?engRnd(1.2,6):engRnd(4,20))*(1+(st.nextRound-3)*.7);
+      out.prize=nonRound(bet*mult);
+      if(r<.55)out.orbs=[engPick([5,8,10,15,25,50])];
+      out.say=prog<.5?engPick(['Menang tipis, jaga saldo, Nak.','Tarik-ulur, scatter lagi diintip…'])
+        :engPick(['Meningkat! Scatter berikutnya lebih besar!','Panas! Ubin emas mau meledak lagi!']);
+    }
+    return finish();
+  }
+  // done: spin santai selalu menang tipis
+  out.prize=nonRound(bet*engRnd(.5,3));out.scatter=engPick([0,1,2]);
+  out.say='Sesi selesai, Nak. Sesi Baru buat cerita baru.';
+  return finish();
+}
+function fmtEng(n){return 'Rp'+Math.round(n).toLocaleString('id-ID');}
+function nextOutcomeBangkit(st,bet,out,finish){
+  const r=Math.random();
+  st.bangkitSpins++;
+  if(st.bangkitSpins>=st.bangkitAt){
+    out.scatter=4;out.orbs=[engPick([25,50,100])];out.event='fs15';
+    out.say='EMPAT SCATTER EMAS! 15 SPIN GRATIS KEDUA, NAK!';
+    startFs(st,2,15);
+    return finish();
+  }
+  const prog=st.bangkitSpins/st.bangkitAt;
+  out.scatter=r<.5?2:engPick([0,1,3]);
+  if(r<.22){out.prize=0;out.say=engPick(['Sekali loss, napas dulu, Nak.','Nyaris scatter tiga!']);}
+  else{
+    const mult=prog<.4?engRnd(.8,3.2):prog<.75?engRnd(2,8):engRnd(5,20);
+    out.prize=nonRound(bet*mult);
+    if(r<.55)out.orbs=[engPick([2,3,5,8,10,15,25])];
+    out.say=prog<.4?engPick(['Nah, mulai menang tipis-tipis!','Bangkit pelan-pelan, Nak.'])
+      :prog<.75?engPick(['Meningkat nih! Ubin emas kerja ','Saldo pulih, terus gas!'])
+      :engPick(['MENANG BESAR! Scatter tinggal nunggu masuk!','Panas! Panas! Kakek semangat!']);
+  }
+  return finish();
+}
+/*ENGINE_END*/
+
+const $=id=>document.getElementById(id);
+const BETS=[400,800,1200,2000,4000,6000,7000,8000,10000,20000,50000];
+const COLS=[4,5,5,5,4];
+const TILE_DEFS=[
+ {id:'fa',ch:'發',color:'#07883d',kind:'char'},
+ {id:'zhong',ch:'中',color:'#d92323',kind:'char'},
+ {id:'bai',ch:'白',color:'#2637b8',kind:'bai'},
+ {id:'wan',ch:'萬',num:'八',color:'#d92323',kind:'wan'},
+ {id:'tong4',kind:'tong',n:4},
+ {id:'tiaoR',kind:'tiao',red:true},
+ {id:'tong3',kind:'tong',n:3},
+ {id:'tong2',kind:'tong',n:2},
+ {id:'tiaoG',kind:'tiao',red:false}];
+let st=newSession(),sessionStarted=false,betIdx=4,turbo=false,autoLeft=0,autoPick=30;
+let busy=false,visualFs=false,lastWin=0,displaySaldo=st.saldo,displayWin=0;
+let polaOn=false,polaStep=0,polaSpins=0,chainTimer=0,bannerTimer=0,jackpotTimer=0,toastTimer=0;
+let jackpot=8412753917,soundOn=true,modalCb=null,fsIntroCb=null,fsIntroTimer=0;
+const textCache=new Map();
+function setText(el,v){if(!el)return;if(textCache.get(el)!==v){textCache.set(el,v);el.textContent=v;}}
+function fmtDec(n){return 'Rp'+Math.round(n).toLocaleString('id-ID')+',00';}
+function fmtPlain(n){return Math.round(n).toLocaleString('id-ID')+',00';}
+function clamp(v,a,b){return Math.max(a,Math.min(b,v));}
+function easeOut(t){return 1-Math.pow(1-t,3);}
+function easeBack(t){const c=1.35;return 1+((c+1)*Math.pow(t-1,3)+c*Math.pow(t-1,2));}
+/* ---------- pre-rendered tile sprites ---------- */
+const SPRITES=new Map();
+function rr(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();}
+function drawDots(ctx,n,gold){
+ const pos=n===2?[[88,58],[88,128]]:n===3?[[52,52],[124,52],[88,132]]:[[52,52],[124,52],[52,132],[124,132]];
+ const cols=['#174ea6','#c81e1e','#07883d'];
+ pos.forEach((p,i)=>{const c=cols[i%3];ctx.strokeStyle=c;ctx.lineWidth=8;ctx.beginPath();ctx.arc(p[0],p[1],25,0,7);ctx.stroke();
+  ctx.lineWidth=5;ctx.beginPath();ctx.arc(p[0],p[1],14,0,7);ctx.stroke();ctx.fillStyle=c;ctx.beginPath();ctx.arc(p[0],p[1],4.5,0,7);ctx.fill();});
+}
+function drawBamboo(ctx,red,gold){
+ const xs=[42,88,134],ys=[42,94,146];
+ xs.forEach((x,i)=>ys.forEach((y,j)=>{ctx.fillStyle=(red&&i===1&&j===1)?'#c81e1e':'#07883d';
+  rr(ctx,x-13,y-25,26,50,12);ctx.fill();ctx.fillStyle='rgba(255,255,255,.42)';ctx.fillRect(x-13,y-3,26,6);ctx.fillRect(x-3,y-25,6,50);}));
+}
+function drawIngot(ctx,cx,cy,s){
+ const g=ctx.createLinearGradient(0,cy-35*s,0,cy+35*s);g.addColorStop(0,'#fff6b7');g.addColorStop(.45,'#ffd83d');g.addColorStop(1,'#9a6200');
+ ctx.fillStyle=g;ctx.strokeStyle='#8a5a10';ctx.lineWidth=4*s;ctx.beginPath();
+ ctx.moveTo(cx-58*s,cy+18*s);ctx.quadraticCurveTo(cx-64*s,cy-24*s,cx-28*s,cy-22*s);
+ ctx.quadraticCurveTo(cx-12*s,cy-20*s,cx-6*s,cy-8*s);ctx.lineTo(cx+6*s,cy-8*s);
+ ctx.quadraticCurveTo(cx+12*s,cy-20*s,cx+28*s,cy-22*s);ctx.quadraticCurveTo(cx+64*s,cy-24*s,cx+58*s,cy+18*s);
+ ctx.quadraticCurveTo(cx+48*s,cy+38*s,cx,cy+38*s);ctx.quadraticCurveTo(cx-48*s,cy+38*s,cx-58*s,cy+18*s);ctx.closePath();ctx.fill();ctx.stroke();
+ ctx.fillStyle='#fff3b0';ctx.beginPath();ctx.ellipse(cx,cy-18*s,25*s,11*s,0,0,7);ctx.fill();ctx.stroke();
+}
+function makeSprite(def,gold,special){
+ const key=(special||def.id)+(gold?'_gold':'');if(SPRITES.has(key))return SPRITES.get(key);
+ const c=document.createElement('canvas');c.width=176;c.height=192;const x=c.getContext('2d');
+ x.fillStyle=gold?'#b97a00':'#6f9a72';rr(x,5,13,166,172,20);x.fill();
+ const g=x.createLinearGradient(0,4,0,178);if(gold){g.addColorStop(0,'#fff06a');g.addColorStop(.48,'#ffd21f');g.addColorStop(1,'#f39c00');}
+ else{g.addColorStop(0,'#fffef4');g.addColorStop(.55,'#f7f0d8');g.addColorStop(1,'#e7dcc0');}
+ x.fillStyle=g;rr(x,5,4,166,172,20);x.fill();
+ x.strokeStyle=gold?'#a86a00':'#cbbd96';x.lineWidth=3;rr(x,7,6,162,168,18);x.stroke();
+ x.fillStyle='rgba(255,255,255,.5)';rr(x,14,10,148,28,14);x.fill();
+ x.textAlign='center';x.textBaseline='middle';
+ const serif='"Noto Serif CJK SC","Noto Serif CJK TC",serif';
+ if(special==='wild'){drawIngot(x,88,72,.92);x.fillStyle='#7a4a00';x.font='900 31px Arial';x.fillText('WILD',88,142);}
+ else if(special==='scatter'){x.fillStyle='#fff3df';rr(x,15,14,146,150,16);x.fill();x.strokeStyle='#e8a07a';x.lineWidth=3;rr(x,17,16,142,146,15);x.stroke();
+  x.fillStyle='#d92323';x.font='900 88px '+serif;x.fillText('胡',88,78);x.font='900 22px Arial';x.fillText('SCATTER',88,140);}
+ else if(def.kind==='tong')drawDots(x,def.n,gold);
+ else if(def.kind==='tiao')drawBamboo(x,def.red,gold);
+ else if(def.kind==='bai'){x.strokeStyle='#2637b8';x.lineWidth=8;rr(x,43,30,90,122,8);x.stroke();
+  x.fillStyle=def.color;x.font='900 58px '+serif;x.fillText('白',88,94);}
+ else if(def.kind==='wan'){x.fillStyle='#2637b8';x.font='900 48px '+serif;x.fillText(def.num,88,48);
+  x.fillStyle=def.color;x.font='900 76px '+serif;x.fillText(def.ch,88,124);}
+ else{x.fillStyle=def.color;x.font='900 104px '+serif;x.fillText(def.ch,88,96);}
+ SPRITES.set(key,c);return c;
+}
+function spriteFor(cell){return makeSprite(TILE_DEFS[cell.t]||TILE_DEFS[0],!!cell.gold,cell.special||'');}
+TILE_DEFS.forEach(d=>{makeSprite(d,false);makeSprite(d,true);});
+makeSprite(TILE_DEFS[0],true,'wild');makeSprite(TILE_DEFS[0],false,'scatter');
+const coinSprite=(()=>{const c=document.createElement('canvas');c.width=c.height=72;const x=c.getContext('2d');
+ const g=x.createRadialGradient(25,22,4,36,36,34);g.addColorStop(0,'#fff6b7');g.addColorStop(.55,'#ffd83d');g.addColorStop(1,'#b97a00');
+ x.fillStyle=g;x.beginPath();x.arc(36,36,32,0,7);x.fill();x.strokeStyle='#8a5a10';x.lineWidth=4;x.stroke();
+ x.strokeRect(26,26,20,20);return c;})();
+/* ---------- board model ---------- */
+function randTile(gold){const w=[7,9,10,12,13,13,12,11,13];let r=Math.random()*100;
+ for(let i=0;i<w.length;i++){if((r-=w[i])<0)return{t:i,gold:!!gold};}return{t:4,gold:!!gold};}
+function makeBoard(out){
+ const fs=visualFs||st.phase==='fs';const board=COLS.map((n,c)=>Array.from({length:n},()=>randTile(fs&&c>0&&c<4||(!fs&&c>0&&c<4&&Math.random()<.27))));
+ const positions=[];board.forEach((col,c)=>col.forEach((cell,r)=>positions.push([c,r])));
+ const shuffled=positions.sort(()=>Math.random()-.5);
+ const sc=clamp(out&&out.scatter||0,0,5);
+ for(let i=0;i<sc;i++){const p=shuffled[i];board[p[0]][p[1]]={t:0,gold:false,special:'scatter'};}
+ let winCells=[];
+ if(out&&out.prize>0){
+  const winT=engPick([0,1,3,4,5]);const used=new Set(shuffled.slice(0,sc).map(p=>p.join(',')));
+  const candidates=shuffled.filter(p=>!used.has(p.join(',')));
+  const n=clamp(5+Math.floor(Math.random()*5),5,9);
+  for(let i=0;i<n&&i<candidates.length;i++){const p=candidates[i];const gold=fs&&p[0]>0&&p[0]<4||board[p[0]][p[1]].gold;
+   board[p[0]][p[1]]={t:winT,gold};winCells.push(p);}
+  if(Math.random()<.72){const p=candidates.find(q=>q[0]>0&&q[0]<4&&!winCells.some(w=>w[0]===q[0]&&w[1]===q[1]));
+   if(p){board[p[0]][p[1]]={t:0,gold:true,special:'wild'};winCells.push(p);}}
+ }
+ return{board,winCells,deco:COLS.map((n,c)=>randTile(fs&&c>0&&c<4))};
+}
+let boardState=makeBoard({prize:0,scatter:0});
+/* ---------- canvas rendering ---------- */
+const boardCanvas=$('board'),bctx=boardCanvas.getContext('2d',{alpha:false});
+let BW=0,BH=0,DPR=1,bgNormal=null,bgFs=null;
+function makeBg(fs){
+ const c=document.createElement('canvas');c.width=Math.max(2,BW*DPR);c.height=Math.max(2,BH*DPR);
+ const x=c.getContext('2d');x.scale(DPR,DPR);
+ const g=x.createLinearGradient(0,0,0,BH);if(fs){g.addColorStop(0,'#5b3496');g.addColorStop(1,'#33205f');}
+ else{g.addColorStop(0,'#c93a0d');g.addColorStop(.55,'#a82a08');g.addColorStop(1,'#7d1608');}
+ x.fillStyle=g;x.fillRect(0,0,BW,BH);
+ x.globalAlpha=.07;x.fillStyle=fs?'#c9a7ff':'#ffb52e';
+ for(let i=0;i<9;i++){x.beginPath();x.arc((i%3)*BW/2+30,Math.floor(i/3)*BH/3+42,54,0,7);x.fill();}
+ x.globalAlpha=.5;x.strokeStyle=fs?'#8f6bd8':'#e06a00';x.lineWidth=3;
+ x.beginPath();x.moveTo(0,42);x.quadraticCurveTo(BW*.25,4,BW*.5,38);x.quadraticCurveTo(BW*.75,72,BW,30);x.stroke();
+ x.beginPath();x.moveTo(0,BH-34);x.quadraticCurveTo(BW*.3,BH-74,BW*.55,BH-30);x.quadraticCurveTo(BW*.8,BH+8,BW,BH-42);x.stroke();
+ x.globalAlpha=1;return c;
+}
+function resizeBoard(){
+ const r=$('boardWrap').getBoundingClientRect();if(r.width<10||r.height<10)return;
+ BW=r.width;BH=r.height;DPR=Math.min(window.devicePixelRatio||1,1.75);
+ boardCanvas.width=Math.round(BW*DPR);boardCanvas.height=Math.round(BH*DPR);
+ bgNormal=makeBg(false);bgFs=makeBg(true);drawBoard();
+}
+function geometry(){
+ const gap=3,tw=(BW-gap*6)/5,th=Math.min(tw*1.32,BH/5.42);
+ return{gap,tw,th,x0:gap,yMid:Math.max(0,(BH-th*5.42)/2)};
+}
+function colY(c,r,geo){const off=(c===0||c===4)?.42:-.58;return geo.yMid+(r+off)*geo.th;}
+function drawCell(cell,x,y,geo,scale,alpha){
+ const s=scale||1,w=geo.tw*s,h=geo.th*s;
+ bctx.globalAlpha=alpha==null?1:alpha;
+ bctx.drawImage(spriteFor(cell),x+(geo.tw-w)/2,y+(geo.th-h)/2,w,h);
+ bctx.globalAlpha=1;
+}
+function drawBoard(opts){
+ opts=opts||{};if(!BW)return;
+ bctx.setTransform(DPR,0,0,DPR,0,0);
+ bctx.drawImage(visualFs?bgFs:bgNormal,0,0,BW,BH);
+ const geo=geometry();
+ if(opts.strips){
+  opts.strips.forEach((strip,c)=>{const x=geo.x0+c*(geo.tw+geo.gap);
+   strip.cells.forEach((cell,i)=>{const y=colY(c,i-strip.travel,geo);if(y>-geo.th&&y<BH)drawCell(cell,x,y,geo,1,1);});});
+ }else{
+  boardState.board.forEach((col,c)=>col.forEach((cell,r)=>{
+   let scale=1,alpha=1,y=colY(c,r,geo);
+   const key=c+','+r;
+   if(opts.winSet&&opts.winSet.has(key)){scale=1+Math.sin(opts.pulse*Math.PI)*.09;alpha=1;}
+   if(opts.drop&&opts.drop[key]!=null)y-=opts.drop[key]*geo.th;
+   if(opts.fade&&opts.fade.has(key)){alpha=1-opts.pulse;scale=1+opts.pulse*.22;}
+   drawCell(cell,geo.x0+c*(geo.tw+geo.gap),y,geo,scale,alpha);
+   if(opts.winSet&&opts.winSet.has(key)){bctx.strokeStyle='rgba(255,238,0,.95)';bctx.lineWidth=4;
+    rr(bctx,geo.x0+c*(geo.tw+geo.gap)+2,y+2,geo.tw-4,geo.th-4,12);bctx.stroke();}
+  }));
+  boardState.board.forEach((col,c)=>{const r=(c===0||c===4)?col.length:-1;
+   drawCell((boardState.deco||[])[c]||randTile(false),geo.x0+c*(geo.tw+geo.gap),colY(c,r,geo),geo,1,1);});
+ }
+ drawParticles();
+}
+/* particle pool: max 24, reused */
+const particles=Array.from({length:24},()=>({on:false,x:0,y:0,vx:0,vy:0,r:0,vr:0,life:0}));
+function spawnCoins(n){
+ let made=0;for(const p of particles){if(made>=Math.min(24,n))break;if(p.on)continue;
+  p.on=true;p.x=Math.random()*BW;p.y=-30-Math.random()*90;p.vx=(Math.random()-.5)*55;p.vy=170+Math.random()*170;
+  p.r=Math.random()*6.28;p.vr=(Math.random()-.5)*7;p.life=1.5;made++;}
+ startFxLoop();
+}
+function drawParticles(){
+ for(const p of particles){if(!p.on)continue;bctx.save();bctx.translate(p.x,p.y);bctx.rotate(p.r);
+  bctx.drawImage(coinSprite,-17,-17,34,34);bctx.restore();}
+}
+let fxRaf=0,lastFx=0;
+function startFxLoop(){if(fxRaf)return;lastFx=performance.now();
+ const step=now=>{const dt=Math.min(.05,(now-lastFx)/1000);lastFx=now;let any=false;
+  for(const p of particles){if(!p.on)continue;any=true;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=260*dt;p.r+=p.vr*dt;p.life-=dt;
+   if(p.y>BH+40||p.life<=0)p.on=false;}
+  if(!activeAnim)drawBoard();
+  fxRaf=any?requestAnimationFrame(step):0;};
+ fxRaf=requestAnimationFrame(step);}
+/* ---------- animation clock: rAF + transform-equivalent canvas ---------- */
+let activeAnim=null;
+function animate(duration,draw){
+ return new Promise(resolve=>{
+  const a={progress:0,duration:Math.max(1,duration),draw,resolve,last:performance.now(),skip:false,speed:1};
+  activeAnim=a;
+  const frame=now=>{if(activeAnim!==a)return;
+   const dt=Math.min(50,now-a.last);a.last=now;
+   a.progress+=dt/a.duration*a.speed*(turbo?1.55:1);
+   const p=clamp(a.progress,0,1);draw(p);
+   if(p>=1||a.skip){activeAnim=null;resolve();return;}
+   requestAnimationFrame(frame);};
+  draw(0);requestAnimationFrame(frame);
+ });
+}
+function skipAnimation(){if(activeAnim)activeAnim.skip=true;}
+function speedAnimation(){if(activeAnim)activeAnim.speed=2.6;}
+
+/* ---------- light audio: capped voices, no node storms ---------- */
+let AC=null,master=null,noiseBuf=null,voices=0,musicTimer=0,musicStep=0;
+function ensureAudio(){
+ if(!soundOn)return false;
+ if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)();master=AC.createGain();master.gain.value=.5;master.connect(AC.destination);
+  noiseBuf=AC.createBuffer(1,AC.sampleRate*.18,AC.sampleRate);const d=noiseBuf.getChannelData(0);
+  for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length);}catch(e){return false;}}
+ if(AC.state==='suspended')AC.resume();return true;
+}
+function tone(freq,dur,type,vol,delay,slide){
+ if(!soundOn||voices>=8||!ensureAudio())return;
+ const t=AC.currentTime+(delay||0),o=AC.createOscillator(),g=AC.createGain();voices++;
+ o.type=type||'sine';o.frequency.setValueAtTime(freq,t);
+ if(slide)o.frequency.exponentialRampToValueAtTime(Math.max(30,slide),t+dur);
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol||.08,t+.012);
+ g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g);g.connect(master);
+ o.onended=()=>{voices--;o.disconnect();g.disconnect();};o.start(t);o.stop(t+dur+.03);
+}
+function noise(dur,vol,delay){
+ if(!soundOn||voices>=8||!ensureAudio())return;
+ const t=AC.currentTime+(delay||0),s=AC.createBufferSource(),g=AC.createGain(),f=AC.createBiquadFilter();voices++;
+ s.buffer=noiseBuf;f.type='bandpass';f.frequency.value=1800;g.gain.setValueAtTime(vol||.05,t);
+ g.gain.exponentialRampToValueAtTime(.0001,t+dur);s.connect(f);f.connect(g);g.connect(master);
+ s.onended=()=>{voices--;s.disconnect();f.disconnect();g.disconnect();};s.start(t);s.stop(t+dur+.02);
+}
+const sfx={
+ click(){tone(720,.06,'triangle',.045);},
+ spin(){noise(.22,.055);tone(240,.24,'sawtooth',.025,0,620);},
+ stop(i){tone(180+i*35,.07,'triangle',.06);noise(.045,.035);},
+ cascade(i){[523,659,784,1046][Math.min(3,i)]&&tone([523,659,784,1046][Math.min(3,i)],.16,'triangle',.075);},
+ scatter(){tone(392,.28,'triangle',.09);tone(587,.32,'triangle',.09,.09);tone(880,.42,'triangle',.1,.18);},
+ coin(){tone(1318,.12,'square',.035);tone(1760,.18,'square',.03,.07);},
+ big(){[392,523,659,784,1046].forEach((f,i)=>tone(f,.42,'triangle',.09,i*.09));noise(.5,.045,.1);}
+};
+function musicLoop(){
+ clearTimeout(musicTimer);
+ if(!soundOn||document.hidden||!$('game').classList.contains('on'))return;
+ if(!busy||visualFs){const notes=[392,440,523,587,659,587,523,440];tone(notes[musicStep++%notes.length],.34,'triangle',.018);}
+ musicTimer=setTimeout(musicLoop,460);
+}
+/* ---------- UI sync: DOM writes only on change ---------- */
+function syncValues(){
+ const s=fmtDec(displaySaldo),b=fmtDec(BETS[betIdx]),w=fmtDec(displayWin);
+ setText($('saldoVal'),s);setText($('saldoFs'),s);setText($('betVal'),b);setText($('betFs'),b);
+ setText($('winVal'),w);setText($('winFs'),w);
+ const lob=document.querySelector('.lob-bal');setText(lob,s);
+ setText($('bpBase'),fmtDec(BETS[betIdx]/20));setText($('bpTotal'),b);
+ setText($('bpFormula'),fmtDec(BETS[betIdx]/20)+' x 10 x 20 = '+b);
+}
+function setMult(idx){
+ const vals=visualFs?[2,4,6,10]:[1,2,3,5];const kids=$('mult').children;
+ for(let i=0;i<4;i++){setText(kids[i],'x'+vals[i]);kids[i].classList.toggle('on',i===clamp(idx,0,3));}
+}
+function setFsVisual(on,left){
+ visualFs=!!on;$('game').classList.toggle('fs',visualFs);
+ $('values').style.display=visualFs?'none':'grid';
+ if(visualFs)setText($('fsNum'),String(left==null?15:left));
+ setMult(0);syncValues();drawBoard();
+}
+function banner(text,lockMs){
+ setText($('banner'),text);bannerLockUntil=performance.now()+(lockMs||0);
+}
+let bannerLockUntil=0,bannerIdx=0;
+const BANNERS=['MENANGKAN HINGGA 2000 CARA!','SIMBOL BERPELAT EMAS DIJAMIN DI PUTARAN GRATIS!',
+ '3 胡 ATAU LEBIH MEMICU PUTARAN GRATIS','DAPATKAN WILD DENGAN SIMBOL BERPELAT EMAS'];
+function bannerLoop(){
+ clearTimeout(bannerTimer);
+ if(document.hidden||!$('game').classList.contains('on')||busy)return;
+ if(performance.now()>=bannerLockUntil)banner(visualFs?'MENANGKAN HINGGA PENGALI x10!':BANNERS[bannerIdx++%BANNERS.length]);
+ bannerTimer=setTimeout(bannerLoop,3400);
+}
+function toast(text){const t=$('toast');setText(t,text);t.classList.add('on');
+ clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('on'),1500);}
+function openOverlay(id){document.querySelectorAll('.overlay').forEach(e=>e.classList.toggle('on',e.id===id));}
+function closeOverlays(){document.querySelectorAll('.overlay').forEach(e=>e.classList.remove('on'));}
+function showModal(title,text,buttons){
+ setText($('modalTitle'),title);setText($('modalText'),text);
+ const box=$('modalBtns');box.textContent='';
+ (buttons||[{label:'Oke'}]).forEach(b=>{const btn=document.createElement('button');
+  btn.className=b.primary?'primary':'ghostbtn';btn.textContent=b.label;
+  btn.addEventListener('pointerdown',e=>{e.preventDefault();pressFx(btn);closeOverlays();if(b.fn)b.fn();},{passive:false});
+  box.appendChild(btn);});
+ openOverlay('modal');
+}
+function pressFx(el){if(!el)return;el.classList.add('pressed');
+ setTimeout(()=>el.classList.remove('pressed'),110);}
+function showScreen(game){
+ $('lobby').classList.toggle('on',!game);$('game').classList.toggle('on',game);
+ if(game){requestAnimationFrame(()=>{resizeBoard();bannerLoop();musicLoop();});}
+ else{clearTimeout(bannerTimer);clearTimeout(musicTimer);jackpotLoop();}
+}
+function jackpotLoop(){
+ clearTimeout(jackpotTimer);
+ if(document.hidden||!$('lobby').classList.contains('on'))return;
+ jackpot+=nonRound(engRnd(50000,900000));setText($('jackpot'),fmtDec(jackpot).replace(',00',''));
+ jackpotTimer=setTimeout(jackpotLoop,2200);
+}
+function drawThumb(){
+ const c=$('thumb'),x=c.getContext('2d');const g=x.createLinearGradient(0,0,0,380);
+ g.addColorStop(0,'#d94a12');g.addColorStop(1,'#6d1605');x.fillStyle=g;x.fillRect(0,0,360,380);
+ const cells=[{t:0},{t:1},{t:3},{t:4},{t:0,gold:true,special:'wild'},{t:2},{t:5},{t:0,special:'scatter'},{t:6}];
+ cells.forEach((cell,i)=>x.drawImage(spriteFor(cell),18+(i%3)*112,24+Math.floor(i/3)*104,96,104));
+ 
+}
+/* ---------- spin flow: outcome first, reel moves immediately ---------- */
+function updateSpinButton(){
+ const b=$('spinBtn');b.classList.toggle('autoing',autoLeft>0||polaOn);
+ setText(b,autoLeft>0?String(autoLeft):'↻');
+ $('autoBtn').classList.toggle('on',autoLeft>0);
+ $('turboBtn').classList.toggle('on',turbo);
+}
+function scheduleChain(ms){
+ clearTimeout(chainTimer);
+ chainTimer=setTimeout(()=>{if(!busy&&sessionStarted&&(autoLeft>0||polaOn||st.phase==='fs'))spinNow();},ms);
+}
+async function countWin(prize,saldoBefore,saldoAfter,bet){
+ if(prize<=0){displayWin=0;displaySaldo=saldoAfter;syncValues();return;}
+ const dur=turbo?260:clamp(420+Math.log10(prize+10)*150,520,1250);const t0=performance.now();
+ await animate(dur,p=>{const e=easeOut(p);displayWin=prize*e;
+  displaySaldo=saldoBefore+(saldoAfter-saldoBefore)*e;syncValues();drawBoard();});
+ displayWin=prize;displaySaldo=saldoAfter;syncValues();
+}
+async function showBigWin(prize,bet,superWin,freeze){
+ const ov=$('bigwin'),cv=$('bigCanvas');ov.classList.add('on');
+ const r=$('game').getBoundingClientRect(),d=Math.min(devicePixelRatio||1,1.75);
+ cv.width=r.width*d;cv.height=r.height*d;const x=cv.getContext('2d');x.scale(d,d);
+ const g=x.createRadialGradient(r.width/2,r.height*.42,20,r.width/2,r.height*.42,r.width*.75);
+ g.addColorStop(0,'rgba(255,240,150,.96)');g.addColorStop(.55,'rgba(255,170,0,.88)');g.addColorStop(1,'rgba(190,70,0,.78)');
+ x.fillStyle=g;x.fillRect(0,0,r.width,r.height);
+ x.strokeStyle='rgba(150,85,0,.55)';x.lineWidth=5;x.beginPath();x.arc(r.width/2,r.height*.42,r.width*.39,0,7);x.stroke();
+ for(let i=0;i<28;i++){const a=i/28*Math.PI*2;x.fillStyle='rgba(255,255,255,.5)';
+  x.beginPath();x.arc(r.width/2+Math.cos(a)*r.width*.39,r.height*.42+Math.sin(a)*r.width*.39,3,0,7);x.fill();}
+ for(let i=0;i<34;i++)x.drawImage(coinSprite,(i*47)%r.width,r.height*.52+((i*29)%70),44,44);
+ const tiles=[{t:1},{t:0},{t:3}];
+ tiles.forEach((cell,i)=>{x.save();x.translate(r.width*(.3+i*.2),r.height*.34-(i===1?18:0));x.rotate((i-1)*.16);
+  x.drawImage(spriteFor(cell),-48,-54,96,108);x.restore();});
+ x.textAlign='center';x.lineJoin='round';x.font='900 italic 54px Arial';x.lineWidth=7;x.strokeStyle='#075e2d';
+ const title=superWin?'MENANG SUPER':'MENANG BESAR';
+ x.strokeText(title,r.width/2,r.height*.505);x.fillStyle='#20c95e';x.fillText(title,r.width/2,r.height*.505);
+ if(superWin){x.font='900 italic 42px Arial';x.strokeText('LUAR BIASA',r.width/2,r.height*.565);
+  x.fillStyle='#e8321e';x.fillText('LUAR BIASA',r.width/2,r.height*.565);}
+ spawnCoins(24);sfx.big();
+ const dur=freeze?60000:(turbo?520:1050);
+ await animate(dur,p=>{if(!freeze)setText($('bigAmt'),fmtPlain(prize*easeOut(p)));drawBoard();});
+ setText($('bigAmt'),fmtPlain(prize));
+ await animate(turbo?90:260,p=>{ov.style.opacity=String(1-p);});
+ ov.classList.remove('on');ov.style.opacity='';
+}
+async function cascadeVisual(out){
+ const steps=clamp((out.cascade||[]).length,0,3);
+ for(let s=0;s<steps;s++){
+  setMult(Math.min(3,s+1));sfx.cascade(s);
+  const winSet=new Set(boardState.winCells.map(p=>p.join(',')));
+  await animate(turbo?150:280,p=>drawBoard({winSet,pulse:p}));
+  await animate(turbo?130:230,p=>drawBoard({fade:winSet,pulse:p}));
+  const drop={};boardState.winCells.forEach(p=>drop[p.join(',')]=1);
+  const keepScatter=out.scatter;const next=makeBoard({prize:s<steps-1?out.prize:0,scatter:keepScatter});
+  boardState=next;
+  await animate(turbo?170:320,p=>drawBoard({drop:Object.fromEntries(Object.keys(drop).map(k=>[k,1-easeBack(p)]))}));
+ }
+ setMult(steps?Math.min(3,steps):0);drawBoard();
+}
+async function reelVisual(finalBoard){
+ const geo=geometry(),extra=8;
+ const strips=finalBoard.map((col,c)=>{
+  const cells=[];for(let i=0;i<extra;i++)cells.push(randTile(visualFs&&c>0&&c<4));
+  return{cells:cells.concat(col,[randTile(visualFs&&c>0&&c<4)]),travel:0};
+ });
+ const base=turbo?300:620;
+ await animate(base+180,p=>{
+  strips.forEach((strip,c)=>{const local=clamp((p*1.18-c*.045),0,1);
+   strip.travel=extra*easeOut(local);
+   if(local>=1&&!strip.done){strip.done=true;sfx.stop(c);}});
+  drawBoard({strips});
+ });
+ boardState={board:finalBoard,winCells:boardState.winCells,deco:boardState.deco};drawBoard();
+}
+function fsIntro(title,count,text,cb){
+ setText($('fsIntroTitle'),title);setText($('fsIntroCount'),String(count));
+ $('fsIntro').querySelector('p').innerHTML=text;
+ fsIntroCb=cb;$('fsIntro').classList.add('on');sfx.scatter();
+ clearTimeout(fsIntroTimer);fsIntroTimer=setTimeout(closeFsIntro,turbo?650:1250);
+}
+function closeFsIntro(){
+ if(!$('fsIntro').classList.contains('on'))return;
+ clearTimeout(fsIntroTimer);$('fsIntro').classList.remove('on');
+ const cb=fsIntroCb;fsIntroCb=null;if(cb)cb();
+}
+async function spinNow(){
+ if(busy||!sessionStarted)return;
+ const bet=BETS[betIdx],wasFs=st.phase==='fs';
+ if(!wasFs&&st.saldo<bet){stopChains();showModal('Saldo Habis','Saldo bohongan habis. Isi lagi Rp100.000 buat lanjut hiburan?',
+  [{label:'Oke',primary:true,fn:()=>{st.saldo+=100000;displaySaldo=st.saldo;syncValues();}},
+   {label:'Batal'}]);return;}
+ busy=true;clearTimeout(bannerTimer);
+ const saldoBefore=st.saldo-(wasFs?0:bet);
+ const out=nextOutcome(st,bet); /* hasil dihitung di depan, sebelum animasi */
+ const made=makeBoard(out);boardState=made;
+ displayWin=0;displaySaldo=saldoBefore;syncValues();setMult(0);
+ if(wasFs)setText($('fsNum'),String(Math.max(0,st.fsLeft)));
+ if(autoLeft>0&&!wasFs){autoLeft--;updateSpinButton();}
+ queueMicrotask(()=>sfx.spin());
+ await reelVisual(made.board);
+ if(out.scatter>=3)sfx.scatter();
+ if(out.prize>0)banner('MENANG '+fmtPlain(out.prize),1800);
+ await cascadeVisual(out);
+ const big=out.prize>=bet*25||out.event==='maxwin';
+ if(big)await showBigWin(out.prize,bet,out.prize>=bet*80||out.event==='maxwin');
+ await countWin(out.prize,saldoBefore,st.saldo,bet);
+ if(out.prize>0)sfx.coin();
+ busy=false;bannerLoop();musicLoop();
+ afterSpin(out,bet,wasFs);
+}
+function afterSpin(out,bet,wasFs){
+ const polaHandled=polaAfterSpin(out);
+ if(out.event==='jp1'||out.event==='fs15'||out.event==='fsnaik'||out.event==='fsmax'){
+  setFsVisual(true,15);banner('PUTARAN GRATIS DIMENANGKAN!',1600);
+  fsIntro('PUTARAN GRATIS\nYANG DIMENANGKAN',15,
+   'SEMUA SIMBOL DI ROL TENGAH BERPELAT EMAS!<br>SEMUA PENGALI AKAN DIGANDAKAN!',
+   ()=>scheduleChain(turbo?30:90));return;
+ }
+ if(out.event==='retrigger'){
+  setText($('fsNum'),String(st.fsLeft));banner('3 SCATTER! +'+fmtPlain(out.scatterPrize)+' +5 SPIN',2200);
+  toast('+5 SPIN GRATIS');spawnCoins(18);scheduleChain(turbo?80:260);return;
+ }
+ if(wasFs&&st.phase==='fs'){setText($('fsNum'),String(st.fsLeft));scheduleChain(turbo?45:150);return;}
+ if(wasFs&&st.phase!=='fs'){
+  const total=st.fsWin;setFsVisual(false);
+  fsIntro('KEMENANGAN TOTAL',0,fmtDec(total)+'<br>Tekan MULAI buat kumpulkan.',()=>{
+   displaySaldo=st.saldo;syncValues();
+   if(polaOn||autoLeft>0)scheduleChain(turbo?50:160);});
+  $('fsIntroCount').textContent=fmtPlain(total);return;
+ }
+ if(autoLeft>0||polaOn)scheduleChain(turbo?55:190);
+ updateSpinButton();
+}
+function stopChains(){autoLeft=0;clearTimeout(chainTimer);updateSpinButton();}
+function startSession(open){
+ st=newSession();sessionStarted=true;betIdx=4;turbo=false;autoLeft=0;polaOn=false;polaStep=0;
+ displaySaldo=st.saldo;displayWin=0;setFsVisual(false);boardState=makeBoard({prize:0,scatter:0});
+ syncValues();updateSpinButton();drawBoard();if(open)showScreen(true);
+}
+/* ---------- pola ---------- */
+const POLA=[
+ {t:'30x MANUAL pelan',d:'Bet Rp4.000 · turbo OFF · loss + greget scatter',bet:4000,turbo:false,done:o=>o.event==='jp1'},
+ {t:'15 SPIN GRATIS pertama',d:'Scatter masuk · auto jalan · retrigger 3 scatter',bet:4000,turbo:true,done:o=>o.event==='jp1done'},
+ {t:'Naik bet Rp6.000',d:'Auto · dikasih kalah berangsur, tahan emosi',bet:6000,turbo:true,done:o=>o.event==='siap'||st.phase==='bangkit'},
+ {t:'Naik bet Rp8.000',d:'Auto turbo · bangkit tipis-tipis makin besar',bet:8000,turbo:true,done:o=>o.event==='jp2done'},
+ {t:'Auto bet Rp10.000',d:'Tarik-ulur menuju scatter ke-3 & ke-4',bet:10000,turbo:true,done:o=>o.event==='jpnaikdone'&&st.fsRound>=4},
+ {t:'Turbo bet Rp10.000',d:'Gas menuju scatter puncak',bet:10000,turbo:true,done:o=>o.event==='fsmax'},
+ {t:'MAXWIN ±100 JUTAAN',d:'15 spin gratis puncak · hujan koin',bet:10000,turbo:true,done:o=>o.event==='maxwin'}];
+function renderPola(){
+ setText($('polaDate'),new Date().toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'}));
+ const box=$('polaSteps');
+ if(!box.children.length)POLA.forEach((p,i)=>{const d=document.createElement('div');d.className='pola-step';
+  d.innerHTML='<div class="no">'+(i+1)+'</div><div><b></b><small></small></div><div class="ck"></div>';
+  d.querySelector('b').textContent=p.t;d.querySelector('small').textContent=p.d;box.appendChild(d);});
+ [...box.children].forEach((el,i)=>{el.className='pola-step '+(!polaOn&&polaStep===0?'':i<polaStep?'done':i===polaStep?'now':'');
+  el.querySelector('.ck').textContent=i<polaStep?'✓':i===polaStep&&polaOn?'▶':'';});
+ setText($('polaRun'),polaOn?'BERHENTI':'JALANKAN POLA');
+}
+function polaApply(){const p=POLA[Math.min(polaStep,POLA.length-1)];
+ betIdx=BETS.indexOf(p.bet);turbo=p.turbo;polaSpins=0;syncValues();updateSpinButton();renderPola();}
+function runPola(){
+ if(polaOn){polaOn=false;stopChains();renderPola();toast('Pola berhenti');return;}
+ if(!sessionStarted||st.done)startSession(false);
+ showScreen(true);polaOn=true;polaStep=0;polaApply();closeOverlays();toast('POLA HARI INI jalan');
+ spinNow();
+}
+function polaAfterSpin(out){
+ if(!polaOn)return false;polaSpins++;
+ const p=POLA[polaStep];
+ if(p&&p.done(out)){polaStep++;
+  if(polaStep>=POLA.length){polaOn=false;renderPola();updateSpinButton();return true;}
+  polaApply();toast('Pola tahap '+(polaStep+1)+': '+POLA[polaStep].t);
+ }else renderPola();
+ return st.phase==='fs'||polaOn;
+}
+
+/* ---------- actions: pointerdown first, no artificial delay ---------- */
+function depositFlow(){
+ if(sessionStarted){showModal('Deposit Pura-pura','Saldo ditambah Rp100.000 bohongan. Mode hiburan, bukan uang asli.',
+  [{label:'Oke',primary:true,fn:()=>{st.saldo+=100000;displaySaldo=st.saldo;syncValues();}},{label:'Batal'}]);return;}
+ showModal('Deposit Pura-pura Rp100.000','Mulai sesi hiburan dengan saldo bohongan Rp100.000 dan bet Rp4.000?',
+  [{label:'Oke',primary:true,fn:()=>{startSession(true);toast('Deposit pura-pura masuk');}},{label:'Batal'}]);
+}
+function doAction(act,el){
+ pressFx(el);
+ if(act!=='spin')queueMicrotask(()=>sfx.click());
+ switch(act){
+  case 'play': if(sessionStarted)showScreen(true);else depositFlow();break;
+  case 'deposit':depositFlow();break;
+  case 'withdraw':showModal('Withdraw','Ini mode hiburan/prank. Saldo bohongan tidak bisa dicairkan.',[{label:'Oke',primary:true}]);break;
+  case 'promo':showModal('Promosi Hiburan','Tidak ada promosi atau link judi asli. Ini cuma tampilan prank.',[{label:'Oke',primary:true}]);break;
+  case 'soon':toast('Segera hadir');break;
+  case 'spin':
+   if($('fsIntro').classList.contains('on')){closeFsIntro();break;}
+   if(busy){speedAnimation();skipAnimation();break;}
+   if(autoLeft>0||polaOn){polaOn=false;stopChains();toast('Auto berhenti');break;}
+   if(!sessionStarted){depositFlow();break;}
+   spinNow();break;
+  case 'turbo':turbo=!turbo;updateSpinButton();toast(turbo?'Putaran Turbo Diaktifkan':'Putaran Turbo Dinonaktifkan');break;
+  case 'betdown':betIdx=clamp(betIdx-1,0,BETS.length-1);syncValues();break;
+  case 'betup':betIdx=clamp(betIdx+1,0,BETS.length-1);syncValues();break;
+  case 'betmax':betIdx=BETS.length-1;syncValues();break;
+  case 'bet':syncValues();openOverlay('betpop');break;
+  case 'auto':openOverlay('autopop');break;
+  case 'autostart':closeOverlays();if(!sessionStarted){depositFlow();break;}
+   autoLeft=autoPick;updateSpinButton();if(!busy)spinNow();break;
+  case 'menu':openOverlay('menu');break;
+  case 'pola':renderPola();openOverlay('pola');break;
+  case 'polarun':runPola();break;
+  case 'edit':{const inp=$('editInput');inp.value=fmtDec(st.saldo);openOverlay('edit');
+   setTimeout(()=>{inp.focus();inp.select();},30);break;}
+  case 'editsave':{const v=parseInt(($('editInput').value||'').replace(/[^0-9]/g,''),10)||0;
+   st.saldo=v;st.done=false;sessionStarted=true;displaySaldo=v;syncValues();closeOverlays();toast('Saldo diubah');break;}
+  case 'session':showModal('Sesi Baru','Mulai cerita baru dari deposit pura-pura Rp100.000?',
+   [{label:'Oke',primary:true,fn:()=>{stopChains();startSession(true);}},{label:'Batal'}]);break;
+  case 'sound':soundOn=!soundOn;setText($('soundBtn'),'Suara: '+(soundOn?'Nyala':'Mati'));
+   if(soundOn){ensureAudio();musicLoop();}else clearTimeout(musicTimer);break;
+  case 'lobby':stopChains();polaOn=false;closeOverlays();showScreen(false);break;
+  case 'fsstart':closeFsIntro();break;
+  case 'close':closeOverlays();break;
+ }
+}
+let lastPointerAt=0,lastPointerAct='';
+document.addEventListener('pointerdown',e=>{
+ const big=$('bigwin').classList.contains('on');
+ if(big){skipAnimation();return;}
+ const el=e.target.closest('[data-act],[data-quick],[data-auto]');
+ if(!el)return;
+ e.preventDefault();
+ const act=el.dataset.act||('quick'+el.dataset.quick)||('auto'+el.dataset.auto);
+ lastPointerAt=performance.now();lastPointerAct=act;
+ if(el.dataset.quick){$('editInput').value=fmtDec(+el.dataset.quick);pressFx(el);queueMicrotask(()=>sfx.click());return;}
+ if(el.dataset.auto){autoPick=+el.dataset.auto;
+  document.querySelectorAll('[data-auto]').forEach(b=>b.classList.toggle('on',b===el));pressFx(el);return;}
+ doAction(act,el);
+},{passive:false});
+document.addEventListener('click',e=>{
+ const el=e.target.closest('[data-act],[data-quick],[data-auto]');if(!el)return;
+ const act=el.dataset.act||('quick'+el.dataset.quick)||('auto'+el.dataset.auto);
+ if(act===lastPointerAct&&performance.now()-lastPointerAt<700){e.preventDefault();return;}
+ if(el.dataset.quick){$('editInput').value=fmtDec(+el.dataset.quick);return;}
+ if(el.dataset.auto){autoPick=+el.dataset.auto;return;}
+ doAction(act,el);
+});
+$('editInput').addEventListener('input',e=>{
+ const d=e.target.value.replace(/[^0-9]/g,'');e.target.value=d?fmtDec(parseInt(d,10)):'';
+});
+$('editInput').addEventListener('keydown',e=>{if(e.key==='Enter')doAction('editsave',e.target);});
+document.addEventListener('visibilitychange',()=>{
+ if(document.hidden){clearTimeout(bannerTimer);clearTimeout(musicTimer);clearTimeout(jackpotTimer);}
+ else{bannerLoop();musicLoop();jackpotLoop();}
+});
+let resizeQueued=false;
+window.addEventListener('resize',()=>{if(resizeQueued)return;resizeQueued=true;
+ requestAnimationFrame(()=>{resizeQueued=false;resizeBoard();});});
+/* ---------- init + screenshot/test states ---------- */
+drawThumb();syncValues();updateSpinButton();renderPola();jackpotLoop();
+function testState(kind){
+ startSession(true);
+ if(kind==='freespin'){st.phase='fs';st.fsRound=1;st.fsTotal=20;st.fsDone=11;st.fsLeft=9;st.fsWin=724391;
+  st.saldo=948739;displaySaldo=st.saldo;displayWin=724391;betIdx=BETS.indexOf(8000);
+  setFsVisual(true,9);boardState=makeBoard({prize:0,scatter:0});
+  /* paksa dua scatter di kolom kiri seperti mockup */
+  boardState.board[0][0]={t:0,gold:false,special:'scatter'};
+  boardState.board[0][3]={t:0,gold:false,special:'scatter'};
+  banner('MENANGKAN HINGGA PENGALI x10!');syncValues();drawBoard();}
+ if(kind==='bigwin'){st.saldo=1347391;displaySaldo=st.saldo;displayWin=1247391;syncValues();
+  boardState=makeBoard({prize:1247391,scatter:0});drawBoard();
+  showBigWin(1247391,4000,false,true);setTimeout(()=>setText($('bigAmt'),'1.247.391,00'),80);}
+}
+if(location.hash==='#game')startSession(true);
+else if(location.hash==='#freespin')testState('freespin');
+else if(location.hash==='#bigwin')testState('bigwin');
+window.__MW_TEST__={
+ get state(){return{phase:st.phase,saldo:st.saldo,spin:st.spin,fsLeft:st.fsLeft,fsTotal:st.fsTotal,
+  fsWin:st.fsWin,busy,turbo,autoLeft,polaOn,polaStep,visualFs};},
+ engineSession(seedBet){
+  const s=newSession();const events=[];let guard=0,fsRounds=[];
+  while(!s.done&&guard++<600){
+   let bet=4000;
+   if(s.phase==='naik6')bet=6000;else if(s.phase==='siap'||s.phase==='bangkit')bet=8000;
+   else if(s.phase==='lanjut')bet=10000;
+   const before=s.phase,out=nextOutcome(s,bet);
+   if(out.event)events.push({event:out.event,spin:s.spin,prize:out.prize,scatter:out.scatter,scatterPrize:out.scatterPrize||0});
+   if(before==='fs'&&s.phase!=='fs')fsRounds.push({round:s.fsRound,total:s.fsWin,target:s.fsTarget,retriggerPrize:s.retriggerPrize});
+  }
+  return{done:s.done,spins:s.spin,saldo:s.saldo,events,fsRounds};
+ },
+ setSaldo(v){st.saldo=v;displaySaldo=v;sessionStarted=true;syncValues();return st.saldo;},
+ spinNow,runPola,startSession
+};
+
+</script>
+</body>
+</html>
