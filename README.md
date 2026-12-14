@@ -1,0 +1,33 @@
+# Mahjong Ways Hiburan
+
+Web test v1.14 untuk permainan Mahjong Ways versi hiburan/prank.
+
+> Mode hiburan — bukan uang asli. Tidak ada deposit sungguhan, withdraw, link judi, atau nama/logo provider asli. Semua tampilan dan aset digambar ulang dengan CSS/canvas.
+
+## Menjalankan lokal
+
+Buka `index.html` langsung di browser, atau jalankan static server:
+
+```bash
+python3 -m http.server 8765
+```
+
+Lalu buka `http://127.0.0.1:8765/`.
+
+State screenshot/test:
+
+- `#game` — layar permainan
+- `#freespin` — free spin
+- `#bigwin` — MENANG BESAR
+
+## Catatan performa
+
+- Ubin di-pre-render sekali menjadi sprite canvas.
+- Reel bergerak per kolom dengan `requestAnimationFrame`.
+- Tidak memakai `backdrop-filter`, `filter`, animasi `box-shadow`, atau `setInterval` saat gameplay.
+- Partikel koin memakai pool maksimal 24.
+- Tombol merespons pada `pointerdown`; hasil spin dihitung sebelum animasi.
+- Tap saat animasi menang mempercepat/melewati hitung nominal.
+- Turbo memangkas durasi reel, cascade, dan hitung kemenangan.
+
+Deployment dilakukan manual oleh pemilik repo.
