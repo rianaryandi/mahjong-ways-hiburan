@@ -13,7 +13,7 @@ Web simulator Mahjong portrait untuk hiburan/konten. Semua saldo, taruhan, kemen
 - Papan 4-5-5-5-4, ribbon multiplier ×1 ×2 ×3 ×5, banner hijau, area kontrol emas, bar KREDIT/TARUHAN.
 - Stage desain 412x860 diskala utuh mengikuti viewport nyata HP (visualViewport, termasuk address bar browser) sehingga semua muat satu layar tanpa zoom/crop.
 - Reel vertikal kontinu cepat dan mulus tetap tajam tanpa blur, berhenti per kolom, scatter anticipation, kartu pasangan menang membalik 3D sebelum hilang/cascade runtuh, ubin emas membalik jadi WILD, multiplier naik per cascade.
-- Hitungan ways dari kiri, 3+ scatter = 15 free spin otomatis, retrigger +5, BIG WIN overlay, turbo/auto/quick-stop, edit saldo dengan mengetuk KREDIT.
+- Hitungan 2.000 ways dari kiri. Aturan disesuaikan dari PDF informasi permainan yang dikirim Rian: 3 scatter = 10 free spin, tiap scatter tambahan +2, retrigger dengan rumus sama; selama free spin reel tengah full ubin emas dan multiplier ×2/×4/×6/×10 (spin biasa ×1/×2/×3/×5); WILD mengganti semua kecuali scatter; ambang BIG/MEGA/SUPER MEGA WIN 20×/35×/50× taruhan; auto spin pilihan 10/30/50/100/∞. Nilai simbol diadaptasi ke pool 16 simbol ZIP, bukan tabel persis aslinya. Tanpa logo/aset/teks provider.
 
 ## Jalankan
 

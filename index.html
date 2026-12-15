@@ -300,12 +300,12 @@
       <div id="creditBox" title="Ketuk untuk edit saldo"><span class="lbl">KREDIT</span> <span id="creditVal">Rp 100.000,00</span></div>
       <div id="betBox" title="Ketuk untuk pilih taruhan"><span class="lbl">TARUHAN</span> <span id="betVal">Rp 4.000,00</span></div>
     </div>
-    <div id="simLbl">SIMULATOR HIBURAN • KREDIT VIRTUAL • v3.5</div>
+    <div id="simLbl">SIMULATOR HIBURAN • KREDIT VIRTUAL • v3.6</div>
   </div>
   <div class="overlay" id="modalOverlay"><div class="card" id="modalCard"></div></div>
   <div class="overlay" id="fsIntro">
     <div id="fsIntroTitle">FREE SPIN!</div>
-    <div id="fsIntroSub">15 SPIN GRATIS</div>
+    <div id="fsIntroSub">10 SPIN GRATIS</div>
   </div>
   <div class="overlay" id="bigWin">
     <div id="bigWinTitle">BIG WIN!</div>
@@ -318,18 +318,24 @@
 const COL_H=[4,5,5,5,4];
 const SYMS=["fa","zhong","bai","wan1","wan2","wan3","wan4","cir1","cir2","cir3","bam1","bam2","bam3","bam4","chrys","plum"];
 const WEIGHTS={fa:6,zhong:6,bai:7,wan1:9,wan2:9,wan3:9,wan4:8,cir1:11,cir2:11,cir3:10,bam1:11,bam2:11,bam3:10,bam4:9,chrys:9,plum:9};
-const PAY={fa:[0.8,3,15],zhong:[0.8,3,15],bai:[0.5,2,9],wan1:[0.3,1.2,6],wan2:[0.3,1.2,6],wan3:[0.3,1.2,6],wan4:[0.4,1.5,7.5],
-  cir1:[0.15,0.6,3],cir2:[0.15,0.6,3],cir3:[0.2,0.8,4],bam1:[0.15,0.6,3],bam2:[0.15,0.6,3],bam3:[0.2,0.8,4],bam4:[0.25,1,5],
-  chrys:[0.25,1,5],plum:[0.25,1,5]};
+/* Hierarki pembayaran mengikuti aturan referensi (發 tertinggi, lalu 中,
+   bingkai putih, wan tertinggi, tong/bambu), diskala untuk pool 16 simbol
+   ZIP agar simulator tetap masuk akal; nilai = kelipatan taruhan per way. */
+const PAY={fa:[2,5,10],zhong:[1.6,4,8],bai:[1.2,3,6],wan1:[0.4,1,2],wan2:[0.4,1,2],wan3:[0.6,1.4,3],wan4:[1,2,3],
+  cir1:[0.2,0.6,1.2],cir2:[0.4,0.8,2],cir3:[0.6,1,2.4],bam1:[0.2,0.6,1.2],bam2:[0.2,0.6,1.2],bam3:[0.4,0.8,2],bam4:[0.6,1,2.4],
+  chrys:[0.4,1,2],plum:[0.4,1,2]};
 const NAMES={fa:"發 Naga hijau",zhong:"中 Naga merah",bai:"Bingkai putih",wan1:"一萬",wan2:"二萬",wan3:"三萬",wan4:"四萬",
   cir1:"Tong 1",cir2:"Tong 2",cir3:"Tong 3",bam1:"Bambu 1",bam2:"Bambu 2",bam3:"Bambu 3",bam4:"Bambu 4",
   chrys:"Bunga krisan",plum:"Bunga plum",wild:"WILD naga",scatter:"SCATTER ingot"};
 const BETS=[400,800,1200,2000,2500,4000,6000,8000,10000,20000,50000];
 const MULTS=[1,2,3,5];
+const FS_MULTS=[2,4,6,10];
+const multsFor=isFS=>isFS?FS_MULTS:MULTS;
+const fsAward=n=>10+Math.max(0,n-3)*2;
 const SCATTER_CHANCE=0.02, GOLD_CHANCE=0.13;
 const state={credit:100000,betIdx:5,spinning:false,auto:false,turbo:false,sound:true,
   board:null,tileH:96,colW:80,reelAnims:[],quickStop:false,fit:1,
-  fs:{active:false,remaining:0,played:0,total:0,win:0},
+  fs:{active:false,remaining:0,played:0,total:0,win:0},autoRemaining:0,
   forced:null,lastTotalWin:0,cascades:0};
 const bet=()=>BETS[state.betIdx];
 const $=id=>document.getElementById(id);
@@ -387,7 +393,10 @@ function randSym(){
 }
 function randCell(c,allowScatter){
   if(allowScatter&&Math.random()<SCATTER_CHANCE)return{sym:"scatter",gold:false};
-  return{sym:randSym(),gold:(c>=1&&c<=3&&Math.random()<GOLD_CHANCE)};
+  /* Free spin: semua simbol biasa reel 3 (tengah) tampil emas.
+     Spin biasa: ubin emas acak hanya di reel 2-4. */
+  const gold=state.fs.active?(c===2):(c>=1&&c<=3&&Math.random()<GOLD_CHANCE);
+  return{sym:randSym(),gold};
 }
 function genBoard(){
   if(state.forced){const b=state.forced;state.forced=null;return b;}
@@ -506,9 +515,14 @@ function setBanner(html,pop){
   bannerEl.innerHTML=html;
   if(pop){bannerEl.classList.remove("pop");void bannerEl.offsetWidth;bannerEl.classList.add("pop");}
 }
-function setMult(level){
-  const m=MULTS[Math.min(level,3)];
-  document.querySelectorAll(".mult").forEach(el=>el.classList.toggle("on",+el.dataset.m===m));
+function setMult(level,isFS){
+  const mults=multsFor(isFS);
+  const m=mults[Math.min(level,3)];
+  document.querySelectorAll(".mult").forEach((el,i)=>{
+    el.textContent="×"+mults[i];
+    el.dataset.m=mults[i];
+    el.classList.toggle("on",i===Math.min(level,3));
+  });
 }
 function counterTo(el,from,to,dur){
   return new Promise(res=>{
@@ -751,14 +765,14 @@ async function spinOnce(isFS){
     if(state.credit<bet()){setBanner("KREDIT TIDAK CUKUP — KETUK KREDIT");state.auto=false;syncButtons();return 0;}
     state.credit-=bet();refreshMoney();
   }
-  state.quickStop=false;setMult(0);
+  state.quickStop=false;setMult(0,isFS);
   if(!isFS)setBanner("SEMOGA BERUNTUNG!");
   const board=genBoard();
   await animateReels(board);
   const scatterCount=board.flat().filter(x=>x.sym==="scatter").length;
   let totalWin=0,level=0;
   while(true){
-    const mult=MULTS[Math.min(level,3)];setMult(level);
+    const mult=multsFor(isFS)[Math.min(level,3)];setMult(level,isFS);
     const wins=evaluate(board,mult);
     if(!wins.length)break;
     state.cascades++;
@@ -771,7 +785,7 @@ async function spinOnce(isFS){
     level++;
     if(level>12)break;
   }
-  setMult(Math.min(level,3));
+  setMult(Math.min(level,3),isFS);
   state.credit+=totalWin;refreshMoney();
   state.lastTotalWin=totalWin;
   if(isFS){
@@ -784,19 +798,21 @@ async function spinOnce(isFS){
   }
   if(scatterCount>=3){
     if(state.fs.active){
-      state.fs.remaining+=5;state.fs.total+=5;
+      const award=fsAward(scatterCount);
+      state.fs.remaining+=award;state.fs.total+=award;
       $("fsIntroTitle").textContent="RETRIGGER!";
-      $("fsIntroSub").textContent="+5 FREE SPIN";
+      $("fsIntroSub").textContent="+"+award+" FREE SPIN";
       sndScatter();await flyDragon();await waitOverlay("fsIntro",1500);
     }else{
-      state.fs={active:true,remaining:15,played:0,total:15,win:0};
+      const award=fsAward(scatterCount);
+      state.fs={active:true,remaining:award,played:0,total:award,win:0};
       $("fsIntroTitle").textContent="FREE SPIN!";
-      $("fsIntroSub").textContent="15 SPIN GRATIS";
+      $("fsIntroSub").textContent=award+" SPIN GRATIS";
       sndScatter();await flyDragon();await waitOverlay("fsIntro",1700);
     }
   }
   if(!state.fs.active&&totalWin>=bet()*20){
-    await bigWin(totalWin,totalWin>=bet()*50?"MEGA WIN!":"BIG WIN!");
+    await bigWin(totalWin,totalWin>=bet()*50?"SUPER MEGA WIN!":totalWin>=bet()*35?"MEGA WIN!":"BIG WIN!");
   }
   return totalWin;
 }
@@ -809,10 +825,10 @@ async function runFreeSpins(){
     await spinOnce(true);
   }
   const fsWin=state.fs.win;
-  state.fs.active=false;syncSpinBtn();
+  state.fs.active=false;syncSpinBtn();setMult(0,false);
   if(fsWin>0){
     setBanner(`TOTAL FREE SPIN <span class="amt">${fmtShort(fsWin)}</span>`,true);
-    if(fsWin>=bet()*20)await bigWin(fsWin,"BIG WIN!");
+    if(fsWin>=bet()*20)await bigWin(fsWin,fsWin>=bet()*50?"SUPER MEGA WIN!":fsWin>=bet()*35?"MEGA WIN!":"BIG WIN!");
   }
 }
 async function doSpin(){
@@ -827,6 +843,10 @@ async function doSpin(){
     await spinOnce(false);
     if(state.fs.active)await runFreeSpins();
     while(state.auto&&state.credit>=bet()){
+      if(state.autoRemaining>0){
+        state.autoRemaining--;syncButtons();
+        if(state.autoRemaining===0){state.auto=false;syncButtons();break;}
+      }
       await sleep(state.turbo?120:320);
       if(!state.auto)break;
       await spinOnce(false);
@@ -848,7 +868,7 @@ function syncSpinBtn(){
 function syncButtons(){
   $("turboBtn").classList.toggle("on",state.turbo);
   $("autoBtn").classList.toggle("on",state.auto);
-  $("autoLbl").textContent=state.auto?"STOP":"AUTO";
+  $("autoLbl").textContent=state.auto?(state.autoRemaining>0?"STOP "+state.autoRemaining:"STOP"):"AUTO";
   $("soundIco").textContent=state.sound?"🔊":"🔇";
   $("soundBtn").classList.toggle("on",state.sound);
   $("betMinus").disabled=state.spinning||state.fs.active;
@@ -866,11 +886,13 @@ function paytableHTML(){
   }).join("");
   return `<h2>Tabel Pembayaran</h2>${rows}
     <div class="payRow"><div class="mini special">${tileHTML({sym:"wild",gold:false})}</div>
-      <div>WILD</div><div class="vals">Pengganti semua simbol<br><small>dari ubin emas menang</small></div></div>
+      <div>WILD</div><div class="vals">Pengganti semua simbol<br><small>kecuali SCATTER • dari ubin emas menang</small></div></div>
     <div class="payRow"><div class="mini special">${tileHTML({sym:"scatter",gold:false})}</div>
-      <div>SCATTER ingot</div><div class="vals">3+ = 15 FREE SPIN<br><small>di dalam free spin +5</small></div></div>
-    <p style="margin-top:12px">Menang dihitung <b>ways dari kiri</b>: simbol sama (WILD ikut) di kolom berurutan mulai kolom pertama, minimal 3 kolom. Jumlah ways = perkalian jumlah simbol tiap kolom.</p>
-    <p>Simbol menang hilang, kolom runtuh, multiplier cascade naik ×1 → ×2 → ×3 → ×5. Ubin emas di reel 2–4 yang ikut menang berubah jadi WILD.</p>
+      <div>SCATTER ingot</div><div class="vals">3 = 10 FREE SPIN<br><small>tiap scatter tambahan +2 • bisa retrigger</small></div></div>
+    <p style="margin-top:12px">Papan 4-5-5-5-4 = <b>2.000 ways</b>. Menang dihitung <b>dari kiri</b>: simbol sama (WILD ikut) di kolom berurutan mulai kolom pertama, minimal 3 kolom. Jumlah ways = perkalian jumlah simbol tiap kolom, lalu dikali nilai simbol dan multiplier.</p>
+    <p>Simbol menang hilang, kolom runtuh, multiplier cascade naik ×1 → ×2 → ×3 → ×5. Ubin emas hanya muncul di reel 2–4; yang ikut menang berubah jadi WILD untuk ronde cascade berikutnya.</p>
+    <p><b>Free spin:</b> 3 scatter = 10 spin, tiap scatter tambahan +2, bisa retrigger. Selama free spin semua simbol biasa di reel tengah tampil emas dan multiplier menjadi ×2 → ×4 → ×6 → ×10.</p>
+    <p>Nilai simbol diadaptasi ke pool 16 simbol ZIP (hierarki 發 &gt; 中 &gt; bingkai putih &gt; wan &gt; tong/bambu), bukan tabel persis permainan aslinya.</p>
     <p>Simulator hiburan, kredit virtual tanpa nilai uang. Ketuk KREDIT untuk edit saldo.</p>
     <div class="btnRow"><button class="btn ok" onclick="closeModal()">OKE</button></div>`;
 }
@@ -903,6 +925,18 @@ function bindBetModal(){
   $("betStepPlus").onclick=()=>{if(state.betIdx<BETS.length-1)state.betIdx++;sync();sndClick();};
 }
 function openBetModal(){if(state.spinning||state.fs.active)return;openModal(betModalHTML());bindBetModal();}
+function autoModalHTML(){
+  return `<h2>Auto Spin</h2>
+    <p style="text-align:center">Pilih jumlah spin otomatis.</p>
+    <div class="chips">${[10,30,50,100,0].map(v=>`<button class="chip autoChip" data-v="${v}">${v===0?"∞":v+"×"}</button>`).join("")}</div>
+    <div class="btnRow"><button class="btn cancel" onclick="closeModal()">BATAL</button></div>`;
+}
+function bindAutoModal(){
+  document.querySelectorAll(".autoChip").forEach(ch=>ch.onclick=()=>{
+    state.autoRemaining=+ch.dataset.v;state.auto=true;closeModal();syncButtons();sndClick();
+    if(!state.spinning)doSpin();
+  });
+}
 function bindSaldo(){
   document.querySelectorAll(".chip").forEach(ch=>ch.onclick=()=>{$("saldoInput").value=ch.dataset.v;});
   $("saldoOk").onclick=()=>{
@@ -915,7 +949,10 @@ spinBtn.addEventListener("click",()=>{beep(440,0.05,"triangle",0.04);doSpin();})
 $("betMinus").onclick=()=>{if(state.betIdx>0)state.betIdx--;refreshMoney();beep(330,0.05,"triangle",0.04);};
 $("betPlus").onclick=()=>{if(state.betIdx<BETS.length-1)state.betIdx++;refreshMoney();beep(523,0.05,"triangle",0.04);};
 $("turboBtn").onclick=()=>{state.turbo=!state.turbo;syncButtons();};
-$("autoBtn").onclick=()=>{state.auto=!state.auto;syncButtons();if(state.auto&&!state.spinning)doSpin();};
+$("autoBtn").onclick=()=>{
+  if(state.auto){state.auto=false;state.autoRemaining=0;syncButtons();}
+  else if(!state.spinning){openModal(autoModalHTML());bindAutoModal();}
+};
 $("soundBtn").onclick=()=>{state.sound=!state.sound;syncButtons();};
 $("infoBtn").onclick=()=>openModal(paytableHTML());
 $("menuBtn").onclick=()=>openModal(paytableHTML());
@@ -934,7 +971,7 @@ if(window.visualViewport){
 }
 window.MW={
   state:()=>({credit:state.credit,bet:bet(),spinning:state.spinning,auto:state.auto,turbo:state.turbo,
-    fs:{...state.fs},audioLog:state.audioLog||[],lastTotalWin:state.lastTotalWin,cascades:state.cascades,fit:state.fit,
+    fs:{...state.fs},autoRemaining:state.autoRemaining,audioLog:state.audioLog||[],lastTotalWin:state.lastTotalWin,cascades:state.cascades,fit:state.fit,
     viewport:{w:visualViewport?visualViewport.width:innerWidth,h:visualViewport?visualViewport.height:innerHeight},
     board:state.board?state.board.map(col=>col.map(c=>c.sym+(c.gold?"*":""))):null}),
   spin:()=>doSpin(),
