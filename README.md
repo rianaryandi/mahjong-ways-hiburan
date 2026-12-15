@@ -1,32 +1,25 @@
-# Mahjong Arcade — Complete Animated Simulator
+# Mahjong Hiburan — Simulator Kredit Virtual
 
-Simulator web mobile portrait dengan kredit virtual. Ini adalah implementasi original yang terinspirasi dari referensi visual yang diberikan, bukan game resmi atau salinan pixel-perfect.
+Web simulator Mahjong portrait untuk hiburan/konten. Semua saldo, taruhan, kemenangan, dan free spin hanya angka simulasi lokal di browser, tanpa nilai uang. Tidak ada deposit, pembayaran, penarikan, login, atau koneksi ke situs judi.
 
-## Isi paket
-- `index.html`, `style.css`, `app.js` — seluruh source website.
-- `assets/mahjong-arcade-mockup-bg.png` — latar ilustrasi portrait.
-- `assets/tiles/*.webp` — tile Mahjong individual beresolusi 512×512.
-- `assets/tiles/wild.webp` dan `assets/tiles/scatter.webp` — artwork WILD naga merah dan SCATTER ingot hijau-emas.
+## Isi
+
+- `index.html` — seluruh aplikasi dalam satu file (layout, simbol SVG gambar ulang, mesin permainan). Tanpa aset eksternal.
 - `vercel.json` — konfigurasi hosting statis Vercel.
 
-## Fitur simulator
-- Grid 5×5, simbol Mahjong individual, WILD dan SCATTER bergambar.
-- Kredit virtual, kontrol taruhan, MAX BET, SPIN dan AUTO (maksimal 10 putaran).
-- Hitungan kemenangan demo, free spins virtual, total kemenangan, dan riwayat putaran.
-- Animasi reel rolling/blur, reveal tile berurutan, highlight kemenangan, glow WILD/SCATTER, banner kemenangan, partikel emas dan screen shake.
-- Layout portrait responsif dan dukungan `prefers-reduced-motion`.
+## Fitur
+
+- Papan 4-5-5-5-4, ribbon multiplier ×1 ×2 ×3 ×5, banner hijau, area kontrol emas, bar KREDIT/TARUHAN.
+- Simbol gameplay: 發, 中, bingkai putih, 八萬, tong 2/3/5, bambu tunggal/cluster, ubin emas, WILD ingot, SCATTER 勝 medali emas.
+- Reel vertikal kontinu berhenti per kolom, scatter anticipation, cascade runtuh, ubin emas menang berubah jadi WILD, multiplier naik per cascade.
+- Hitungan ways dari kiri, 3+ scatter = 15 free spin otomatis, retrigger +5, BIG WIN overlay, turbo/auto/quick-stop, edit saldo dengan mengetuk KREDIT.
 
 ## Jalankan
-Buka `index.html` langsung, atau jalankan server lokal:
+
+Buka `index.html` langsung, atau:
 
 ```bash
-python -m http.server 8080
+python3 -m http.server 8080
 ```
 
-Buka `http://localhost:8080`.
-
-## Deploy ke Vercel
-Upload seluruh folder project ke repository GitHub, lalu import repository tersebut ke Vercel. Tidak perlu build command; gunakan root project sebagai output statis.
-
-## Catatan penting
-Semua saldo, taruhan, hasil, dan free spins hanya angka simulasi lokal di browser dan tidak memiliki nilai uang. Tidak ada deposit, pembayaran, penarikan, atau koneksi ke situs judi.
+Lalu buka `http://localhost:8080`.
