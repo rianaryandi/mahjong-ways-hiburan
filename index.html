@@ -8,14 +8,16 @@
   *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{height:100%}
   body{
-    font-family:Arial,Helvetica,sans-serif;color:#fff;overflow:hidden;
+    font-family:Arial,Helvetica,sans-serif;color:#fff;overflow:hidden;position:fixed;inset:0;
     background:radial-gradient(120% 90% at 50% 0%,#7a1a12 0%,#4a0d0a 55%,#2b0605 100%);
-    display:flex;justify-content:center;
   }
+  /* Stage desain tetap 412x860, diskala utuh mengikuti viewport nyata
+     (termasuk address bar browser) supaya tidak zoom/crop di HP mana pun. */
   #stage{
-    width:min(100vw,470px);height:100dvh;display:flex;flex-direction:column;
+    width:412px;height:860px;display:flex;flex-direction:column;flex:0 0 auto;
     background:linear-gradient(180deg,#f6d488 0,#eebd5e 8%,#e8a83c 100%);
-    box-shadow:0 0 40px rgba(0,0,0,.55);position:relative;
+    box-shadow:0 0 40px rgba(0,0,0,.55);position:absolute;left:50%;top:50%;
+    transform:translate(-50%,-50%) scale(var(--fit,1));transform-origin:center center;
   }
   #ribbon{
     flex:0 0 auto;display:flex;align-items:center;justify-content:space-around;
@@ -45,8 +47,9 @@
   #board.dim .tile:not(.winCell):not(.scatterGlow){filter:brightness(.55) saturate(.8)}
   .col{flex:1 1 0;position:relative;overflow:hidden}
   .col.anticipate{background:linear-gradient(180deg,rgba(255,215,80,.28),rgba(255,215,80,.05) 70%)}
-  .strip{position:absolute;left:0;right:0;top:0;will-change:transform}
-  .strip.spinning{filter:blur(1.1px) saturate(1.15)}
+  .strip{position:absolute;left:0;right:0;top:0;will-change:transform,filter}
+  .strip.spinning{filter:blur(2.8px) brightness(1.07) saturate(1.2)}
+  .tile.falling{will-change:transform,filter}
   .tile{position:relative;width:100%;height:var(--th,96px)}
   .tile.settled{position:absolute;left:0;right:0;top:0;will-change:transform}
   .tile::before{
@@ -78,11 +81,11 @@
     flex:0 0 auto;text-align:center;padding:11px 8px;z-index:3;
     background:linear-gradient(180deg,#0d8a74,#066653);
     border-top:3px solid #f3c34d;border-bottom:3px solid #b97e12;
-    font-size:21px;font-weight:900;letter-spacing:1px;color:#fff;
-    text-shadow:0 2px 3px rgba(0,0,0,.45);min-height:52px;
-    display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;
+    font-size:19px;font-weight:900;letter-spacing:.6px;color:#fff;white-space:nowrap;
+    text-shadow:0 2px 3px rgba(0,0,0,.45);min-height:52px;overflow:hidden;
+    display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:nowrap;
   }
-  #banner .amt{color:#ffe23d;font-size:24px}
+  #banner .amt{color:#ffe23d;font-size:22px}
   #banner.pop{animation:bannerPop .3s ease}
   @keyframes bannerPop{0%{transform:scale(1)}40%{transform:scale(1.045)}100%{transform:scale(1)}}
   #controls{
@@ -160,13 +163,13 @@
   .chip:active{transform:scale(.93)}
   #bigWin{background:radial-gradient(80% 60% at 50% 45%,rgba(120,40,0,.55),rgba(30,4,4,.88));flex-direction:column;cursor:pointer}
   #bigWinTitle{
-    font-size:min(58px,13.5vw);font-weight:900;font-style:italic;white-space:nowrap;letter-spacing:1px;text-align:center;
+    font-size:56px;font-weight:900;font-style:italic;white-space:nowrap;letter-spacing:1px;text-align:center;
     background:linear-gradient(180deg,#fff6c0,#ffd83d 45%,#e08a00);
     -webkit-background-clip:text;background-clip:text;color:transparent;
     filter:drop-shadow(0 4px 0 #7a3d00) drop-shadow(0 0 22px rgba(255,200,40,.8));
     animation:bigPop .45s cubic-bezier(.2,1.6,.4,1);
   }
-  #bigWinAmt{font-size:min(40px,9vw);white-space:nowrap;font-weight:900;color:#fff;text-shadow:0 3px 6px rgba(0,0,0,.6);margin-top:8px}
+  #bigWinAmt{font-size:38px;white-space:nowrap;font-weight:900;color:#fff;text-shadow:0 3px 6px rgba(0,0,0,.6);margin-top:8px}
   #bigWinHint{margin-top:16px;font-size:13px;letter-spacing:2px;color:rgba(255,255,255,.8)}
   @keyframes bigPop{from{transform:scale(.3) rotate(-6deg)}to{transform:scale(1) rotate(0)}}
   .coin{
@@ -175,7 +178,7 @@
     box-shadow:inset 0 0 0 2px rgba(150,90,0,.7),0 2px 5px rgba(0,0,0,.4);
     animation:coinFall linear forwards;
   }
-  @keyframes coinFall{to{transform:translateY(110dvh) rotate(560deg)}}
+  @keyframes coinFall{to{transform:translateY(920px) rotate(560deg)}}
   #fsIntro{background:rgba(30,4,4,.66);flex-direction:column;cursor:pointer}
   #fsIntroTitle{
     font-size:46px;font-weight:900;font-style:italic;text-align:center;color:#ffe23d;
@@ -214,7 +217,7 @@
       <div id="creditBox" title="Ketuk untuk edit saldo"><span class="lbl">KREDIT</span> <span id="creditVal">Rp 100.000,00</span></div>
       <div><span class="lbl">TARUHAN</span> <span id="betVal">Rp 4.000,00</span></div>
     </div>
-    <div id="simLbl">SIMULATOR HIBURAN • KREDIT VIRTUAL • v3.0</div>
+    <div id="simLbl">SIMULATOR HIBURAN • KREDIT VIRTUAL • v3.1</div>
   </div>
   <div class="overlay" id="modalOverlay"><div class="card" id="modalCard"></div></div>
   <div class="overlay" id="fsIntro">
@@ -240,7 +243,7 @@ const BETS=[1000,2000,4000,6000,8000,10000,20000,50000,100000];
 const MULTS=[1,2,3,5];
 const SCATTER_CHANCE=0.075, GOLD_CHANCE=0.13;
 const state={credit:100000,betIdx:2,spinning:false,auto:false,turbo:false,sound:true,
-  board:null,tileH:96,colW:80,reelAnims:[],quickStop:false,
+  board:null,tileH:96,colW:80,reelAnims:[],blurAnims:[],quickStop:false,fit:1,
   fs:{active:false,remaining:0,played:0,total:0,win:0},
   forced:null,lastTotalWin:0,cascades:0};
 const bet=()=>BETS[state.betIdx];
@@ -321,6 +324,18 @@ function measure(){
   state.colW=w/5;state.tileH=state.colW*1.24;
   boardEl.style.height=(state.tileH*5)+"px";
   boardEl.style.setProperty("--th",state.tileH+"px");
+}
+/* Skala stage desain 412x860 utuh mengikuti viewport nyata.
+   visualViewport memperhitungkan address bar browser HP; dvh jadi fallback. */
+const DESIGN_W=412,DESIGN_H=860;
+function fitStage(){
+  const vv=window.visualViewport;
+  const vw=vv?vv.width:innerWidth;
+  const vh=vv?vv.height:innerHeight;
+  const scale=Math.min(vw/DESIGN_W,vh/DESIGN_H);
+  state.fit=scale;
+  document.documentElement.style.setProperty("--fit",scale.toFixed(5));
+  return scale;
 }
 const baseY=c=>(COL_H[c]===4?state.tileH*0.5:0);
 const rowY=(c,r)=>baseY(c)+r*state.tileH;
@@ -431,9 +446,19 @@ async function animateReels(board){
       {transform:`translateY(${restY-state.tileH*0.025}px)`,offset:0.95},
       {transform:`translateY(${restY}px)`,offset:1}
     ],{duration:dur,easing:"cubic-bezier(.25,.75,.3,1)",fill:"forwards"});
-    state.reelAnims[c]=anim;
+    /* Blur gerak: kuat saat reel kencang, menipis saat melambat,
+       hilang tepat sebelum berhenti supaya gambar langsung nyata/tajam. */
+    const blurAnim=strip.animate([
+      {filter:"blur(0px) brightness(1) saturate(1)",offset:0},
+      {filter:"blur(2.8px) brightness(1.07) saturate(1.2)",offset:0.10},
+      {filter:"blur(3.1px) brightness(1.08) saturate(1.22)",offset:0.52},
+      {filter:"blur(1.5px) brightness(1.04) saturate(1.12)",offset:0.80},
+      {filter:"blur(0px) brightness(1) saturate(1)",offset:0.90},
+      {filter:"blur(0px) brightness(1) saturate(1)",offset:1}
+    ],{duration:dur,easing:"linear",fill:"forwards"});
+    state.reelAnims[c]=anim;state.blurAnims[c]=blurAnim;
     return anim.finished.then(()=>{
-      strip.classList.remove("spinning");sndStop();
+      strip.classList.remove("spinning");strip.style.filter="none";sndStop();
       landedScatters[c]=colCells.filter(x=>x.sym==="scatter").length;
       if(landedScatters[c])sndScatter();
       const soFar=landedScatters.reduce((a,b)=>a+b,0);
@@ -445,7 +470,9 @@ async function animateReels(board){
         });
         for(let k=c+1;k<5;k++){
           colEls[k].classList.add("anticipate");
-          if(state.reelAnims[k])state.reelAnims[k].playbackRate=state.turbo?0.55:0.42;
+          const rate=state.turbo?0.55:0.42;
+          if(state.reelAnims[k])state.reelAnims[k].playbackRate=rate;
+          if(state.blurAnims[k])state.blurAnims[k].playbackRate=rate;
         }
       }
     }).catch(()=>{});
@@ -536,16 +563,21 @@ async function cascade(board,wins){
         cell.el.dataset.r=r;cell.el.classList.remove("winCell");
       }
     });
+    newCol.forEach(cell=>{
+      if(cell.el){cell.el.classList.add("falling");cell.el.style.filter="blur(2.1px) brightness(1.06)";}
+    });
     void boardEl.offsetWidth;
     newCol.forEach((cell,r)=>{
       if(cell.el){
-        cell.el.style.transition=`transform ${state.turbo?260:440}ms cubic-bezier(.3,1.25,.45,1)`;
+        const fallMs=state.turbo?260:440;
+        cell.el.style.transition=`transform ${fallMs}ms cubic-bezier(.3,1.25,.45,1), filter ${Math.round(fallMs*0.72)}ms ease-out`;
         cell.el.style.transform=`translateY(${rowY(c,r)}px)`;
+        cell.el.style.filter="blur(0px) brightness(1)";
       }
     });
   }
   await sleep(state.turbo?300:500);
-  document.querySelectorAll(".tile.settled").forEach(el=>{el.style.transition="";el.classList.remove("winCell","flipWild");});
+  document.querySelectorAll(".tile.settled").forEach(el=>{el.style.transition="";el.style.filter="";el.classList.remove("winCell","flipWild","falling");});
   state.board=board;
 }
 
@@ -581,7 +613,7 @@ async function bigWin(amount,title){
 
 async function spinOnce(isFS){
   if(!isFS){
-    if(state.credit<bet()){setBanner("KREDIT TIDAK CUKUP — KETUK KREDIT UNTUK EDIT SALDO");state.auto=false;syncButtons();return 0;}
+    if(state.credit<bet()){setBanner("KREDIT TIDAK CUKUP — KETUK KREDIT");state.auto=false;syncButtons();return 0;}
     state.credit-=bet();refreshMoney();
   }
   state.quickStop=false;setMult(0);
@@ -652,6 +684,7 @@ async function doSpin(){
   if(state.spinning){
     state.quickStop=true;
     state.reelAnims.forEach(a=>{if(a)a.playbackRate=3.6;});
+    state.blurAnims.forEach(a=>{if(a)a.playbackRate=3.6;});
     boardEl.classList.remove("dim");
     return;
   }
@@ -665,9 +698,9 @@ async function doSpin(){
       await spinOnce(false);
       if(state.fs.active)await runFreeSpins();
     }
-    if(state.auto&&state.credit<bet()){state.auto=false;setBanner("KREDIT TIDAK CUKUP — KETUK KREDIT UNTUK EDIT SALDO");}
+    if(state.auto&&state.credit<bet()){state.auto=false;setBanner("KREDIT TIDAK CUKUP — KETUK KREDIT");}
   }finally{
-    state.spinning=false;state.reelAnims=[];syncButtons();syncSpinBtn();
+    state.spinning=false;state.reelAnims=[];state.blurAnims=[];syncButtons();syncSpinBtn();
   }
 }
 function syncSpinBtn(){
@@ -734,16 +767,19 @@ $("infoBtn").onclick=()=>openModal(paytableHTML());
 $("menuBtn").onclick=()=>openModal(paytableHTML());
 $("creditBox").onclick=()=>{if(!state.spinning){openModal(editSaldoHTML());bindSaldo();}};
 
-buildColumns();measure();refreshMoney();syncButtons();syncSpinBtn();
+buildColumns();fitStage();measure();refreshMoney();syncButtons();syncSpinBtn();
 renderSettled(genBoard());
-let resizeT=null;
-addEventListener("resize",()=>{
-  clearTimeout(resizeT);
-  resizeT=setTimeout(()=>{measure();if(!state.spinning&&state.board)renderSettled(state.board);},120);
-});
+/* Address bar muncul/hilang, rotasi, dan resize: skala ulang stage saja,
+   papan desain tetap sehingga permainan yang jalan tidak terganggu. */
+addEventListener("resize",fitStage);
+addEventListener("orientationchange",()=>setTimeout(fitStage,60));
+if(window.visualViewport){
+  visualViewport.addEventListener("resize",fitStage);
+}
 window.MW={
   state:()=>({credit:state.credit,bet:bet(),spinning:state.spinning,auto:state.auto,turbo:state.turbo,
-    fs:{...state.fs},lastTotalWin:state.lastTotalWin,cascades:state.cascades,
+    fs:{...state.fs},lastTotalWin:state.lastTotalWin,cascades:state.cascades,fit:state.fit,
+    viewport:{w:visualViewport?visualViewport.width:innerWidth,h:visualViewport?visualViewport.height:innerHeight},
     board:state.board?state.board.map(col=>col.map(c=>c.sym+(c.gold?"*":""))):null}),
   spin:()=>doSpin(),
   setCredit:v=>{state.credit=v;refreshMoney();},
