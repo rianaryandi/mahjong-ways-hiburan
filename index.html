@@ -293,7 +293,7 @@
       <div id="creditBox" title="Ketuk untuk edit saldo"><span class="lbl">KREDIT</span> <span id="creditVal">Rp 100.000,00</span></div>
       <div id="betBox" title="Ketuk untuk pilih taruhan"><span class="lbl">TARUHAN</span> <span id="betVal">Rp 4.000,00</span></div>
     </div>
-    <div id="simLbl">SIMULATOR HIBURAN • KREDIT VIRTUAL • v3.7</div>
+    <div id="simLbl">SIMULATOR HIBURAN • KREDIT VIRTUAL • v3.8</div>
   </div>
   <div class="overlay" id="modalOverlay"><div class="card" id="modalCard"></div></div>
   <div class="overlay" id="fsIntro">
@@ -493,7 +493,7 @@ function sndScatterCount(n){
   }else if(n===2){
     [659,831].forEach((f,i)=>beep(f,0.34,"triangle",0.06,i*0.16));
     [0,0.18,0.36,0.54].forEach(d=>noiseHit(0.09,420,0.16,d));
-    sndGong();if(!state.fs.active)speakGuide("Satu lagi!");
+    sndGong();
   }else if(n>=3){
     [0,0.14,0.28,0.42].forEach(d=>noiseHit(0.11,380,0.18,d));
     sndGong();
