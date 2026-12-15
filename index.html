@@ -47,9 +47,8 @@
   #board.dim .tile:not(.winCell):not(.scatterGlow){filter:brightness(.55) saturate(.8)}
   .col{flex:1 1 0;position:relative;overflow:hidden}
   .col.anticipate{background:linear-gradient(180deg,rgba(255,215,80,.28),rgba(255,215,80,.05) 70%)}
-  .strip{position:absolute;left:0;right:0;top:0;will-change:transform,filter}
-  .strip.spinning{filter:blur(2.8px) brightness(1.07) saturate(1.2)}
-  .tile.falling{will-change:transform,filter}
+  .strip{position:absolute;left:0;right:0;top:0;will-change:transform;filter:none}
+  .tile.falling{will-change:transform;filter:none}
   .tile{position:relative;width:100%;height:var(--th,96px)}
   .tile.settled{position:absolute;left:0;right:0;top:0;will-change:transform}
   .tile::before{
@@ -70,9 +69,12 @@
   }
   .tile.scatterGlow svg{filter:drop-shadow(0 0 9px rgba(255,200,40,.95))}
   .tile.vanish{transition:transform .26s ease,opacity .26s ease;opacity:0}
-  .tile.flipWild{animation:flipWild .5s ease}
+  .tile.winFlip{animation:winFlip .58s cubic-bezier(.35,.05,.25,1) both;transform-origin:50% 50%;transform-style:preserve-3d}
+  .tile.flipReturn{animation:flipReturn .32s cubic-bezier(.35,.05,.25,1) both;transform-origin:50% 50%;transform-style:preserve-3d}
+  .tile.flipWild svg{transform:rotateY(180deg)}
   @keyframes winPulse{from{filter:brightness(1)}to{filter:brightness(1.22)}}
-  @keyframes flipWild{0%{rotate:y 0deg}50%{rotate:y 90deg;scale:1.12}100%{rotate:y 0deg}}
+  @keyframes winFlip{0%{rotate:y 0deg;scale:1}48%{rotate:y 88deg;scale:1.1}52%{rotate:y 92deg;scale:1.1}100%{rotate:y 180deg;scale:1.03}}
+  @keyframes flipReturn{0%{rotate:y 180deg;scale:1.03}50%{rotate:y 90deg;scale:1.08}100%{rotate:y 0deg;scale:1}}
   .spark{
     position:absolute;width:7px;height:7px;border-radius:50%;pointer-events:none;z-index:6;
     background:radial-gradient(circle,#fff6c0,#ffb400);box-shadow:0 0 8px #ffcf3d;
@@ -217,7 +219,7 @@
       <div id="creditBox" title="Ketuk untuk edit saldo"><span class="lbl">KREDIT</span> <span id="creditVal">Rp 100.000,00</span></div>
       <div><span class="lbl">TARUHAN</span> <span id="betVal">Rp 4.000,00</span></div>
     </div>
-    <div id="simLbl">SIMULATOR HIBURAN • KREDIT VIRTUAL • v3.1</div>
+    <div id="simLbl">SIMULATOR HIBURAN • KREDIT VIRTUAL • v3.2</div>
   </div>
   <div class="overlay" id="modalOverlay"><div class="card" id="modalCard"></div></div>
   <div class="overlay" id="fsIntro">
@@ -243,7 +245,7 @@ const BETS=[1000,2000,4000,6000,8000,10000,20000,50000,100000];
 const MULTS=[1,2,3,5];
 const SCATTER_CHANCE=0.075, GOLD_CHANCE=0.13;
 const state={credit:100000,betIdx:2,spinning:false,auto:false,turbo:false,sound:true,
-  board:null,tileH:96,colW:80,reelAnims:[],blurAnims:[],quickStop:false,fit:1,
+  board:null,tileH:96,colW:80,reelAnims:[],quickStop:false,fit:1,
   fs:{active:false,remaining:0,played:0,total:0,win:0},
   forced:null,lastTotalWin:0,cascades:0};
 const bet=()=>BETS[state.betIdx];
@@ -428,7 +430,7 @@ async function animateReels(board){
   const jobs=board.map((colCells,c)=>{
     const col=colEls[c];col.innerHTML="";col.classList.remove("anticipate");
     const filler=14+c*3;
-    const strip=document.createElement("div");strip.className="strip spinning";
+    const strip=document.createElement("div");strip.className="strip";strip.style.filter="none";
     const cells=[];
     for(let i=0;i<filler;i++)cells.push(randCell(c,false));
     if(COL_H[c]===4)cells.push(randCell(c,false));
@@ -446,19 +448,9 @@ async function animateReels(board){
       {transform:`translateY(${restY-state.tileH*0.025}px)`,offset:0.95},
       {transform:`translateY(${restY}px)`,offset:1}
     ],{duration:dur,easing:"cubic-bezier(.25,.75,.3,1)",fill:"forwards"});
-    /* Blur gerak: kuat saat reel kencang, menipis saat melambat,
-       hilang tepat sebelum berhenti supaya gambar langsung nyata/tajam. */
-    const blurAnim=strip.animate([
-      {filter:"blur(0px) brightness(1) saturate(1)",offset:0},
-      {filter:"blur(2.8px) brightness(1.07) saturate(1.2)",offset:0.10},
-      {filter:"blur(3.1px) brightness(1.08) saturate(1.22)",offset:0.52},
-      {filter:"blur(1.5px) brightness(1.04) saturate(1.12)",offset:0.80},
-      {filter:"blur(0px) brightness(1) saturate(1)",offset:0.90},
-      {filter:"blur(0px) brightness(1) saturate(1)",offset:1}
-    ],{duration:dur,easing:"linear",fill:"forwards"});
-    state.reelAnims[c]=anim;state.blurAnims[c]=blurAnim;
+    state.reelAnims[c]=anim;
     return anim.finished.then(()=>{
-      strip.classList.remove("spinning");strip.style.filter="none";sndStop();
+      strip.style.filter="none";sndStop();
       landedScatters[c]=colCells.filter(x=>x.sym==="scatter").length;
       if(landedScatters[c])sndScatter();
       const soFar=landedScatters.reduce((a,b)=>a+b,0);
@@ -472,7 +464,6 @@ async function animateReels(board){
           colEls[k].classList.add("anticipate");
           const rate=state.turbo?0.55:0.42;
           if(state.reelAnims[k])state.reelAnims[k].playbackRate=rate;
-          if(state.blurAnims[k])state.blurAnims[k].playbackRate=rate;
         }
       }
     }).catch(()=>{});
@@ -523,21 +514,40 @@ async function cascade(board,wins){
   }));
   const goldSet=new Set(goldToWild.map(x=>x.c+","+x.r));
   boardEl.classList.add("dim");
-  wins.forEach(w=>w.cells.forEach(({cell})=>{if(cell.el)cell.el.classList.add("winCell");}));
-  await sleep(state.turbo?330:620);
+  const flipMs=state.turbo?340:580;
+  const returnMs=state.turbo?200:320;
+  wins.forEach(w=>w.cells.forEach(({cell})=>{
+    if(!cell.el)return;
+    cell.el.classList.add("winCell","winFlip");
+    cell.el.style.animationDuration=flipMs+"ms";
+    cell.el.style.filter="none";
+  }));
+  /* Ubin emas diganti WILD tepat saat kartu edge-on di tengah flip,
+     lalu sisi belakangnya terbuka sebagai WILD yang terbaca normal. */
+  setTimeout(()=>{
+    goldToWild.forEach(({cell})=>{
+      if(!cell.el)return;
+      cell.sym="wild";cell.gold=false;
+      cell.el.classList.remove("gold");
+      cell.el.classList.add("special","flipWild");
+      cell.el.innerHTML=tileSVG(cell);
+    });
+  },Math.round(flipMs/2));
+  await sleep(flipMs+40);
   wins.forEach(w=>w.cells.forEach(({c,r,cell})=>{
     if(!cell.el)return;
     if(goldSet.has(c+","+r)){
-      cell.sym="wild";cell.gold=false;
-      cell.el.className="tile settled special flipWild winCell";
-      cell.el.innerHTML=tileSVG(cell);
+      cell.el.classList.remove("winFlip");
+      cell.el.classList.add("flipReturn");
+      cell.el.style.animationDuration=returnMs+"ms";
+      setTimeout(()=>{if(cell.el)cell.el.classList.remove("flipWild");},Math.round(returnMs/2));
     }else{
       sparksAt(cell.el);
       cell.el.style.transform+= " scale(.55)";
       cell.el.classList.add("vanish");
     }
   }));
-  await sleep(state.turbo?150:280);
+  await sleep(Math.max(state.turbo?150:280,returnMs+30));
   boardEl.classList.remove("dim");
   for(let c=0;c<5;c++){
     const survivors=[];let k=0;
@@ -564,20 +574,20 @@ async function cascade(board,wins){
       }
     });
     newCol.forEach(cell=>{
-      if(cell.el){cell.el.classList.add("falling");cell.el.style.filter="blur(2.1px) brightness(1.06)";}
+      if(cell.el){cell.el.classList.add("falling");cell.el.style.filter="none";}
     });
     void boardEl.offsetWidth;
     newCol.forEach((cell,r)=>{
       if(cell.el){
         const fallMs=state.turbo?260:440;
-        cell.el.style.transition=`transform ${fallMs}ms cubic-bezier(.3,1.25,.45,1), filter ${Math.round(fallMs*0.72)}ms ease-out`;
+        cell.el.style.transition=`transform ${fallMs}ms cubic-bezier(.3,1.25,.45,1)`;
         cell.el.style.transform=`translateY(${rowY(c,r)}px)`;
-        cell.el.style.filter="blur(0px) brightness(1)";
+        cell.el.style.filter="none";
       }
     });
   }
   await sleep(state.turbo?300:500);
-  document.querySelectorAll(".tile.settled").forEach(el=>{el.style.transition="";el.style.filter="";el.classList.remove("winCell","flipWild","falling");});
+  document.querySelectorAll(".tile.settled").forEach(el=>{el.style.transition="";el.style.filter="";el.style.animationDuration="";el.classList.remove("winCell","winFlip","flipReturn","flipWild","falling");});
   state.board=board;
 }
 
@@ -684,7 +694,6 @@ async function doSpin(){
   if(state.spinning){
     state.quickStop=true;
     state.reelAnims.forEach(a=>{if(a)a.playbackRate=3.6;});
-    state.blurAnims.forEach(a=>{if(a)a.playbackRate=3.6;});
     boardEl.classList.remove("dim");
     return;
   }
@@ -700,7 +709,7 @@ async function doSpin(){
     }
     if(state.auto&&state.credit<bet()){state.auto=false;setBanner("KREDIT TIDAK CUKUP — KETUK KREDIT");}
   }finally{
-    state.spinning=false;state.reelAnims=[];state.blurAnims=[];syncButtons();syncSpinBtn();
+    state.spinning=false;state.reelAnims=[];syncButtons();syncSpinBtn();
   }
 }
 function syncSpinBtn(){
