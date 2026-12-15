@@ -1,6 +1,6 @@
 # Mahjong Arcade — Portrait Virtual Demo
 
-Website statis mobile-first untuk simulasi konten. Fokus layout portrait/HP dengan papan 5×5, aset tile gambar, spin, kredit virtual, auto-spin, pilihan mode bergaya Ways 2/3, dan riwayat singkat.
+Website statis mobile-first untuk simulasi konten. Fokus layout portrait/HP dengan papan 5×5, aset tile gambar, spin reel vertikal kontinu, scatter anticipation, cascade dengan multiplier ×1/×2/×3/×5, ubin emas menang berubah menjadi WILD, kredit virtual, auto-spin, turbo, ketuk spin untuk menghentikan reel, pilihan mode bergaya Ways 2/3, dan riwayat singkat.
 
 ## Deploy ke Vercel
 1. Ekstrak ZIP.
