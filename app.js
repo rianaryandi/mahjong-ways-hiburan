@@ -1,17 +1,23 @@
-const symbols = ["🀄","🀅","🀆","🀇","🀈","🀉","🀙","🀚","🀛","🀐","🀑","🀒","🌸","🐉","🪙"];
-const weights = [7,7,7,8,8,8,8,8,8,8,8,8,6,3,4];
-let balance=10000, bet=100, busy=false, mode="2", autoLeft=0;
-const $=id=>document.getElementById(id);
-const reels=$("reels"), result=$("result");
-function fmt(n){return n.toLocaleString("id-ID")}
-function update(){ $("balance").textContent=fmt(balance); $("bet").textContent=fmt(bet); }
-function pick(){let total=weights.reduce((a,b)=>a+b,0),r=Math.random()*total;for(let i=0;i<weights.length;i++){r-=weights[i];if(r<=0)return symbols[i]}return symbols[0]}
-function render(grid,winning=[]){reels.innerHTML="";for(let c=0;c<5;c++){const col=document.createElement("div");col.className="reel";for(let r=0;r<3;r++){const tile=document.createElement("div");tile.className="tile"+(winning.includes(`${c}-${r}`)?" win":"");tile.textContent=grid[c][r];col.appendChild(tile)}reels.appendChild(col)}}
-function evaluate(grid){let wins=[];let payout=0;for(let r=0;r<3;r++){let first=grid[0][r],count=1;for(let c=1;c<5;c++){if(grid[c][r]===first||grid[c][r]==="🐉")count++;else break}if(count>=3){let cells=[];for(let c=0;c<count;c++)cells.push(`${c}-${r}`);wins.push(...cells);payout+=bet*(count===3?2:count===4?5:12)}}return {wins,payout}}
-function spin(){if(busy)return;if(balance<bet){result.textContent="KREDIT VIRTUAL TIDAK CUKUP";autoLeft=0;return}busy=true;$("spin").disabled=true;$("auto").disabled=true;balance-=bet;update();result.textContent="MEMUTAR…";let ticks=0;const interval=setInterval(()=>{let grid=Array.from({length:5},()=>Array.from({length:3},pick));render(grid);ticks++;if(ticks>=9){clearInterval(interval);let outcome=evaluate(grid);if(outcome.payout>0){balance+=outcome.payout;result.textContent=`MENANG +${fmt(outcome.payout)} KREDIT VIRTUAL`;render(grid,outcome.wins)}else{result.textContent="BELUM BERUNTUNG — COBA LAGI";render(grid)}update();busy=false;$("spin").disabled=false;$("auto").disabled=false;if(autoLeft>0){autoLeft--;if(autoLeft>0&&balance>=bet)setTimeout(spin,550);else{autoLeft=0;$("auto").textContent="AUTO ×10"}}}},95)}
-$("spin").addEventListener("click",spin);
-$("bet-down").addEventListener("click",()=>{if(!busy){bet=Math.max(10,bet-10);update()}});
-$("bet-up").addEventListener("click",()=>{if(!busy){bet=Math.min(1000,bet+10);update()}});
-$("auto").addEventListener("click",()=>{if(busy)return;if(autoLeft){autoLeft=0;$("auto").textContent="AUTO ×10";return}autoLeft=10;$("auto").textContent="STOP AUTO";spin()});
-document.querySelectorAll(".mode").forEach(btn=>btn.addEventListener("click",()=>{if(busy)return;mode=btn.dataset.mode;document.querySelectorAll(".mode").forEach(b=>b.classList.toggle("active",b===btn));$("mode-title").textContent=mode==="2"?"GOLDEN DRAGON":"JADE PHOENIX";result.textContent=mode==="2"?"MODE WAYS 2 STYLE DIPILIH":"MODE WAYS 3 STYLE DIPILIH"}));
-update();
+const names=["red_dragon","green_dragon","one_wan","two_wan","three_wan","four_wan","five_wan","six_wan","seven_wan","eight_wan","nine_wan","circle_a","circle_b","circle_c","bamboo_a","bamboo_b","flower_plum","flower_orchid","flower_chrys","flower_bamboo"];
+const balanceEl=document.getElementById("balance"), bottomBalance=document.getElementById("balance-bottom"), betEl=document.getElementById("bet"), winEl=document.getElementById("win"), lastWin=document.getElementById("last-win"), reels=document.getElementById("reels"), statusEl=document.getElementById("status"), spinBtn=document.getElementById("spin"), autoBtn=document.getElementById("auto"), toastEl=document.getElementById("toast");
+let balance=10000,bet=100,busy=false,autoCount=0,mode=2,history=[];
+const fmt=n=>Math.floor(n).toLocaleString("id-ID");
+function update(){balanceEl.textContent=fmt(balance);bottomBalance.textContent=fmt(balance);betEl.textContent=fmt(bet)}
+function toast(t){toastEl.textContent=t;toastEl.classList.add("show");setTimeout(()=>toastEl.classList.remove("show"),1700)}
+function symbol(){let r=Math.random();if(r<.025)return "WILD";if(r<.05)return "SCATTER";return names[Math.floor(Math.random()*names.length)]}
+function tileNode(value){let d=document.createElement("div");d.className="tile";if(value==="WILD"||value==="SCATTER"){d.classList.add("special");d.textContent=value;return d}let im=document.createElement("img");im.src="/assets/tiles/"+value+".jpg";im.alt="Simbol mahjong";im.loading="eager";d.appendChild(im);return d}
+function makeGrid(){return Array.from({length:5},()=>Array.from({length:5},symbol))}
+function render(grid,winners=[]){reels.innerHTML="";for(let c=0;c<5;c++){let col=document.createElement("div");col.className="reel";for(let r=0;r<5;r++){let node=tileNode(grid[r][c]);if(winners.includes(r+"-"+c))node.classList.add("win");col.appendChild(node)}reels.appendChild(col)}}
+function score(grid){let payout=0,winners=[];for(let r=0;r<5;r++){let first=grid[r][0],count=1;if(first==="WILD"||first==="SCATTER")continue;for(let c=1;c<5;c++){if(grid[r][c]===first||grid[r][c]==="WILD")count++;else break}if(count>=3){for(let c=0;c<count;c++)winners.push(r+"-"+c);payout+=bet*(count===3?2:count===4?5:12)}}return {payout,winners}}
+function spin(){if(busy)return;if(balance<bet){autoCount=0;toast("Kredit virtual tidak cukup");return}busy=true;spinBtn.disabled=true;balance-=bet;update();statusEl.textContent="MEMUTAR SIMBOL…";winEl.textContent="0";lastWin.textContent="0";let tick=0;let timer=setInterval(()=>{render(makeGrid());tick++;if(tick>=10){clearInterval(timer);let grid=makeGrid(),out=score(grid);balance+=out.payout;render(grid,out.winners);winEl.textContent=fmt(out.payout);lastWin.textContent=fmt(out.payout);statusEl.textContent=out.payout?"KOMBINASI MENANG!":"SIMULASI • KREDIT VIRTUAL";if(out.payout){history.unshift({mode,bet,win:out.payout});toast("Menang "+fmt(out.payout)+" kredit virtual")}else{history.unshift({mode,bet,win:0})}history=history.slice(0,20);update();busy=false;spinBtn.disabled=false;if(autoCount>0){autoCount--;if(autoCount>0&&balance>=bet)setTimeout(spin,600);else{autoCount=0;autoBtn.querySelector("small").textContent="AUTO"}}}},85)}
+spinBtn.addEventListener("click",spin);
+document.getElementById("bet-down").addEventListener("click",()=>{if(!busy){bet=Math.max(10,bet-10);update()}});
+document.getElementById("bet-up").addEventListener("click",()=>{if(!busy){bet=Math.min(1000,bet+10);update()}});
+autoBtn.addEventListener("click",()=>{if(busy)return;if(autoCount){autoCount=0;autoBtn.querySelector("small").textContent="AUTO";toast("Auto dihentikan");return}autoCount=10;autoBtn.querySelector("small").textContent="STOP";spin()});
+document.getElementById("max-bet").addEventListener("click",()=>{if(!busy){bet=1000;update();toast("Taruhan virtual maksimum")}})
+document.getElementById("add-credit").addEventListener("click",()=>{if(!busy){balance+=10000;update();toast("+10.000 kredit demo")}})
+document.getElementById("history").addEventListener("click",()=>{let text=history.length?history.slice(0,5).map(x=>`Bet ${fmt(x.bet)} • Menang ${fmt(x.win)}`).join(" | "):"Belum ada putaran";toast(text)})
+document.getElementById("home").addEventListener("click",()=>{autoCount=0;balance=10000;bet=100;winEl.textContent="0";lastWin.textContent="0";update();toast("Demo direset")})
+document.getElementById("menu").addEventListener("click",()=>toast("Mahjong Arcade • Mode simulasi virtual"))
+document.querySelectorAll("[data-mode]").forEach(b=>b.addEventListener("click",()=>{if(busy)return;mode=Number(b.dataset.mode);document.querySelectorAll("[data-mode]").forEach(x=>x.classList.toggle("selected",x===b));document.getElementById("game-name").textContent="WAYS "+mode;statusEl.textContent="MODE WAYS "+mode+" STYLE";toast("Mode demo "+mode+" dipilih")}));
+render(makeGrid());update();

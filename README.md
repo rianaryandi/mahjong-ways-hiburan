@@ -1,26 +1,18 @@
-# Mahjong Arcade — Demo Simulator
+# Mahjong Arcade — Portrait Virtual Demo
 
-Website statis siap deploy ke Vercel. Tidak membutuhkan build command, database, environment variable, atau backend.
+Website statis mobile-first untuk simulasi konten. Fokus layout portrait/HP dengan papan 5×5, aset tile gambar, spin, kredit virtual, auto-spin, pilihan mode bergaya Ways 2/3, dan riwayat singkat.
 
-## Deploy
+## Deploy ke Vercel
 1. Ekstrak ZIP.
 2. Push seluruh isi folder ke repository GitHub.
-3. Di Vercel pilih **Add New → Project**, lalu import repository.
+3. Import repository di Vercel.
 4. Framework Preset: **Other**.
-5. Build Command: kosongkan.
-6. Output Directory: `.` (root).
-7. Klik **Deploy**.
+5. Build Command: kosong.
+6. Output Directory: `.`.
+7. Deploy.
 
-## Fitur
-- Layout responsif untuk ponsel dan desktop.
-- Dua tema mode: Ways 2 Style dan Ways 3 Style.
-- Reel 5×3 dengan simbol mahjong.
-- Spin manual dan Auto ×10.
-- Kredit dan taruhan virtual.
-- Animasi putaran dan evaluasi kemenangan sederhana.
+## Jalankan lokal
+Jalankan server statis dari root folder, misalnya `python -m http.server 8080`, lalu buka `http://127.0.0.1:8080`.
 
-## Catatan
-Ini adalah simulasi hiburan lokal dengan hasil acak sederhana, bukan replika matematis atau fungsional dari game komersial mana pun. Tidak ada deposit, penarikan, pembayaran, akun, atau integrasi perjudian. Nama mode hanya label gaya untuk demo dan proyek ini tidak berafiliasi dengan PG Soft atau penyedia game lain.
-
-## Versi
-- v2.0 ZIP build: isi web diganti dari ZIP kiriman Rian pada 15 Des 2026, dibersihkan dari lembar konsep berlogo Mahjong Ways 2/3 dan font eksternal. Mode hiburan, kredit virtual, tanpa deposit/login/link perjudian.
+## Batasan
+Ini simulator orisinal dengan hasil acak sederhana dan kredit virtual tanpa nilai uang. Bukan salinan kode, matematika, aset, atau sistem internal game komersial. Tidak ada deposit, penarikan, pembayaran, atau integrasi perjudian. Aset gambar dibuat sebagai konsep visual dan nama mode hanya label gaya; proyek tidak berafiliasi dengan penyedia game mana pun.

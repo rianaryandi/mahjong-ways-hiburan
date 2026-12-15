@@ -1,66 +1,40 @@
 <!doctype html>
 <html lang="id">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#160d08">
-  <title>Mahjong Arcade — Demo Simulator v2.0</title>
-  <link rel="stylesheet" href="/style.css">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#260b09"><title>Mahjong Arcade — Virtual Demo</title>
+<link rel="stylesheet" href="/style.css">
 </head>
 <body>
-  <div class="ambient"></div>
-  <header class="topbar">
-    <a class="brand" href="#"><span class="brand-mark">龍</span><span>MAHJONG <b>ARCADE</b><small>SIMULATOR • DEMO</small></span></a>
-    <div class="demo-pill"><i></i> SIMULASI • TANPA UANG ASLI</div>
-  </header>
-
-  <main>
-    <section class="intro">
-      <div class="eyebrow">ARCADE EXPERIENCE</div>
-      <h1>Putar keberuntunganmu<span>.</span></h1>
-      <p>Game bergaya mahjong untuk hiburan dan kebutuhan konten. Seluruh kredit dan hasil permainan bersifat virtual.</p>
-    </section>
-
-    <section class="game-shell">
-      <div class="game-head">
-        <div>
-          <div class="game-kicker">PILIH MODE PERMAINAN</div>
-          <div class="mode-tabs">
-            <button class="mode active" data-mode="2">WAYS 2 STYLE</button>
-            <button class="mode" data-mode="3">WAYS 3 STYLE</button>
-          </div>
-        </div>
-        <div class="balance"><small>KREDIT VIRTUAL</small><strong id="balance">10.000</strong></div>
-      </div>
-
-      <div class="machine">
-        <div class="machine-top"><span>✦</span><b id="mode-title">GOLDEN DRAGON</b><span>✦</span></div>
-        <div class="reels-wrap">
-          <div class="reels" id="reels" aria-label="Hasil permainan">
-            <div class="reel"><div class="tile">🀄</div><div class="tile">🀅</div><div class="tile">🀆</div></div>
-            <div class="reel"><div class="tile">🀇</div><div class="tile">🀈</div><div class="tile">🀉</div></div>
-            <div class="reel"><div class="tile">🀙</div><div class="tile">🀚</div><div class="tile">🀛</div></div>
-            <div class="reel"><div class="tile">🀐</div><div class="tile">🀑</div><div class="tile">🀒</div></div>
-            <div class="reel"><div class="tile">🀄</div><div class="tile">🀅</div><div class="tile">🀆</div></div>
-          </div>
-        </div>
-        <div class="result" id="result" aria-live="polite">TEKAN SPIN UNTUK MEMULAI</div>
-        <div class="controls">
-          <div class="bet-control">
-            <span>BET VIRTUAL</span>
-            <div class="stepper"><button id="bet-down" aria-label="Kurangi taruhan">−</button><b id="bet">100</b><button id="bet-up" aria-label="Tambah taruhan">+</button></div>
-          </div>
-          <button class="spin" id="spin"><span>↻</span> SPIN</button>
-          <button class="auto" id="auto">AUTO ×10</button>
-        </div>
-        <div class="machine-foot"><span>⚡ CASCADE STYLE</span><span>v2.0 ZIP BUILD</span><span>NO CASH VALUE</span></div>
-      </div>
-      <div class="notice">Simulasi visual untuk konten. Tidak menerima deposit, tidak menyediakan penarikan, dan tidak terhubung ke layanan perjudian.</div>
-    </section>
-
-  </main>
-
-  <footer><span>MAHJONG ARCADE</span><span>Fan-made visual demo • Not affiliated with any game provider</span></footer>
-  <script src="/app.js"></script>
-</body>
-</html>
+<div class="scene">
+<header class="hud-top">
+  <div class="balance-chip"><span class="coin">¥</span><div><small>SALDO VIRTUAL</small><b id="balance">10.000</b></div><button id="add-credit" aria-label="Tambah kredit demo">+</button></div>
+  <button class="menu" id="menu" aria-label="Menu">☰</button>
+</header>
+<section class="brand">
+  <div class="dragon">龍</div>
+  <div class="brand-title"><span>MAHJONG</span><b id="game-name">WAYS 2</b><small>麻將胡了 · VIRTUAL ARCADE</small></div>
+</section>
+<div class="multiplier"><span class="active">×1</span><span>×2</span><span>×3</span><span>×5</span></div>
+<main class="game">
+  <div class="reel-frame"><div class="reels" id="reels" aria-label="Papan simbol 5 kali 5"></div></div>
+  <div class="win-banner"><small id="status">SIMULASI • KREDIT VIRTUAL</small><strong id="win">0</strong><span>MENANG</span></div>
+  <div class="stats">
+    <div class="stat"><small>SALDO VIRTUAL</small><b id="balance-bottom">10.000</b></div>
+    <div class="bet-box"><small>TARUHAN</small><div><button id="bet-down">−</button><b id="bet">100</b><button id="bet-up">+</button></div></div>
+    <div class="stat"><small>MENANG</small><b id="last-win">0</b></div>
+  </div>
+  <div class="controls">
+    <button class="round utility" id="history"><span>▤</span><small>RIWAYAT</small></button>
+    <button class="round utility" id="auto"><span>⚡</span><small>AUTO</small></button>
+    <button class="spin" id="spin" aria-label="Spin">↻</button>
+    <button class="round utility" id="max-bet"><span>MAX</span><small>BET</small></button>
+    <button class="round utility" id="home"><span>⌂</span><small>BERANDA</small></button>
+  </div>
+  <div class="game-switch"><button class="selected" data-mode="2">MAHJONG WAYS 2 STYLE</button><button data-mode="3">MAHJONG WAYS 3 STYLE</button></div>
+</main>
+<div class="disclaimer">SIMULATOR UNTUK KONTEN • TANPA UANG ASLI • TANPA DEPOSIT / WITHDRAW</div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script src="/app.js"></script>
+</body></html>
