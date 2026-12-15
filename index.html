@@ -85,6 +85,25 @@
   .tile.winCell{z-index:4}
   .tile.winCell img{box-shadow:0 0 0 3px #ffe23d,0 0 16px 5px rgba(255,220,60,.9)}
   .tile.scatterGlow img{filter:drop-shadow(0 0 9px rgba(255,200,40,.95))}
+  /* Scatter mendarat: membesar berdenyut + cincin cahaya + percikan glow */
+  .tile.scatterLand{z-index:5}
+  .tile.scatterLand img{animation:scatterPop .62s cubic-bezier(.2,1.5,.35,1) both}
+  .tile.scatterLand::after,.tile.scatterGlow::after{
+    content:"";position:absolute;inset:-4px;border-radius:50%;pointer-events:none;
+    border:3px solid rgba(255,215,80,.95);
+    box-shadow:0 0 18px 4px rgba(255,180,0,.85),inset 0 0 14px rgba(255,90,0,.55);
+    animation:scatterRing .8s ease-out both;
+  }
+  .tile.scatterGlow img{animation:scatterPulse .55s ease-in-out infinite alternate}
+  @keyframes scatterPop{0%{transform:scale(.82)}38%{transform:scale(1.22) rotate(-3deg)}62%{transform:scale(1.1) rotate(2deg)}100%{transform:scale(1.06)}}
+  @keyframes scatterPulse{from{transform:scale(1.04);filter:drop-shadow(0 0 8px rgba(255,200,40,.9))}to{transform:scale(1.16);filter:drop-shadow(0 0 18px rgba(255,120,0,1))}}
+  @keyframes scatterRing{0%{transform:scale(.72);opacity:1}100%{transform:scale(1.28);opacity:0}}
+  /* Naga emas-merah gambar sendiri terbang melintasi papan saat free spin */
+  #dragonLayer{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:12;display:none}
+  #dragonLayer.show{display:block}
+  #dragonSvg{position:absolute;left:0;top:16%;width:340px;height:190px;will-change:transform;filter:drop-shadow(0 8px 14px rgba(90,10,0,.55))}
+  .dragonSpark{position:absolute;width:8px;height:8px;border-radius:50%;pointer-events:none;
+    background:radial-gradient(circle,#fff6c0,#ffb400);box-shadow:0 0 10px #ffcf3d}
   .tile.vanish{transition:transform .26s ease,opacity .26s ease;opacity:0}
   .tile.winFlip{animation:winFlip .58s cubic-bezier(.35,.05,.25,1) both;transform-origin:50% 50%;transform-style:preserve-3d}
   .tile.flipReturn{animation:flipReturn .32s cubic-bezier(.35,.05,.25,1) both;transform-origin:50% 50%;transform-style:preserve-3d}
@@ -219,7 +238,47 @@
     <div class="mult" data-m="3">×3</div>
     <div class="mult" data-m="5">×5</div>
   </div>
-  <div id="boardWrap"><div id="board"></div></div>
+  <div id="boardWrap"><div id="board"></div><div id="dragonLayer">
+<svg id="dragonSvg" viewBox="0 0 340 190" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <linearGradient id="dgBody" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffe9a8"/><stop offset=".45" stop-color="#f5b800"/><stop offset="1" stop-color="#c46a00"/>
+    </linearGradient>
+    <linearGradient id="dgRed" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff7a4d"/><stop offset="1" stop-color="#b80d1e"/>
+    </linearGradient>
+  </defs>
+  <g fill="rgba(255,244,214,.85)">
+    <ellipse cx="52" cy="152" rx="42" ry="15"/><ellipse cx="92" cy="142" rx="30" ry="13"/>
+    <ellipse cx="238" cy="164" rx="48" ry="14"/><ellipse cx="282" cy="154" rx="30" ry="12"/>
+  </g>
+  <path d="M24 132 Q70 66 128 92 T238 74 Q272 66 292 86" fill="none" stroke="#8a4d00" stroke-width="40" stroke-linecap="round"/>
+  <path d="M24 132 Q70 66 128 92 T238 74 Q272 66 292 86" fill="none" stroke="url(#dgBody)" stroke-width="34" stroke-linecap="round"/>
+  <path d="M30 140 Q74 82 128 104 T232 88" fill="none" stroke="#fff3c0" stroke-width="9" stroke-linecap="round" opacity=".8"/>
+  <g fill="none" stroke="#a85e00" stroke-width="3" opacity=".8">
+    <path d="M70 84 q10 14 0 28"/><path d="M104 82 q10 14 0 28"/><path d="M140 88 q10 14 0 26"/>
+    <path d="M176 84 q10 13 0 25"/><path d="M210 78 q10 12 0 24"/>
+  </g>
+  <path d="M52 78 L34 44 L66 62 L62 34 L84 66 Z" fill="url(#dgRed)" stroke="#7d081d" stroke-width="2.5"/>
+  <path d="M118 72 L108 40 L134 60 L140 34 L152 66 Z" fill="url(#dgRed)" stroke="#7d081d" stroke-width="2.5"/>
+  <path d="M196 62 L194 32 L216 54 L228 30 L234 62 Z" fill="url(#dgRed)" stroke="#7d081d" stroke-width="2.5"/>
+  <path d="M20 124 L-2 104 L14 142 L-4 152 L34 146 Z" fill="url(#dgRed)" stroke="#7d081d" stroke-width="2.5"/>
+  <g>
+    <path d="M282 58 Q322 44 336 72 Q340 96 316 106 L292 112 Q272 96 274 76 Z" fill="url(#dgBody)" stroke="#8a4d00" stroke-width="3"/>
+    <path d="M292 56 L282 24 L306 44 L314 16 L324 48 Z" fill="url(#dgRed)" stroke="#7d081d" stroke-width="2.5"/>
+    <circle cx="306" cy="74" r="7" fill="#fff"/><circle cx="308" cy="74" r="3.6" fill="#7d081d"/>
+    <path d="M316 94 Q330 100 336 92" fill="none" stroke="#7d081d" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M322 98 l4 10 l6-9 M308 102 l2 10 l7-8" fill="#fff" stroke="#c9a227" stroke-width="1.4"/>
+    <path d="M330 80 Q348 74 354 60 M328 88 Q348 90 356 100" fill="none" stroke="#ffe9a8" stroke-width="3.5" stroke-linecap="round"/>
+    <circle cx="330" cy="70" r="4" fill="#b80d1e"/>
+  </g>
+  <g stroke="#8a4d00" stroke-width="5" stroke-linecap="round" fill="none">
+    <path d="M104 112 q-6 20 -20 26"/><path d="M206 96 q2 20 -10 30"/>
+  </g>
+  <g fill="#ffe9a8" stroke="#8a4d00" stroke-width="1.6">
+    <path d="M84 138 l-10 8 l14 2 Z"/><path d="M196 126 l-12 6 l13 5 Z"/>
+  </g>
+</svg></div></div>
   <div id="banner">SEMOGA BERUNTUNG!</div>
   <div id="controls">
     <div id="spinRow">
@@ -241,7 +300,7 @@
       <div id="creditBox" title="Ketuk untuk edit saldo"><span class="lbl">KREDIT</span> <span id="creditVal">Rp 100.000,00</span></div>
       <div id="betBox" title="Ketuk untuk pilih taruhan"><span class="lbl">TARUHAN</span> <span id="betVal">Rp 4.000,00</span></div>
     </div>
-    <div id="simLbl">SIMULATOR HIBURAN • KREDIT VIRTUAL • v3.4</div>
+    <div id="simLbl">SIMULATOR HIBURAN • KREDIT VIRTUAL • v3.5</div>
   </div>
   <div class="overlay" id="modalOverlay"><div class="card" id="modalCard"></div></div>
   <div class="overlay" id="fsIntro">
@@ -351,6 +410,7 @@ function renderSettled(board){
     board[c].forEach((cell,r)=>{
       const t=makeTile(cell);
       t.classList.add("settled");
+      if(cell.sym==="scatter")t.classList.add("scatterGlow");
       t.style.transform=`translateY(${rowY(c,r)}px)`;
       t.dataset.c=c;t.dataset.r=r;
       colEls[c].appendChild(t);cell.el=t;
@@ -406,6 +466,39 @@ const sndLand=()=>{noiseHit(0.06,1800,0.11);beep(980,0.05,"sine",0.035);};
 const sndGong=()=>{[392,587,784,1175].forEach((f,i)=>beep(f,0.55-i*0.08,"sine",0.055-i*0.009,i*0.02));noiseHit(0.18,900,0.05);};
 const sndWin=()=>{[784,988,1175,1568].forEach((f,i)=>beep(f,0.16,"sine",0.05,i*0.07));};
 const sndScatter=()=>{sndGong();beep(1568,0.22,"sine",0.06,0.12);beep(2093,0.28,"sine",0.05,0.24);};
+/* Scatter 1, 2, 3 suaranya beda + pemandu speechSynthesis (fallback chime).
+   state.audioLog mencatat handler yang terpanggil untuk verifikasi tes. */
+function logAudio(name){(state.audioLog=state.audioLog||[]).push(name);}
+function speakGuide(text){
+  logAudio("voice:"+text);
+  if(!state.sound)return;
+  try{
+    if("speechSynthesis" in window){
+      const u=new SpeechSynthesisUtterance(text);
+      u.lang="id-ID";u.rate=1.08;u.pitch=1.15;u.volume=0.85;
+      const v=speechSynthesis.getVoices().find(v=>/^id/i.test(v.lang));
+      if(v)u.voice=v;
+      speechSynthesis.cancel();speechSynthesis.speak(u);return;
+    }
+  }catch(e){}
+  [1319,1568].forEach((f,i)=>beep(f,0.14,"sine",0.045,i*0.09));
+}
+function sndScatterCount(n){
+  logAudio("scatter"+Math.min(n,3));
+  if(n===1){
+    [1047,1319,1568].forEach((f,i)=>beep(f,0.2,"sine",0.055,i*0.08));
+    noiseHit(0.12,2400,0.05);if(!state.fs.active)speakGuide("Scatter!");
+  }else if(n===2){
+    [659,831].forEach((f,i)=>beep(f,0.34,"triangle",0.06,i*0.16));
+    [0,0.18,0.36,0.54].forEach(d=>noiseHit(0.09,420,0.16,d));
+    sndGong();if(!state.fs.active)speakGuide("Satu lagi!");
+  }else if(n>=3){
+    [0,0.14,0.28,0.42].forEach(d=>noiseHit(0.11,380,0.18,d));
+    sndGong();
+    [1047,1319,1568,2093,2637].forEach((f,i)=>beep(f,0.3,"sine",0.055,0.1+i*0.09));
+    speakGuide("Free spin!");
+  }
+}
 const sndFanfare=()=>{[523,659,784,1047,1319,1568].forEach((f,i)=>beep(f,0.34,"triangle",0.06,i*0.11));sndGong();};
 
 function refreshMoney(){$("creditVal").textContent=fmt(state.credit);$("betVal").textContent=fmt(bet());}
@@ -456,15 +549,15 @@ async function animateReels(board){
     state.reelAnims[c]=anim;
     return anim.finished.then(()=>{
       strip.style.filter="none";sndStop();
+      strip.querySelectorAll(".tile").forEach(t=>{if(t.dataset.sym==="scatter")t.classList.add("scatterLand");});
       landedScatters[c]=colCells.filter(x=>x.sym==="scatter").length;
-      if(landedScatters[c])sndScatter();
+      if(landedScatters[c])sndScatterCount(landedScatters.reduce((a,b)=>a+b,0));
       const soFar=landedScatters.reduce((a,b)=>a+b,0);
       if(soFar>=2&&c<4&&!state.quickStop){
-        sndGong();
         boardEl.classList.add("dim");
         setBanner("2 SCATTER…");
         strip.querySelectorAll(".tile").forEach(t=>{
-          if(t.dataset.sym==="scatter")t.classList.add("scatterGlow");
+          if(t.dataset.sym==="scatter")t.classList.add("scatterGlow","scatterLand");
         });
         for(let k=c+1;k<5;k++){
           colEls[k].classList.add("anticipate");
@@ -610,6 +703,30 @@ function waitOverlay(id,autoMs){
     if(autoMs)setTimeout(finish,autoMs);
   });
 }
+async function flyDragon(){
+  const layer=$("dragonLayer"),svg=$("dragonSvg");
+  layer.classList.add("show");
+  sndFanfare();
+  const dur=state.turbo?1050:1500;
+  for(let i=0;i<22;i++){
+    const sp=document.createElement("div");sp.className="dragonSpark";
+    sp.style.left=(Math.random()*92)+"%";sp.style.top=(12+Math.random()*62)+"%";
+    layer.appendChild(sp);
+    sp.animate([{transform:"translate(0,0) scale(1)",opacity:1},
+      {transform:`translate(${30+Math.random()*70}px,${-14-Math.random()*30}px) scale(.25)`,opacity:0}],
+      {duration:650+Math.random()*550,delay:Math.random()*650,easing:"ease-out"})
+      .finished.then(()=>sp.remove()).catch(()=>sp.remove());
+  }
+  const anim=svg.animate([
+    {transform:"translate(-360px,26px) rotate(-4deg)",offset:0},
+    {transform:"translate(-90px,-16px) rotate(2.5deg)",offset:.32},
+    {transform:"translate(70px,14px) rotate(-2.5deg)",offset:.58},
+    {transform:"translate(230px,-14px) rotate(2deg)",offset:.82},
+    {transform:"translate(430px,20px) rotate(-3deg)",offset:1}
+  ],{duration:dur,easing:"cubic-bezier(.35,.1,.3,1)",fill:"forwards"});
+  try{await anim.finished;}catch(e){}
+  layer.classList.remove("show");
+}
 async function bigWin(amount,title){
   $("bigWinTitle").textContent=title||"BIG WIN!";
   const amtEl=$("bigWinAmt");amtEl.textContent=fmtShort(0);
@@ -670,12 +787,12 @@ async function spinOnce(isFS){
       state.fs.remaining+=5;state.fs.total+=5;
       $("fsIntroTitle").textContent="RETRIGGER!";
       $("fsIntroSub").textContent="+5 FREE SPIN";
-      sndScatter();await waitOverlay("fsIntro",1500);
+      sndScatter();await flyDragon();await waitOverlay("fsIntro",1500);
     }else{
       state.fs={active:true,remaining:15,played:0,total:15,win:0};
       $("fsIntroTitle").textContent="FREE SPIN!";
       $("fsIntroSub").textContent="15 SPIN GRATIS";
-      sndScatter();sndFanfare();await waitOverlay("fsIntro",1700);
+      sndScatter();await flyDragon();await waitOverlay("fsIntro",1700);
     }
   }
   if(!state.fs.active&&totalWin>=bet()*20){
@@ -817,7 +934,7 @@ if(window.visualViewport){
 }
 window.MW={
   state:()=>({credit:state.credit,bet:bet(),spinning:state.spinning,auto:state.auto,turbo:state.turbo,
-    fs:{...state.fs},lastTotalWin:state.lastTotalWin,cascades:state.cascades,fit:state.fit,
+    fs:{...state.fs},audioLog:state.audioLog||[],lastTotalWin:state.lastTotalWin,cascades:state.cascades,fit:state.fit,
     viewport:{w:visualViewport?visualViewport.width:innerWidth,h:visualViewport?visualViewport.height:innerHeight},
     board:state.board?state.board.map(col=>col.map(c=>c.sym+(c.gold?"*":""))):null}),
   spin:()=>doSpin(),
