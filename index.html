@@ -65,14 +65,12 @@
   .tile.winCell{z-index:4}
   .tile.winCell::before{
     box-shadow:inset 0 0 0 3px #ffe23d,0 0 16px 5px rgba(255,220,60,.9);
-    animation:winPulse .34s ease-in-out infinite alternate;
   }
   .tile.scatterGlow svg{filter:drop-shadow(0 0 9px rgba(255,200,40,.95))}
   .tile.vanish{transition:transform .26s ease,opacity .26s ease;opacity:0}
   .tile.winFlip{animation:winFlip .58s cubic-bezier(.35,.05,.25,1) both;transform-origin:50% 50%;transform-style:preserve-3d}
   .tile.flipReturn{animation:flipReturn .32s cubic-bezier(.35,.05,.25,1) both;transform-origin:50% 50%;transform-style:preserve-3d}
   .tile.flipWild svg{transform:rotateY(180deg)}
-  @keyframes winPulse{from{filter:brightness(1)}to{filter:brightness(1.22)}}
   @keyframes winFlip{0%{rotate:y 0deg;scale:1}48%{rotate:y 88deg;scale:1.1}52%{rotate:y 92deg;scale:1.1}100%{rotate:y 180deg;scale:1.03}}
   @keyframes flipReturn{0%{rotate:y 180deg;scale:1.03}50%{rotate:y 90deg;scale:1.08}100%{rotate:y 0deg;scale:1}}
   .spark{
@@ -441,7 +439,7 @@ async function animateReels(board){
     const finalIndex=filler+(COL_H[c]===4?1:0);
     const restY=baseY(c)-finalIndex*state.tileH;
     const dist=(filler-2)*state.tileH;
-    const dur=(1080+c*165)*speed;
+    const dur=(920+c*135)*speed;
     const anim=strip.animate([
       {transform:`translateY(${restY-dist}px)`,offset:0},
       {transform:`translateY(${restY+state.tileH*0.07}px)`,offset:0.88},
@@ -514,8 +512,8 @@ async function cascade(board,wins){
   }));
   const goldSet=new Set(goldToWild.map(x=>x.c+","+x.r));
   boardEl.classList.add("dim");
-  const flipMs=state.turbo?340:580;
-  const returnMs=state.turbo?200:320;
+  const flipMs=state.turbo?260:420;
+  const returnMs=state.turbo?160:240;
   wins.forEach(w=>w.cells.forEach(({cell})=>{
     if(!cell.el)return;
     cell.el.classList.add("winCell","winFlip");
@@ -533,7 +531,7 @@ async function cascade(board,wins){
       cell.el.innerHTML=tileSVG(cell);
     });
   },Math.round(flipMs/2));
-  await sleep(flipMs+40);
+  await sleep(flipMs+20);
   wins.forEach(w=>w.cells.forEach(({c,r,cell})=>{
     if(!cell.el)return;
     if(goldSet.has(c+","+r)){
@@ -547,7 +545,7 @@ async function cascade(board,wins){
       cell.el.classList.add("vanish");
     }
   }));
-  await sleep(Math.max(state.turbo?150:280,returnMs+30));
+  await sleep(Math.max(state.turbo?130:220,returnMs+20));
   boardEl.classList.remove("dim");
   for(let c=0;c<5;c++){
     const survivors=[];let k=0;
@@ -579,14 +577,14 @@ async function cascade(board,wins){
     void boardEl.offsetWidth;
     newCol.forEach((cell,r)=>{
       if(cell.el){
-        const fallMs=state.turbo?260:440;
+        const fallMs=state.turbo?220:360;
         cell.el.style.transition=`transform ${fallMs}ms cubic-bezier(.3,1.25,.45,1)`;
         cell.el.style.transform=`translateY(${rowY(c,r)}px)`;
         cell.el.style.filter="none";
       }
     });
   }
-  await sleep(state.turbo?300:500);
+  await sleep(state.turbo?250:410);
   document.querySelectorAll(".tile.settled").forEach(el=>{el.style.transition="";el.style.filter="";el.style.animationDuration="";el.classList.remove("winCell","winFlip","flipReturn","flipWild","falling");});
   state.board=board;
 }
