@@ -8,19 +8,12 @@
 <link rel="preload" as="image" href="assets/tiles/fa.webp">
 <link rel="preload" as="image" href="assets/tiles/zhong.webp">
 <link rel="preload" as="image" href="assets/tiles/bai.webp">
-<link rel="preload" as="image" href="assets/tiles/wan1.webp">
-<link rel="preload" as="image" href="assets/tiles/wan2.webp">
-<link rel="preload" as="image" href="assets/tiles/wan3.webp">
-<link rel="preload" as="image" href="assets/tiles/wan4.webp">
-<link rel="preload" as="image" href="assets/tiles/cir1.webp">
+<link rel="preload" as="image" href="assets/tiles/wan8.webp">
 <link rel="preload" as="image" href="assets/tiles/cir2.webp">
 <link rel="preload" as="image" href="assets/tiles/cir3.webp">
+<link rel="preload" as="image" href="assets/tiles/cir5.webp">
 <link rel="preload" as="image" href="assets/tiles/bam1.webp">
-<link rel="preload" as="image" href="assets/tiles/bam2.webp">
-<link rel="preload" as="image" href="assets/tiles/bam3.webp">
-<link rel="preload" as="image" href="assets/tiles/bam4.webp">
-<link rel="preload" as="image" href="assets/tiles/chrys.webp">
-<link rel="preload" as="image" href="assets/tiles/plum.webp">
+<link rel="preload" as="image" href="assets/tiles/bam5.webp">
 <link rel="preload" as="image" href="assets/tiles/wild.webp">
 <link rel="preload" as="image" href="assets/tiles/scatter.webp">
 <style>
@@ -300,7 +293,7 @@
       <div id="creditBox" title="Ketuk untuk edit saldo"><span class="lbl">KREDIT</span> <span id="creditVal">Rp 100.000,00</span></div>
       <div id="betBox" title="Ketuk untuk pilih taruhan"><span class="lbl">TARUHAN</span> <span id="betVal">Rp 4.000,00</span></div>
     </div>
-    <div id="simLbl">SIMULATOR HIBURAN • KREDIT VIRTUAL • v3.6</div>
+    <div id="simLbl">SIMULATOR HIBURAN • KREDIT VIRTUAL • v3.7</div>
   </div>
   <div class="overlay" id="modalOverlay"><div class="card" id="modalCard"></div></div>
   <div class="overlay" id="fsIntro">
@@ -316,17 +309,17 @@
 <script>
 "use strict";
 const COL_H=[4,5,5,5,4];
-const SYMS=["fa","zhong","bai","wan1","wan2","wan3","wan4","cir1","cir2","cir3","bam1","bam2","bam3","bam4","chrys","plum"];
-const WEIGHTS={fa:6,zhong:6,bai:7,wan1:9,wan2:9,wan3:9,wan4:8,cir1:11,cir2:11,cir3:10,bam1:11,bam2:11,bam3:10,bam4:9,chrys:9,plum:9};
-/* Hierarki pembayaran mengikuti aturan referensi (發 tertinggi, lalu 中,
-   bingkai putih, wan tertinggi, tong/bambu), diskala untuk pool 16 simbol
-   ZIP agar simulator tetap masuk akal; nilai = kelipatan taruhan per way. */
-const PAY={fa:[2,5,10],zhong:[1.6,4,8],bai:[1.2,3,6],wan1:[0.4,1,2],wan2:[0.4,1,2],wan3:[0.6,1.4,3],wan4:[1,2,3],
-  cir1:[0.2,0.6,1.2],cir2:[0.4,0.8,2],cir3:[0.6,1,2.4],bam1:[0.2,0.6,1.2],bam2:[0.2,0.6,1.2],bam3:[0.4,0.8,2],bam4:[0.6,1,2.4],
-  chrys:[0.4,1,2],plum:[0.4,1,2]};
-const NAMES={fa:"發 Naga hijau",zhong:"中 Naga merah",bai:"Bingkai putih",wan1:"一萬",wan2:"二萬",wan3:"三萬",wan4:"四萬",
-  cir1:"Tong 1",cir2:"Tong 2",cir3:"Tong 3",bam1:"Bambu 1",bam2:"Bambu 2",bam3:"Bambu 3",bam4:"Bambu 4",
-  chrys:"Bunga krisan",plum:"Bunga plum",wild:"WILD naga",scatter:"SCATTER ingot"};
+const SYMS=["fa","zhong","bai","wan8","cir2","cir3","cir5","bam1","bam5"];
+const WEIGHTS={fa:5,zhong:6,bai:7,wan8:9,cir2:12,cir3:11,cir5:10,bam1:13,bam5:11};
+/* Set simbol mengikuti PDF aturan: 9 simbol bayar saja.
+   Hierarki 發 > 中 > bingkai 白 > 八萬 > tong/bambu cluster > tong/bambu
+   rendah; nilai = kelipatan taruhan per way, diskala untuk simulator. */
+const PAY={fa:[0.07,0.175,0.35],zhong:[0.056,0.14,0.28],bai:[0.042,0.105,0.21],wan8:[0.035,0.0875,0.175],
+  cir2:[0.014,0.028,0.07],cir3:[0.021,0.042,0.105],cir5:[0.028,0.056,0.14],
+  bam1:[0.0105,0.021,0.0525],bam5:[0.028,0.056,0.14]};
+const NAMES={fa:"發 Naga hijau",zhong:"中 Naga merah",bai:"Bingkai 白",wan8:"八萬",
+  cir2:"Tong 2",cir3:"Tong 3 diagonal",cir5:"Tong 5",bam1:"Bambu tunggal",bam5:"Bambu cluster",
+  wild:"WILD ingot emas",scatter:"SCATTER 勝 medali emas"};
 const BETS=[400,800,1200,2000,2500,4000,6000,8000,10000,20000,50000];
 const MULTS=[1,2,3,5];
 const FS_MULTS=[2,4,6,10];
@@ -344,8 +337,8 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const fmt=n=>"Rp "+Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,".")+",00";
 const fmtShort=n=>"Rp "+Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,".");
 
-/* Semua simbol base dari ZIP complete animated (assets/tiles/*.webp),
-   crop dirapikan seragam; tidak ada simbol SVG campuran. */
+/* Set simbol PDF: aset ZIP yang cocok dipakai sebagai base kualitas gambar,
+   aset kurang digambar ulang gaya tile ivory-emas yang sama, seragam 256x256. */
 function tileHTML(cell){
   return `<img src="assets/tiles/${cell.sym}.webp" alt="${NAMES[cell.sym]||cell.sym}" draggable="false">`;
 }
@@ -888,11 +881,11 @@ function paytableHTML(){
     <div class="payRow"><div class="mini special">${tileHTML({sym:"wild",gold:false})}</div>
       <div>WILD</div><div class="vals">Pengganti semua simbol<br><small>kecuali SCATTER • dari ubin emas menang</small></div></div>
     <div class="payRow"><div class="mini special">${tileHTML({sym:"scatter",gold:false})}</div>
-      <div>SCATTER ingot</div><div class="vals">3 = 10 FREE SPIN<br><small>tiap scatter tambahan +2 • bisa retrigger</small></div></div>
+      <div>SCATTER 勝</div><div class="vals">3 = 10 FREE SPIN<br><small>tiap scatter tambahan +2 • bisa retrigger</small></div></div>
     <p style="margin-top:12px">Papan 4-5-5-5-4 = <b>2.000 ways</b>. Menang dihitung <b>dari kiri</b>: simbol sama (WILD ikut) di kolom berurutan mulai kolom pertama, minimal 3 kolom. Jumlah ways = perkalian jumlah simbol tiap kolom, lalu dikali nilai simbol dan multiplier.</p>
     <p>Simbol menang hilang, kolom runtuh, multiplier cascade naik ×1 → ×2 → ×3 → ×5. Ubin emas hanya muncul di reel 2–4; yang ikut menang berubah jadi WILD untuk ronde cascade berikutnya.</p>
     <p><b>Free spin:</b> 3 scatter = 10 spin, tiap scatter tambahan +2, bisa retrigger. Selama free spin semua simbol biasa di reel tengah tampil emas dan multiplier menjadi ×2 → ×4 → ×6 → ×10.</p>
-    <p>Nilai simbol diadaptasi ke pool 16 simbol ZIP (hierarki 發 &gt; 中 &gt; bingkai putih &gt; wan &gt; tong/bambu), bukan tabel persis permainan aslinya.</p>
+    <p>Set simbol mengikuti aturan: 9 simbol bayar 發, 中, bingkai 白, 八萬, tong 2, tong 3 diagonal, tong 5, bambu tunggal, bambu cluster; WILD ingot emas; SCATTER 勝 medali emas. Nilai per way diskala untuk simulator hiburan.</p>
     <p>Simulator hiburan, kredit virtual tanpa nilai uang. Ketuk KREDIT untuk edit saldo.</p>
     <div class="btnRow"><button class="btn ok" onclick="closeModal()">OKE</button></div>`;
 }
