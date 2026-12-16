@@ -21,44 +21,59 @@
   html,body{height:100%}
   body{
     font-family:Arial,Helvetica,sans-serif;color:#fff;overflow:hidden;position:fixed;inset:0;
-    background:radial-gradient(120% 90% at 50% 0%,#5a2d10 0%,#3a1a08 55%,#200d04 100%);
+    background:radial-gradient(120% 90% at 50% 0%,#c22a1e 0%,#8f1610 55%,#4d0a06 100%);
   }
   /* Stage desain tetap 412x860, diskala utuh mengikuti viewport nyata
      (termasuk address bar browser) supaya tidak zoom/crop di HP mana pun. */
   #stage{
     width:412px;height:860px;display:flex;flex-direction:column;flex:0 0 auto;
-    background:linear-gradient(180deg,#8a4a16 0,#6e3410 55%,#54260c 100%);
+    background:linear-gradient(180deg,#e8452f 0,#d62f22 34%,#a85a24 72%,#7e4212 100%);
     box-shadow:0 0 40px rgba(0,0,0,.55);position:absolute;left:50%;top:50%;
     transform:translate(-50%,-50%) scale(var(--fit,1));transform-origin:center center;
   }
+  #waysLbl{
+    flex:0 0 auto;text-align:center;padding:5px 0 3px;z-index:3;position:relative;
+    font-family:Georgia,'Times New Roman',serif;font-style:italic;font-weight:900;
+    font-size:19px;letter-spacing:3px;color:rgba(255,214,150,.92);
+    text-shadow:0 2px 0 rgba(120,20,8,.85),0 0 10px rgba(255,170,60,.55);
+  }
   #ribbon{
     flex:0 0 auto;display:flex;align-items:center;justify-content:space-around;
-    padding:9px 26px 11px;position:relative;z-index:3;
-    background:repeating-linear-gradient(93deg,rgba(90,40,0,.16) 0 3px,transparent 3px 26px),
-      linear-gradient(180deg,#e08a2e,#c25e14 45%,#9c4208 80%,#7e3406);
-    border-bottom:3px solid #5e2404;
-    box-shadow:0 3px 10px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.35);
+    padding:6px 34px 8px;position:relative;z-index:3;margin:0 -6px;
+    background:linear-gradient(180deg,#37c8b4,#0fa08c 42%,#077a6c 78%,#055e54);
+    clip-path:polygon(0 50%,3.5% 0,96.5% 0,100% 50%,96.5% 100%,3.5% 100%);
+    box-shadow:0 3px 10px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.45);
   }
   #ribbon::before,#ribbon::after{
     content:"";position:absolute;top:50%;width:16px;height:16px;border-radius:50%;
     background:radial-gradient(circle at 35% 35%,#ffe9a8,#d99a1f 70%);
     transform:translateY(-50%);box-shadow:inset 0 0 0 2px #8a5a00;
   }
-  #ribbon::before{left:8px}#ribbon::after{right:8px}
+  #ribbon::before{left:14px}#ribbon::after{right:14px}
   .mult{
     font-family:Georgia,'Times New Roman',serif;
     font-size:31px;font-weight:900;font-style:italic;letter-spacing:.5px;
-    color:rgba(70,26,4,.55);text-shadow:0 1px 0 rgba(255,220,160,.35);
+    color:rgba(4,74,66,.72);text-shadow:0 1px 0 rgba(190,255,240,.4);
     transition:transform .2s cubic-bezier(.2,1.4,.35,1),color .16s ease;will-change:transform;
   }
   .mult.on{transform:scale(1.18);background:linear-gradient(180deg,#fff6c0,#ffd83d 50%,#e08a00);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 #6e2c00) drop-shadow(0 0 7px rgba(255,210,0,.75))}
   #boardWrap{flex:0 0 auto;position:relative;z-index:2}
+  #boardWrap::before,#boardWrap::after{
+    content:"";position:absolute;width:138px;height:138px;z-index:5;pointer-events:none;opacity:.55;
+    background:
+      radial-gradient(circle at 50% 50%,rgba(255,240,200,.95) 0 16%,rgba(245,184,0,.85) 17% 30%,transparent 31%),
+      repeating-radial-gradient(circle at 50% 50%,rgba(255,205,110,.8) 0 7px,rgba(196,106,0,.75) 7px 10px,transparent 10px 19px);
+    border-radius:50%;
+  }
+  #boardWrap::before{left:-72px;top:-58px}
+  #boardWrap::after{right:-72px;bottom:-58px}
   #board{
     display:flex;width:100%;position:relative;overflow:hidden;
-    background:radial-gradient(90% 60% at 50% 32%,rgba(190,255,120,.28),transparent 70%),
-      repeating-linear-gradient(45deg,rgba(255,255,255,.025) 0 6px,transparent 6px 12px),
-      linear-gradient(180deg,#5cb81f,#3f9413 55%,#2c730c);
-    box-shadow:inset 0 0 0 2px rgba(20,70,0,.55),inset 0 6px 14px rgba(0,50,0,.35);
+    background:radial-gradient(95% 62% at 50% 30%,rgba(255,190,140,.5),transparent 72%),
+      radial-gradient(70% 90% at 0% 50%,rgba(255,120,80,.35),transparent 70%),
+      radial-gradient(70% 90% at 100% 50%,rgba(255,120,80,.35),transparent 70%),
+      linear-gradient(180deg,#e8543a,#d63a28 55%,#b8261a);
+    box-shadow:inset 0 6px 16px rgba(120,10,4,.4),inset 0 -8px 18px rgba(120,10,4,.35);
   }
   #board.dim .tile:not(.winCell):not(.scatterGlow){opacity:.42}
   .col{flex:1 1 0;position:relative;overflow:hidden;perspective:720px}
@@ -75,9 +90,9 @@
   .tile{position:relative;width:100%;height:var(--th,82px)}
   .tile.settled{position:absolute;left:0;right:0;top:0}
   .tile img{
-    position:absolute;inset:1.5px;width:calc(100% - 3px);height:calc(100% - 3px);
+    position:absolute;inset:1px;width:calc(100% - 2px);height:calc(100% - 2px);
     object-fit:fill;display:block;pointer-events:none;user-select:none;
-    border-radius:8px;box-shadow:0 1px 2px rgba(0,40,0,.45);
+    border-radius:10px;box-shadow:0 2px 3px rgba(90,10,4,.5);
   }
   .tile.special img{object-fit:contain}
   .tile.gold img{box-shadow:0 0 0 2px #ffd83d,0 0 9px 1px rgba(255,190,0,.75),0 1px 3px rgba(0,0,0,.35)}
@@ -119,12 +134,12 @@
     background:radial-gradient(circle,#fff6c0,#ffb400);box-shadow:0 0 6px #ffcf3d;will-change:transform,opacity;
   }
   #banner{
-    flex:0 0 auto;text-align:center;padding:8px 30px;z-index:3;margin:7px 12px 2px;
+    flex:0 0 auto;text-align:center;padding:8px 34px;z-index:3;margin:6px 8px 2px;
     background:linear-gradient(180deg,#c81e1e,#8f0f14 55%,#6e0a10);
-    border:2px solid #d99a1f;border-radius:12px;position:relative;
+    border:2px solid #d99a1f;border-radius:12px;position:relative;clip-path:polygon(0 50%,2.6% 0,97.4% 0,100% 50%,97.4% 100%,2.6% 100%);
     box-shadow:0 3px 8px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,220,160,.5),inset 0 0 0 2px rgba(90,10,10,.8);
-    font-family:Georgia,'Times New Roman',serif;font-style:italic;
-    font-size:19px;font-weight:900;letter-spacing:.6px;white-space:nowrap;min-height:46px;overflow:hidden;
+    font-family:Arial Black,Arial,Helvetica,sans-serif;font-style:italic;
+    font-size:18px;font-weight:900;letter-spacing:.6px;white-space:nowrap;min-height:46px;overflow:hidden;
     display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:nowrap;
     background-clip:padding-box;color:#ffe9a8;text-shadow:0 2px 0 #5e2404,0 0 8px rgba(255,190,0,.45);
   }
@@ -134,22 +149,23 @@
   #banner{will-change:transform}
   #controls{
     flex:1 1 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;
-    background:repeating-linear-gradient(93deg,rgba(60,26,0,.14) 0 3px,transparent 3px 30px),
-      radial-gradient(85% 62% at 50% 26%,rgba(255,200,110,.32),transparent 70%),
-      linear-gradient(180deg,#9c5a1e,#7e4212 55%,#5e2f0c);
+    background:radial-gradient(90% 66% at 50% 22%,rgba(255,205,130,.38),transparent 72%),
+      linear-gradient(180deg,#b06a28,#96521a 55%,#77400f);
     padding:9px 10px 7px;position:relative;overflow:hidden;
   }
-  #moneyPills{display:flex;gap:7px;width:100%}
-  .moneyPill{flex:1 1 0;min-width:0;background:linear-gradient(180deg,rgba(46,20,4,.88),rgba(30,12,2,.92));
-    border:1.5px solid rgba(217,154,31,.55);border-radius:10px;padding:5px 8px 6px;cursor:pointer;
+  #controls::after{content:"";position:absolute;left:-10%;right:-10%;bottom:-58px;height:110px;
+    border-top:2.5px solid rgba(255,205,110,.75);border-radius:50%;pointer-events:none}
+  #moneyPills{display:flex;gap:7px;width:100%;position:relative;z-index:2}
+  .moneyPill{flex:1 1 0;min-width:0;background:linear-gradient(180deg,rgba(92,44,14,.92),rgba(70,32,10,.95));
+    border:1.5px solid rgba(255,205,110,.35);border-radius:9px;padding:5px 8px 6px;cursor:pointer;
     box-shadow:inset 0 1px 0 rgba(255,220,160,.25),0 2px 5px rgba(0,0,0,.35);transition:transform .12s ease}
   .moneyPill:active{transform:scale(.96)}
   .moneyPill .mpLbl{font-size:8.5px;font-weight:900;letter-spacing:1.2px;color:#e8b45a}
   .moneyPill .mpVal{font-size:14.5px;font-weight:900;color:#fff;white-space:nowrap;text-shadow:0 1px 2px rgba(0,0,0,.6)}
-  #spinRow{display:flex;align-items:center;gap:13px}
+  #spinRow{display:flex;align-items:center;gap:13px;position:relative;z-index:2}
   .betBtn{
     width:46px;height:46px;border-radius:50%;border:2.5px solid rgba(243,195,77,.85);cursor:pointer;
-    background:radial-gradient(circle at 35% 30%,rgba(120,64,16,.9),rgba(66,32,6,.95));color:#ffe9a8;
+    background:rgba(70,32,10,.28);color:rgba(255,220,170,.92);
     font-size:26px;font-weight:900;line-height:1;box-shadow:0 4px 8px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,220,160,.4);
     transition:transform .1s ease;
   }
@@ -157,7 +173,7 @@
   #spinBtn{
     width:96px;height:96px;border-radius:50%;cursor:pointer;position:relative;
     border:5px solid #d99a1f;color:#ffd83d;
-    background:radial-gradient(circle at 35% 26%,#3fd68f,#0d9a5f 48%,#066b40 100%);
+    background:radial-gradient(circle at 35% 26%,#46d8c0,#0fa08c 48%,#066b5e 100%);
     box-shadow:0 7px 16px rgba(0,0,0,.45),0 0 0 2px #7a4d00,inset 0 2px 6px rgba(255,255,255,.55),inset 0 -9px 15px rgba(0,60,30,.55);
     font-size:46px;font-weight:900;text-shadow:0 2px 0 #7a4d00,0 0 9px rgba(255,210,0,.65);
     transition:transform .12s ease;display:flex;align-items:center;justify-content:center;flex-direction:column;
@@ -167,13 +183,17 @@
   #spinBtn .fsLbl{font-size:9px;letter-spacing:1px;color:#ffe9a8;text-shadow:0 1px 2px rgba(0,0,0,.6)}
   #spinBtn.spinning{animation:spinPulse .72s ease-in-out infinite alternate}
   @keyframes spinPulse{from{transform:scale(1)}to{transform:scale(1.035)}}
-  #btnRow{display:flex;gap:6px;align-items:stretch;width:100%;padding:0 2px}
+  #btnRow{position:absolute;left:10px;right:10px;bottom:6px;display:flex;justify-content:space-between;z-index:3;pointer-events:none}
+  #btnRow .pill{pointer-events:auto;flex:0 0 auto;width:40px;height:40px;border-radius:50%;padding:0}
+  #btnRow .pillLbl{display:none}
+  #btnRow #betBtn{display:none}
+  #controls{padding-bottom:48px}
   #spinRow .pill{flex:0 0 auto;width:52px;height:52px;border-radius:50%;padding:2px}
   #spinRow .pill .pillIco{font-size:17px}
   #spinRow .pill .pillLbl{font-size:7.5px}
   .pill{
-    flex:1 1 0;min-width:0;height:42px;padding:3px 2px;white-space:nowrap;border-radius:21px;cursor:pointer;
-    border:2px solid rgba(243,195,77,.6);background:rgba(46,20,4,.55);color:#ffe9a8;
+    flex:1 1 0;min-width:0;height:38px;padding:3px 2px;white-space:nowrap;border-radius:21px;cursor:pointer;
+    border:2px solid rgba(255,205,110,.55);background:rgba(70,32,10,.25);color:rgba(255,226,180,.95);
     font-weight:900;text-shadow:0 1px 2px rgba(0,0,0,.4);
     display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;transition:transform .13s ease,background-color .15s ease,color .15s ease;
   }
@@ -182,9 +202,9 @@
   .pill:active{transform:scale(.93)}
   .pill.on{background:linear-gradient(180deg,#c81e1e,#8f0f14);border-color:#ffe23d;color:#ffe23d;box-shadow:0 0 12px rgba(255,220,80,.8)}
   #bottomBar{
-    flex:0 0 auto;background:linear-gradient(180deg,#54260c,#3a1a08);
-    border-top:2px solid rgba(217,154,31,.6);padding:5px 12px calc(6px + env(safe-area-inset-bottom));
-    text-align:center;
+    flex:0 0 auto;background:linear-gradient(180deg,#77400f,#5e2f0c);
+    padding:2px 12px calc(5px + env(safe-area-inset-bottom));
+    text-align:right;
   }
   #moneyRow{display:flex;justify-content:center;gap:14px;font-size:15px;font-weight:900;flex-wrap:nowrap;white-space:nowrap}
   #moneyRow .lbl{color:#ffd34d;letter-spacing:.5px}
@@ -250,6 +270,7 @@
 </head>
 <body>
 <div id="stage">
+  <div id="waysLbl">◎ 2000 WAYS ◎</div>
   <div id="ribbon">
     <div class="mult on" data-m="1">×1</div>
     <div class="mult" data-m="2">×2</div>
@@ -323,7 +344,7 @@
     </div>
   </div>
   <div id="bottomBar">
-    <div id="simLbl">SIMULATOR HIBURAN • KREDIT VIRTUAL • v4.5</div>
+    <div id="simLbl">v4.6</div>
   </div>
   <div class="overlay" id="modalOverlay"><div class="card" id="modalCard"></div></div>
   <div class="overlay" id="fsIntro">
@@ -502,22 +523,63 @@ const sndScatter=()=>{sndGong();beep(1568,0.22,"sine",0.06,0.12);beep(2093,0.28,
 /* Scatter 1, 2, 3 efek suaranya beda, tanpa suara pemandu/TTS.
    state.audioLog mencatat handler yang terpanggil untuk verifikasi tes. */
 function logAudio(name){(state.audioLog=state.audioLog||[]).push(name);}
+/* Lonceng/gong scatter: partial inharmonik khas lonceng, beda total dari
+   petikan pentatonik musik latar. Route langsung ke destination supaya
+   tidak ikut teredam saat musik latar di-duck. */
+function bell(freq,delay,gain,dur){
+  if(!state.sound)return;
+  try{
+    ensureAudio();
+    const t=audioCtx.currentTime+(delay||0);
+    [[1,1],[2.76,0.45],[5.4,0.18],[8.9,0.07]].forEach(([mult,amp])=>{
+      const o=audioCtx.createOscillator(),g=audioCtx.createGain();
+      o.type="sine";o.frequency.value=Math.min(freq*mult,17500);
+      g.gain.setValueAtTime(gain*amp,t);
+      g.gain.exponentialRampToValueAtTime(0.0001,t+(dur||0.9));
+      o.connect(g).connect(audioCtx.destination);
+      o.start(t);o.stop(t+(dur||0.9)+0.05);
+    });
+  }catch(e){}
+}
+function gongHit(delay,gain){
+  if(!state.sound)return;
+  try{
+    ensureAudio();
+    const t=audioCtx.currentTime+(delay||0);
+    [98,147,196,294,415].forEach((fr,i)=>{
+      const o=audioCtx.createOscillator(),g=audioCtx.createGain();
+      o.type="sine";o.frequency.value=fr;
+      g.gain.setValueAtTime(gain*(1-i*0.16),t);
+      g.gain.exponentialRampToValueAtTime(0.0001,t+1.8-i*0.2);
+      o.connect(g).connect(audioCtx.destination);
+      o.start(t);o.stop(t+1.9);
+    });
+    noiseHit(0.22,700,0.07,delay||0);
+  }catch(e){}
+}
 function sndScatterCount(n){
   logAudio("scatter"+Math.min(n,3));
   if(n===1){
-    logAudio("music:scatter1-sting");
-    [1047,1319,1568,2093].forEach((f,i)=>beep(f,0.34,"sine",0.052,i*0.075));
-    [523,784].forEach((f,i)=>beep(f,0.5,"triangle",0.032,0.03+i*0.05));
-    noiseHit(0.14,2400,0.05);
+    /* Scatter pertama: musik latar langsung dipotong/meredup, motif
+       lonceng naik bunyi sendiri di atasnya. */
+    logAudio("music:scatter1-motif");
+    duckMusic(0.10,0.95);
+    gongHit(0,0.055);
+    [1568,2093,2637,3136].forEach((f,i)=>bell(f,0.05+i*0.11,0.075,1.0));
   }else if(n===2){
-    [659,831].forEach((f,i)=>beep(f,0.34,"triangle",0.06,i*0.16));
-    [0,0.18,0.36,0.54].forEach(d=>noiseHit(0.09,420,0.16,d));
-    sndGong();
+    /* Scatter kedua: lonceng lebih rendah + drum tegang, lalu musik
+       anticipation mengambil alih (setMusicMode dipanggil pemanggil). */
+    logAudio("music:scatter2-anticipation");
+    gongHit(0,0.075);
+    [1047,1319].forEach((f,i)=>bell(f,0.04+i*0.17,0.08,1.1));
+    [0,0.16,0.32,0.48].forEach(d=>noiseHit(0.10,360,0.20,d));
   }else if(n>=3){
+    /* Scatter ketiga: fanfare gong + lonceng naik besar, lanjut musik
+       free spin yang beda sendiri. */
     logAudio("music:scatter3-fanfare");
-    [0,0.14,0.28,0.42].forEach(d=>noiseHit(0.11,380,0.18,d));
-    sndGong();
-    [1047,1319,1568,2093,2637].forEach((f,i)=>beep(f,0.3,"sine",0.055,0.1+i*0.09));
+    [0,0.15,0.30,0.45].forEach(d=>noiseHit(0.12,340,0.22,d));
+    gongHit(0,0.09);gongHit(0.45,0.07);
+    [1047,1319,1568,2093,2637,3136].forEach((f,i)=>bell(f,0.08+i*0.10,0.08,1.2));
   }
 }
 const sndFanfare=()=>{[523,659,784,1047,1319,1568].forEach((f,i)=>beep(f,0.34,"triangle",0.06,i*0.11));sndGong();};
@@ -569,20 +631,59 @@ function softGong(t){
     o.connect(g).connect(musicGain);o.start(t);o.stop(t+1.7);
   });
 }
+function ensureNoiseBuf(){
+  if(!noiseBuf){
+    noiseBuf=audioCtx.createBuffer(1,audioCtx.sampleRate*0.12,audioCtx.sampleRate);
+    const d=noiseBuf.getChannelData(0);
+    for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,2.2);
+  }
+  return noiseBuf;
+}
+function woodTick(t,accent){
+  const src=audioCtx.createBufferSource();src.buffer=ensureNoiseBuf();
+  const f=audioCtx.createBiquadFilter();f.type="bandpass";f.frequency.value=accent?2100:1600;f.Q.value=6;
+  const g=audioCtx.createGain();
+  g.gain.setValueAtTime(accent?0.085:0.05,t);
+  g.gain.exponentialRampToValueAtTime(0.0001,t+0.055);
+  src.connect(f).connect(g).connect(musicGain);src.start(t);src.stop(t+0.08);
+}
+function shaker(t){
+  const src=audioCtx.createBufferSource();src.buffer=ensureNoiseBuf();
+  const f=audioCtx.createBiquadFilter();f.type="highpass";f.frequency.value=6200;
+  const g=audioCtx.createGain();
+  g.gain.setValueAtTime(0.020,t);
+  g.gain.exponentialRampToValueAtTime(0.0001,t+0.075);
+  src.connect(f).connect(g).connect(musicGain);src.start(t);src.stop(t+0.1);
+}
+function drone(freq,t,dur,gain){
+  const o=audioCtx.createOscillator(),f=audioCtx.createBiquadFilter(),g=audioCtx.createGain();
+  o.type="sawtooth";o.frequency.value=freq;
+  f.type="lowpass";f.frequency.value=460;f.Q.value=2.2;
+  g.gain.setValueAtTime(0.0001,t);
+  g.gain.exponentialRampToValueAtTime(gain,t+0.03);
+  g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+  o.connect(f).connect(g).connect(musicGain);o.start(t);o.stop(t+dur+0.05);
+}
+const MUSIC_ANTICIPATION_FREQ=[220,220,261.63,220,220,220,293.66,329.63,220,220,261.63,220,349.23,329.63,293.66,261.63,220,220,261.63,220,220,220,293.66,329.63,392,369.99,329.63,293.66,261.63,246.94,220,0];
 function scheduleMusicStep(step,t){
   const mode=state.musicMode;
   if(mode==="anticipation"){
-    const note=MUSIC_ANTICIPATION[step];
-    if(note)pluck(PENTA[note],t,0.046,0.55);
-    if(step%4===0)pluck(146.83,t,0.045,0.8);
-    softDrum(t,step%4===0);
-    if(step%8===0)softGong(t);
+    /* Beda total dari latar: drone minor rendah naik, detak drum jantung,
+       tick kayu tiap langkah, gong pelan. Tanpa petikan pentatonik. */
+    const fr=MUSIC_ANTICIPATION_FREQ[step];
+    if(fr)drone(fr,t,0.30,0.034);
+    if(step%4===0){softDrum(t,true);softDrum(t+0.13,false);}
+    if(step%2===0)woodTick(t,step%8===0);
+    if(step%16===0)softGong(t);
     return;
   }
   if(mode==="freespin"){
+    /* Free spin lebih semangat: arpeggio petikan lebih terang/cepat,
+       shaker tiap langkah, drum rapat, gong di awal putaran. */
     const note=MUSIC_FREESPIN[step];
-    if(note)pluck(PENTA[note],t,0.056,0.72);
+    if(note)pluck(PENTA[note],t,0.058,0.66);
     if(step%4===0)pluck(MUSIC_BASS[step]||146.83,t,0.046,0.95);
+    shaker(t);
     if(step%2===0)softDrum(t,step%8===0);
     if(step===0)softGong(t);
     return;
@@ -595,13 +696,33 @@ function scheduleMusicStep(step,t){
   else if(step%8===4)softDrum(t,false);
   if(step===0||step===16)softGong(t);
 }
+const MUSIC_GAIN={bg:0.85,anticipation:1.0,freespin:0.95};
+function duckMusic(level,holdSec){
+  if(!state.musicOn||!musicGain||!audioCtx)return;
+  const t=audioCtx.currentTime;
+  try{
+    musicGain.gain.cancelScheduledValues(t);
+    musicGain.gain.setTargetAtTime(level,t,0.025);
+    musicGain.gain.setTargetAtTime(MUSIC_GAIN[state.musicMode]||0.85,t+(holdSec||0.8),0.28);
+    logAudio("music:duck");
+  }catch(e){}
+}
 function setMusicMode(mode){
   if(!MUSIC_STEP[mode]||state.musicMode===mode)return;
   state.musicMode=mode;
   logAudio("music:"+mode);
   if(state.musicOn&&audioCtx){
+    /* Potong musik mode sebelumnya (termasuk nada yang sudah terjadwal,
+       semua lewat musicGain) lalu masuk mode baru dari langkah awal,
+       supaya pergantian scatter terasa beda sendiri. */
+    const t=audioCtx.currentTime;
+    try{
+      musicGain.gain.cancelScheduledValues(t);
+      musicGain.gain.setTargetAtTime(0.0001,t,0.018);
+      musicGain.gain.setTargetAtTime(MUSIC_GAIN[mode]||0.85,t+0.13,0.055);
+    }catch(e){}
     musicStep=0;
-    nextMusicTime=Math.min(nextMusicTime,audioCtx.currentTime+0.05);
+    nextMusicTime=t+0.16;
     musicScheduler();
   }
 }
@@ -755,7 +876,8 @@ async function animateReels(board){
       if(landedScatters[c])col.classList.add("locked");
       const soFar=landedScatters.reduce((a,b)=>a+b,0);
       if(landedScatters[c])sndScatterCount(soFar);
-      if(soFar>=2&&c<4&&!state.quickStop){
+      if(soFar>=3)setMusicMode("freespin");
+      else if(soFar>=2&&c<4&&!state.quickStop){
         boardEl.classList.add("dim");
         setBanner("2 SCATTER…");
         setMusicMode("anticipation");
