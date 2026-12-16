@@ -323,7 +323,7 @@
     </div>
   </div>
   <div id="bottomBar">
-    <div id="simLbl">SIMULATOR HIBURAN • KREDIT VIRTUAL • v4.2</div>
+    <div id="simLbl">SIMULATOR HIBURAN • KREDIT VIRTUAL • v4.3</div>
   </div>
   <div class="overlay" id="modalOverlay"><div class="card" id="modalCard"></div></div>
   <div class="overlay" id="fsIntro">
@@ -349,7 +349,7 @@ const PAY={fa:[0.07,0.175,0.35],zhong:[0.056,0.14,0.28],bai:[0.042,0.105,0.21],w
   bam1:[0.0105,0.021,0.0525],bam5:[0.028,0.056,0.14]};
 const NAMES={fa:"發 Naga hijau",zhong:"中 Naga merah",bai:"Bingkai 白",wan8:"八萬",
   cir2:"Tong 2",cir3:"Tong 3 diagonal",cir5:"Tong 5",bam1:"Bambu tunggal",bam5:"Bambu cluster",
-  wild:"WILD ingot emas",scatter:"SCATTER 勝 medali emas"};
+  wild:"WILD ingot emas",scatter:"SCATTER 胡 merah menyala"};
 const BETS=[400,800,1200,2000,2500,4000,6000,8000,10000,20000,50000];
 const MULTS=[1,2,3,5];
 const FS_MULTS=[2,4,6,10];
@@ -1135,11 +1135,11 @@ function paytableHTML(){
     <div class="payRow"><div class="mini special">${tileHTML({sym:"wild",gold:false})}</div>
       <div>WILD</div><div class="vals">Pengganti semua simbol<br><small>kecuali SCATTER • dari ubin emas menang</small></div></div>
     <div class="payRow"><div class="mini special">${tileHTML({sym:"scatter",gold:false})}</div>
-      <div>SCATTER 勝</div><div class="vals">3 = 10 FREE SPIN<br><small>tiap scatter tambahan +2 • bisa retrigger</small></div></div>
+      <div>SCATTER 胡</div><div class="vals">3 = 10 FREE SPIN<br><small>tiap scatter tambahan +2 • bisa retrigger</small></div></div>
     <p style="margin-top:12px">Papan 4-5-5-5-4 = <b>2.000 ways</b>. Menang dihitung <b>dari kiri</b>: simbol sama (WILD ikut) di kolom berurutan mulai kolom pertama, minimal 3 kolom. Jumlah ways = perkalian jumlah simbol tiap kolom, lalu dikali nilai simbol dan multiplier.</p>
     <p>Simbol menang hilang, kolom runtuh, multiplier cascade naik ×1 → ×2 → ×3 → ×5. Ubin emas hanya muncul di reel 2–4; yang ikut menang berubah jadi WILD untuk ronde cascade berikutnya.</p>
     <p><b>Free spin:</b> 3 scatter = 10 spin, tiap scatter tambahan +2, bisa retrigger. Selama free spin semua simbol biasa di reel tengah tampil emas dan multiplier menjadi ×2 → ×4 → ×6 → ×10.</p>
-    <p>Set simbol mengikuti aturan: 9 simbol bayar 發, 中, bingkai 白, 八萬, tong 2, tong 3 diagonal, tong 5, bambu tunggal, bambu cluster; WILD ingot emas; SCATTER 勝 medali emas. Nilai per way diskala untuk simulator hiburan.</p>
+    <p>Set simbol mengikuti aturan: 9 simbol bayar 發, 中, bingkai 白, 八萬, tong 2, tong 3 diagonal, tong 5, bambu tunggal, bambu cluster; WILD ingot emas; SCATTER 胡 merah menyala. Nilai per way diskala untuk simulator hiburan.</p>
     <p>Simulator hiburan, kredit virtual tanpa nilai uang. Ketuk KREDIT untuk edit saldo.</p>
     <div class="btnRow"><button class="btn ok" onclick="closeModal()">OKE</button></div>`;
 }
