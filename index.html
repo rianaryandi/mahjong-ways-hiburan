@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Mahjong Hiburan — Simulator Kredit Virtual</title>
-<link rel="icon" href="assets/tiles/wild.webp?v=5.3">
+<link rel="icon" href="assets/tiles/wild.webp?v=5.4">
 <link rel="preload" as="image" href="assets/tiles/fa.webp">
 <link rel="preload" as="image" href="assets/tiles/zhong.webp">
 <link rel="preload" as="image" href="assets/tiles/bai.webp">
@@ -14,8 +14,8 @@
 <link rel="preload" as="image" href="assets/tiles/cir5.webp">
 <link rel="preload" as="image" href="assets/tiles/bam1.webp">
 <link rel="preload" as="image" href="assets/tiles/bam5.webp">
-<link rel="preload" as="image" href="assets/tiles/scatter.webp?v=5.3">
-<link rel="preload" as="image" href="assets/tiles/wild.webp?v=5.3">
+<link rel="preload" as="image" href="assets/tiles/scatter.webp?v=5.4">
+<link rel="preload" as="image" href="assets/tiles/wild.webp?v=5.4">
 <style>
   *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{height:100%}
@@ -40,7 +40,7 @@
   #ribbon{
     flex:0 0 auto;display:flex;align-items:center;justify-content:space-around;
     padding:6px 34px 8px;position:relative;z-index:3;margin:0 -6px;
-    background:linear-gradient(180deg,#37c8b4,#0fa08c 42%,#077a6c 78%,#055e54);
+    background:repeating-linear-gradient(90deg,rgba(120,40,0,.16) 0 3px,transparent 3px 46px),linear-gradient(180deg,#f59a2e,#e06a12 42%,#c24e08 78%,#9c3a06);
     clip-path:polygon(0 50%,3.5% 0,96.5% 0,100% 50%,96.5% 100%,3.5% 100%);
     box-shadow:0 3px 10px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.45);
   }
@@ -53,7 +53,7 @@
   .mult{
     font-family:Georgia,'Times New Roman',serif;
     font-size:31px;font-weight:900;font-style:italic;letter-spacing:.5px;
-    color:rgba(4,74,66,.72);text-shadow:0 1px 0 rgba(190,255,240,.4);
+    color:rgba(122,38,4,.78);text-shadow:0 1px 0 rgba(255,220,170,.45);
     transition:transform .2s cubic-bezier(.2,1.4,.35,1),color .16s ease;will-change:transform;
   }
   .mult.on{transform:scale(1.18);background:linear-gradient(180deg,#fff6c0,#ffd83d 50%,#e08a00);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 #6e2c00) drop-shadow(0 0 7px rgba(255,210,0,.75))}
@@ -177,7 +177,7 @@
   }
   #banner{
     flex:0 0 auto;text-align:center;padding:8px 34px;z-index:3;margin:6px 8px 2px;
-    background:linear-gradient(180deg,#c81e1e,#8f0f14 55%,#6e0a10);
+    background:linear-gradient(90deg,#0d6e2e 0,#149a44 7%,#8f0f14 13%,#c81e1e 50%,#8f0f14 87%,#149a44 93%,#0d6e2e 100%);
     border:2px solid #d99a1f;border-radius:12px;position:relative;clip-path:polygon(0 50%,2.6% 0,97.4% 0,100% 50%,97.4% 100%,2.6% 100%);
     box-shadow:0 3px 8px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,220,160,.5),inset 0 0 0 2px rgba(90,10,10,.8);
     font-family:Arial Black,Arial,Helvetica,sans-serif;font-style:italic;
@@ -185,7 +185,7 @@
     display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:nowrap;
     background-clip:padding-box;color:#ffe9a8;text-shadow:0 2px 0 #5e2404,0 0 8px rgba(255,190,0,.45);
   }
-  #banner::before,#banner::after{content:"❖";position:absolute;top:50%;transform:translateY(-50%);color:#f3c34d;font-size:15px;font-style:normal;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+  #banner::before,#banner::after{content:"✦";position:absolute;top:50%;transform:translateY(-50%);color:#f3c34d;font-size:15px;font-style:normal;text-shadow:0 1px 2px rgba(0,0,0,.6)}
   #banner::before{left:9px}#banner::after{right:9px}
   #banner .amt{font-size:22px;background:linear-gradient(180deg,#fffbe0,#ffe873 38%,#ffb400 62%,#e08a00);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:1px #6e2c00;filter:drop-shadow(0 2px 0 #6e2c00) drop-shadow(0 0 6px rgba(255,190,0,.55))}
   #banner{will-change:transform}
@@ -404,21 +404,21 @@
   <div id="banner">SEMOGA BERUNTUNG!</div>
   <div id="controls">
     <div id="moneyPills">
-      <div class="moneyPill" id="creditBox" title="Ketuk untuk edit saldo"><div class="mpLbl">💰 SALDO</div><div class="mpVal" id="creditVal">Rp 100.000</div></div>
-      <div class="moneyPill"><div class="mpLbl">🏆 MENANG</div><div class="mpVal" id="winVal">Rp 0</div></div>
-      <div class="moneyPill" id="betBox" title="Ketuk untuk pilih taruhan"><div class="mpLbl">🪙 TARUHAN</div><div class="mpVal" id="betVal">Rp 4.000</div></div>
+      <div class="moneyPill" id="creditBox" title="Ketuk untuk edit saldo"><div class="mpLbl">💰 SALDO</div><div class="mpVal" id="creditVal">Rp100,00</div></div>
+      <div class="moneyPill"><div class="mpLbl">🏆 WIN</div><div class="mpVal" id="winVal">Rp0,00</div></div>
+      <div class="moneyPill" id="betBox" title="Ketuk untuk pilih taruhan"><div class="mpLbl">🪙 TARUHAN</div><div class="mpVal" id="betVal">Rp4,00</div></div>
     </div>
     <div id="spinRow">
-      <button class="sideBox" id="scatterBox" aria-label="Taruhan lebih banyak scatter"><span class="sbSub">TARUHAN</span><span class="sbPrice" id="scatterBetVal">Rp 4.000</span><span class="sbSub">LEBIH BANYAK SCATTERS</span></button>
+      <button class="sideBox" id="scatterBox" aria-label="Taruhan lebih banyak scatter"><span class="sbSub">TARUHAN</span><span class="sbPrice" id="scatterBetVal">Rp4,00</span><span class="sbSub">LEBIH BANYAK SCATTERS</span></button>
       <button class="betBtn" id="betMinus" aria-label="Taruhan turun">−</button>
       <button id="spinBtn" aria-label="Spin"><svg id="spinArrows" viewBox="0 0 100 100" aria-hidden="true">
         <path d="M27 36 A30 30 0 0 1 76 38" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round"/>
         <path d="M79 60 L62 36 L90 32 Z" fill="#fff"/>
         <path d="M73 64 A30 30 0 0 1 24 62" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round"/>
         <path d="M21 40 L38 64 L10 68 Z" fill="#fff"/>
-      </svg><span id="fsCountWrap"><span class="fsCount" id="fsCount">10</span><span class="fsLbl">FREE SPIN</span></span></button>
+      </svg><span id="fsCountWrap"><span class="fsCount" id="fsCount">10</span><span class="fsLbl" id="fsCountLbl">FREE SPIN</span></span></button>
       <button class="betBtn" id="betPlus" aria-label="Taruhan naik">+</button>
-      <button class="sideBox" id="buyBox" aria-label="Beli spin gratis"><span class="sbTitle">BELI<br>SPIN GRATIS</span><span class="sbPrice" id="buyPriceVal">Rp 400.000</span></button>
+      <button class="sideBox" id="buyBox" aria-label="Beli spin gratis"><span class="sbTitle">BELI<br>SPIN GRATIS</span><span class="sbPrice" id="buyPriceVal">Rp400,00</span></button>
     </div>
     <div id="btnRow">
       <button class="pill" id="infoBtn" aria-label="Info pembayaran"><span class="pillIco">i</span><span class="pillLbl">INFO</span></button>
@@ -430,7 +430,7 @@
     </div>
   </div>
   <div id="bottomBar">
-    <div id="simLbl">v5.3 WebGL</div>
+    <div id="simLbl">v5.4 WebGL</div>
   </div>
   <div class="overlay" id="modalOverlay"><div class="card" id="modalCard"></div></div>
   <div class="overlay" id="fsIntro">
@@ -479,12 +479,13 @@ const fmtShort=n=>"Rp "+Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g
 /* Angka tengah layar gaya asli: desimal dua digit tanpa Rp,
    satuan ribu rupiah (Rp47.000 tampil 47.00, Rp10.000.000 tampil 10,000.00).
    Hitungan internal tetap rupiah penuh. */
-const fmtCenter=n=>(n/1000).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+const fmtCenter=n=>(n/1000).toLocaleString("id-ID",{minimumFractionDigits:2,maximumFractionDigits:2});
+const fmtPill=n=>"Rp"+fmtCenter(n);
 
 /* Set simbol PDF: aset ZIP yang cocok dipakai sebagai base kualitas gambar,
    aset kurang digambar ulang gaya tile ivory-emas yang sama, seragam 256x256. */
 function tileHTML(cell){
-  return `<img src="assets/tiles/${cell.sym}.webp${(cell.sym==="scatter"||cell.sym==="wild")?"?v=5.3":""}" alt="${NAMES[cell.sym]||cell.sym}" draggable="false">`;
+  return `<img src="assets/tiles/${cell.sym}.webp${(cell.sym==="scatter"||cell.sym==="wild")?"?v=5.4":""}" alt="${NAMES[cell.sym]||cell.sym}" draggable="false">`;
 }
 function makeTile(cell){
   const d=document.createElement("div");
@@ -998,7 +999,7 @@ function initGL(){
   GL.img.star=makeStarCanvas();GL.img.ring=makeRingCanvas();GL.img.sweep=makeSweepCanvas();
   if(GL.mode==="webgl")["glow","star","ring","sweep"].forEach(k=>uploadTex(k,GL.img[k]));
   [...SYMS,"scatter","wild"].forEach(s=>
-    loadTexImage(s,`assets/tiles/${s}.webp${(s==="scatter"||s==="wild")?"?v=5.3":""}`));
+    loadTexImage(s,`assets/tiles/${s}.webp${(s==="scatter"||s==="wild")?"?v=5.4":""}`));
   try{
     const svg=$("dragonSvg");
     const xml=new XMLSerializer().serializeToString(svg);
@@ -1241,10 +1242,29 @@ const sndWin=(level)=>{
   base.forEach((f,i)=>beep(f*lift,0.18,"sine",0.055,i*0.065));
   bell(2093*lift,0.26,0.045,0.7);
   noiseHit(0.08,4200,0.05,0.02);
+  [2637,3136,3520].forEach((f,i)=>beep(f*lift,0.10,"square",0.016,0.30+i*0.07));
 };
 const sndCounterTick=()=>{beep(2637,0.035,"sine",0.018);noiseHit(0.025,5200,0.02);};
 const sndCoin=()=>{beep(2637,0.09,"square",0.022);beep(3520,0.14,"square",0.02,0.05);};
 const sndScatter=()=>{sndGong();beep(1568,0.22,"sine",0.06,0.12);beep(2093,0.28,"sine",0.05,0.24);};
+/* Audit video 16 Des: reel mulai whoosh naik, berhenti clack keramik per
+   kolom, menang chime+koin, scatter lonceng+api whoosh, counter tick. */
+function sndWhoosh(up){
+  if(!state.sound)return;
+  try{
+    ensureAudio();const t=audioCtx.currentTime;
+    const src=audioCtx.createBufferSource();src.buffer=ensureNoiseBuf();src.loop=true;
+    const f=audioCtx.createBiquadFilter();f.type="bandpass";f.Q.value=1.4;
+    f.frequency.setValueAtTime(up?420:2600,t);
+    f.frequency.exponentialRampToValueAtTime(up?2800:520,t+0.42);
+    const g=audioCtx.createGain();
+    g.gain.setValueAtTime(0.0001,t);
+    g.gain.exponentialRampToValueAtTime(0.075,t+0.10);
+    g.gain.exponentialRampToValueAtTime(0.0001,t+0.48);
+    src.connect(f).connect(g).connect(audioCtx.destination);
+    src.start(t);src.stop(t+0.52);logAudio(up?"reel:whoosh-up":"reel:whoosh-down");
+  }catch(e){}
+}
 /* Scatter 1, 2, 3 efek suaranya beda, tanpa suara pemandu/TTS.
    state.audioLog mencatat handler yang terpanggil untuk verifikasi tes. */
 function logAudio(name){(state.audioLog=state.audioLog||[]).push(name);}
@@ -1288,14 +1308,14 @@ function sndScatterCount(n){
     /* Scatter pertama: musik latar langsung dipotong/meredup, motif
        lonceng naik bunyi sendiri di atasnya. */
     logAudio("music:scatter1-motif");
-    duckMusic(0.10,0.95);
+    duckMusic(0.10,0.95);sndWhoosh(true);
     gongHit(0,0.055);
     [1568,2093,2637,3136].forEach((f,i)=>bell(f,0.05+i*0.11,0.075,1.0));
   }else if(n===2){
     /* Scatter kedua: lonceng lebih rendah + drum tegang, lalu musik
        anticipation mengambil alih (setMusicMode dipanggil pemanggil). */
     logAudio("music:scatter2-anticipation");
-    gongHit(0,0.075);
+    gongHit(0,0.075);sndWhoosh(true);
     [1047,1319].forEach((f,i)=>bell(f,0.04+i*0.17,0.08,1.1));
     [0,0.16,0.32,0.48].forEach(d=>noiseHit(0.10,360,0.20,d));
   }else if(n>=3){
@@ -1414,7 +1434,8 @@ function scheduleMusicStep(step,t){
     return;
   }
   const note=MUSIC_MELODY[step];
-  if(note)pluck(PENTA[note],t,0.052,0.85);
+  if(note){pluck(PENTA[note],t,0.052,0.85);if(step%4===2)pluck(PENTA[note]*2,t+0.02,0.014,0.5);}
+  if(step%2===1)woodTick(t,false);
   const bass=MUSIC_BASS[step];
   if(bass)pluck(bass,t,0.040,1.15);
   if(step%8===0)softDrum(t,true);
@@ -1501,7 +1522,7 @@ document.addEventListener("visibilitychange",()=>{
   else if(state.interacted&&state.sound)startMusic();
 });
 
-function refreshMoney(){$("creditVal").textContent=fmtShort(state.credit);$("betVal").textContent=fmtShort(bet());const w=$("winVal");if(w)w.textContent=fmtShort(state.lastTotalWin||0);const bp=$("buyPriceVal");if(bp)bp.textContent=fmtShort(100*bet());const sb=$("scatterBetVal");if(sb)sb.textContent=fmtShort(bet());}
+function refreshMoney(){$("creditVal").textContent=fmtPill(state.credit);$("betVal").textContent=fmtPill(bet());const w=$("winVal");if(w)w.textContent=fmtPill(state.lastTotalWin||0);const bp=$("buyPriceVal");if(bp)bp.textContent=fmtPill(100*bet());const sb=$("scatterBetVal");if(sb)sb.textContent=fmtPill(bet());}
 function setBanner(html,pop){
   bannerEl.innerHTML=html;
   if(pop)bannerEl.animate([
@@ -1540,6 +1561,7 @@ function counterTo(el,from,to,dur,tick){
 }
 
 async function animateReels(board){
+  sndWhoosh(true);logAudio("reel:start");
   GL.dim=false;GL.anticipate.clear();GL.locked.clear();
   const landedScatters=[0,0,0,0,0];
   const scatterCols=[];
@@ -1900,8 +1922,9 @@ async function doSpin(){
 let spinArrowAnim=null;
 function syncSpinBtn(){
   const arrows=$("spinArrows"),wrap=$("fsCountWrap");
-  if(state.fs.active){
-    $("fsCount").textContent=state.fs.remaining;
+  if(state.fs.active||state.auto){
+    $("fsCount").textContent=state.fs.active?state.fs.remaining:state.autoRemaining;
+    $("fsCountLbl").textContent=state.fs.active?"FREE SPIN":"AUTO";
     wrap.style.display="flex";arrows.style.display="none";
   }else{
     wrap.style.display="none";arrows.style.display="block";
@@ -1922,7 +1945,8 @@ function syncSpinBtn(){
 function syncButtons(){
   $("turboBtn").classList.toggle("on",state.turbo);
   $("autoBtn").classList.toggle("on",state.auto);
-  $("autoLbl").textContent=state.auto?(state.autoRemaining>0?"STOP "+state.autoRemaining:"STOP"):"AUTO";
+  $("autoLbl").textContent=state.auto?"STOP":"AUTO";
+  if(typeof syncSpinBtn==="function")syncSpinBtn();
   $("soundIco").textContent=state.sound?"🔊":"🔇";
   $("soundBtn").classList.toggle("on",state.sound);
   $("betMinus").disabled=state.spinning||state.fs.active;
