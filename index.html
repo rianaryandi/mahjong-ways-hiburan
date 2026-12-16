@@ -21,21 +21,22 @@
   html,body{height:100%}
   body{
     font-family:Arial,Helvetica,sans-serif;color:#fff;overflow:hidden;position:fixed;inset:0;
-    background:radial-gradient(120% 90% at 50% 0%,#7a1a12 0%,#4a0d0a 55%,#2b0605 100%);
+    background:radial-gradient(120% 90% at 50% 0%,#5a2d10 0%,#3a1a08 55%,#200d04 100%);
   }
   /* Stage desain tetap 412x860, diskala utuh mengikuti viewport nyata
      (termasuk address bar browser) supaya tidak zoom/crop di HP mana pun. */
   #stage{
     width:412px;height:860px;display:flex;flex-direction:column;flex:0 0 auto;
-    background:linear-gradient(180deg,#f6d488 0,#eebd5e 8%,#e8a83c 100%);
+    background:linear-gradient(180deg,#8a4a16 0,#6e3410 55%,#54260c 100%);
     box-shadow:0 0 40px rgba(0,0,0,.55);position:absolute;left:50%;top:50%;
     transform:translate(-50%,-50%) scale(var(--fit,1));transform-origin:center center;
   }
   #ribbon{
     flex:0 0 auto;display:flex;align-items:center;justify-content:space-around;
-    padding:10px 18px 12px;position:relative;z-index:3;
-    background:linear-gradient(180deg,#d81f3c,#a30d28 60%,#7d081d);
-    border-bottom:3px solid #f3c34d;
+    padding:9px 26px 11px;position:relative;z-index:3;
+    background:repeating-linear-gradient(93deg,rgba(90,40,0,.16) 0 3px,transparent 3px 26px),
+      linear-gradient(180deg,#e08a2e,#c25e14 45%,#9c4208 80%,#7e3406);
+    border-bottom:3px solid #5e2404;
     box-shadow:0 3px 10px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.35);
   }
   #ribbon::before,#ribbon::after{
@@ -45,16 +46,19 @@
   }
   #ribbon::before{left:8px}#ribbon::after{right:8px}
   .mult{
-    font-size:30px;font-weight:900;font-style:italic;letter-spacing:.5px;
-    color:#5c0a18;text-shadow:0 1px 0 rgba(255,255,255,.25);
+    font-family:Georgia,'Times New Roman',serif;
+    font-size:31px;font-weight:900;font-style:italic;letter-spacing:.5px;
+    color:rgba(70,26,4,.55);text-shadow:0 1px 0 rgba(255,220,160,.35);
     transition:transform .2s cubic-bezier(.2,1.4,.35,1),color .16s ease;will-change:transform;
   }
-  .mult.on{color:#ffe23d;transform:scale(1.15);text-shadow:0 0 9px rgba(255,210,0,.9),0 2px 0 #8a4d00}
+  .mult.on{transform:scale(1.18);background:linear-gradient(180deg,#fff6c0,#ffd83d 50%,#e08a00);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 #6e2c00) drop-shadow(0 0 7px rgba(255,210,0,.75))}
   #boardWrap{flex:0 0 auto;position:relative;z-index:2}
   #board{
     display:flex;width:100%;position:relative;overflow:hidden;
-    background:radial-gradient(90% 70% at 50% 40%,rgba(255,120,60,.20),transparent 70%),
-      linear-gradient(180deg,#9c1218,#7c0b12 60%,#660810);
+    background:radial-gradient(90% 60% at 50% 32%,rgba(190,255,120,.28),transparent 70%),
+      repeating-linear-gradient(45deg,rgba(255,255,255,.025) 0 6px,transparent 6px 12px),
+      linear-gradient(180deg,#5cb81f,#3f9413 55%,#2c730c);
+    box-shadow:inset 0 0 0 2px rgba(20,70,0,.55),inset 0 6px 14px rgba(0,50,0,.35);
   }
   #board.dim .tile:not(.winCell):not(.scatterGlow){opacity:.42}
   .col{flex:1 1 0;position:relative;overflow:hidden;perspective:720px}
@@ -71,10 +75,11 @@
   .tile{position:relative;width:100%;height:var(--th,82px)}
   .tile.settled{position:absolute;left:0;right:0;top:0}
   .tile img{
-    position:absolute;inset:2px;width:calc(100% - 4px);height:calc(100% - 4px);
+    position:absolute;inset:1.5px;width:calc(100% - 3px);height:calc(100% - 3px);
     object-fit:fill;display:block;pointer-events:none;user-select:none;
-    border-radius:11px;box-shadow:0 1px 3px rgba(0,0,0,.32);
+    border-radius:8px;box-shadow:0 1px 2px rgba(0,40,0,.45);
   }
+  .tile.special img{object-fit:contain}
   .tile.gold img{box-shadow:0 0 0 2px #ffd83d,0 0 9px 1px rgba(255,190,0,.75),0 1px 3px rgba(0,0,0,.35)}
   .tile.gold::before{content:"";position:absolute;inset:2px;border-radius:11px;pointer-events:none;z-index:2;background:linear-gradient(160deg,rgba(255,236,130,.52),rgba(255,183,0,.34) 55%,rgba(255,140,0,.22));mix-blend-mode:multiply}
   .tile{transition:opacity .18s ease}
@@ -114,63 +119,78 @@
     background:radial-gradient(circle,#fff6c0,#ffb400);box-shadow:0 0 6px #ffcf3d;will-change:transform,opacity;
   }
   #banner{
-    flex:0 0 auto;text-align:center;padding:11px 8px;z-index:3;
-    background:linear-gradient(180deg,#0d8a74,#066653);
-    border-top:3px solid #f3c34d;border-bottom:3px solid #b97e12;
-    font-size:19px;font-weight:900;letter-spacing:.6px;color:#fff;white-space:nowrap;
-    text-shadow:0 2px 3px rgba(0,0,0,.45);min-height:52px;overflow:hidden;
+    flex:0 0 auto;text-align:center;padding:8px 30px;z-index:3;margin:7px 12px 2px;
+    background:linear-gradient(180deg,#c81e1e,#8f0f14 55%,#6e0a10);
+    border:2px solid #d99a1f;border-radius:12px;position:relative;
+    box-shadow:0 3px 8px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,220,160,.5),inset 0 0 0 2px rgba(90,10,10,.8);
+    font-family:Georgia,'Times New Roman',serif;font-style:italic;
+    font-size:19px;font-weight:900;letter-spacing:.6px;white-space:nowrap;min-height:46px;overflow:hidden;
     display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:nowrap;
+    background-clip:padding-box;color:#ffe9a8;text-shadow:0 2px 0 #5e2404,0 0 8px rgba(255,190,0,.45);
   }
-  #banner .amt{color:#ffe23d;font-size:22px}
+  #banner::before,#banner::after{content:"❖";position:absolute;top:50%;transform:translateY(-50%);color:#f3c34d;font-size:15px;font-style:normal;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+  #banner::before{left:9px}#banner::after{right:9px}
+  #banner .amt{font-size:23px;background:linear-gradient(180deg,#fff6c0,#ffd83d 50%,#e08a00);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 #6e2c00)}
   #banner{will-change:transform}
   #controls{
-    flex:1 1 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
-    background:radial-gradient(80% 60% at 50% 30%,rgba(255,255,230,.5),transparent 70%),
-      linear-gradient(180deg,#f7c948,#eda921 60%,#dd8f10);
-    padding:12px 10px 8px;position:relative;overflow:hidden;
+    flex:1 1 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;
+    background:repeating-linear-gradient(93deg,rgba(60,26,0,.14) 0 3px,transparent 3px 30px),
+      radial-gradient(85% 62% at 50% 26%,rgba(255,200,110,.32),transparent 70%),
+      linear-gradient(180deg,#9c5a1e,#7e4212 55%,#5e2f0c);
+    padding:9px 10px 7px;position:relative;overflow:hidden;
   }
-  #spinRow{display:flex;align-items:center;gap:26px}
+  #moneyPills{display:flex;gap:7px;width:100%}
+  .moneyPill{flex:1 1 0;min-width:0;background:linear-gradient(180deg,rgba(46,20,4,.88),rgba(30,12,2,.92));
+    border:1.5px solid rgba(217,154,31,.55);border-radius:10px;padding:5px 8px 6px;cursor:pointer;
+    box-shadow:inset 0 1px 0 rgba(255,220,160,.25),0 2px 5px rgba(0,0,0,.35);transition:transform .12s ease}
+  .moneyPill:active{transform:scale(.96)}
+  .moneyPill .mpLbl{font-size:8.5px;font-weight:900;letter-spacing:1.2px;color:#e8b45a}
+  .moneyPill .mpVal{font-size:14.5px;font-weight:900;color:#fff;white-space:nowrap;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+  #spinRow{display:flex;align-items:center;gap:13px}
   .betBtn{
-    width:52px;height:52px;border-radius:50%;border:3px solid #8a5a00;cursor:pointer;
-    background:radial-gradient(circle at 35% 30%,#8a6a35,#5f4517);color:#fff;
-    font-size:28px;font-weight:900;line-height:1;box-shadow:0 4px 8px rgba(0,0,0,.35);
+    width:46px;height:46px;border-radius:50%;border:2.5px solid rgba(243,195,77,.85);cursor:pointer;
+    background:radial-gradient(circle at 35% 30%,rgba(120,64,16,.9),rgba(66,32,6,.95));color:#ffe9a8;
+    font-size:26px;font-weight:900;line-height:1;box-shadow:0 4px 8px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,220,160,.4);
     transition:transform .1s ease;
   }
   .betBtn:active{transform:scale(.92)}
   #spinBtn{
-    width:104px;height:104px;border-radius:50%;cursor:pointer;position:relative;
-    border:5px solid #a86e00;color:#fff;
-    background:radial-gradient(circle at 35% 28%,#ffe9a8,#e0a83c 45%,#a86e00 100%);
-    box-shadow:0 7px 16px rgba(0,0,0,.4), inset 0 2px 6px rgba(255,255,255,.7), inset 0 -8px 14px rgba(120,60,0,.45);
-    font-size:44px;font-weight:900;text-shadow:0 2px 3px rgba(0,0,0,.4);
+    width:96px;height:96px;border-radius:50%;cursor:pointer;position:relative;
+    border:5px solid #d99a1f;color:#ffd83d;
+    background:radial-gradient(circle at 35% 26%,#3fd68f,#0d9a5f 48%,#066b40 100%);
+    box-shadow:0 7px 16px rgba(0,0,0,.45),0 0 0 2px #7a4d00,inset 0 2px 6px rgba(255,255,255,.55),inset 0 -9px 15px rgba(0,60,30,.55);
+    font-size:46px;font-weight:900;text-shadow:0 2px 0 #7a4d00,0 0 9px rgba(255,210,0,.65);
     transition:transform .12s ease;display:flex;align-items:center;justify-content:center;flex-direction:column;
   }
   #spinBtn:active{transform:scale(.94)}
-  #spinBtn .fsCount{font-size:34px;line-height:1;color:#7d081d;text-shadow:0 1px 0 #ffe9a8}
-  #spinBtn .fsLbl{font-size:11px;letter-spacing:1px;color:#7d081d;text-shadow:none}
+  #spinBtn .fsCount{font-family:Georgia,serif;font-style:italic;font-size:38px;line-height:1;color:#ffe23d;text-shadow:0 2px 0 #7a4d00}
+  #spinBtn .fsLbl{font-size:9px;letter-spacing:1px;color:#ffe9a8;text-shadow:0 1px 2px rgba(0,0,0,.6)}
   #spinBtn.spinning{animation:spinPulse .72s ease-in-out infinite alternate}
   @keyframes spinPulse{from{transform:scale(1)}to{transform:scale(1.035)}}
   #btnRow{display:flex;gap:6px;align-items:stretch;width:100%;padding:0 2px}
+  #spinRow .pill{flex:0 0 auto;width:52px;height:52px;border-radius:50%;padding:2px}
+  #spinRow .pill .pillIco{font-size:17px}
+  #spinRow .pill .pillLbl{font-size:7.5px}
   .pill{
-    flex:1 1 0;min-width:0;height:52px;padding:4px 2px;white-space:nowrap;border-radius:26px;cursor:pointer;
-    border:2px solid rgba(122,74,0,.65);background:rgba(122,74,0,.38);color:#fff;
+    flex:1 1 0;min-width:0;height:42px;padding:3px 2px;white-space:nowrap;border-radius:21px;cursor:pointer;
+    border:2px solid rgba(243,195,77,.6);background:rgba(46,20,4,.55);color:#ffe9a8;
     font-weight:900;text-shadow:0 1px 2px rgba(0,0,0,.4);
     display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;transition:transform .13s ease,background-color .15s ease,color .15s ease;
   }
   .pillIco{font-size:19px;line-height:1.1}
   .pillLbl{font-size:9px;letter-spacing:.6px;line-height:1}
   .pill:active{transform:scale(.93)}
-  .pill.on{background:#7d081d;border-color:#ffe23d;color:#ffe23d;box-shadow:0 0 12px rgba(255,220,80,.8)}
+  .pill.on{background:linear-gradient(180deg,#c81e1e,#8f0f14);border-color:#ffe23d;color:#ffe23d;box-shadow:0 0 12px rgba(255,220,80,.8)}
   #bottomBar{
-    flex:0 0 auto;background:linear-gradient(180deg,#a30d28,#7d081d);
-    border-top:3px solid #f3c34d;padding:8px 12px calc(8px + env(safe-area-inset-bottom));
+    flex:0 0 auto;background:linear-gradient(180deg,#54260c,#3a1a08);
+    border-top:2px solid rgba(217,154,31,.6);padding:5px 12px calc(6px + env(safe-area-inset-bottom));
     text-align:center;
   }
   #moneyRow{display:flex;justify-content:center;gap:14px;font-size:15px;font-weight:900;flex-wrap:nowrap;white-space:nowrap}
   #moneyRow .lbl{color:#ffd34d;letter-spacing:.5px}
   #creditBox,#betBox{cursor:pointer;border-radius:8px;padding:2px 6px}
   #creditBox:active,#betBox:active{background:rgba(255,255,255,.15)}
-  #simLbl{font-size:10px;letter-spacing:2px;color:rgba(255,255,255,.75);margin-top:3px}
+  #simLbl{font-size:9.5px;letter-spacing:2px;color:rgba(255,233,168,.72)}
   .overlay{
     position:absolute;inset:0;z-index:20;display:none;align-items:center;justify-content:center;
     background:rgba(30,4,4,.72);padding:20px;
@@ -283,31 +303,32 @@
 </svg></div></div>
   <div id="banner">SEMOGA BERUNTUNG!</div>
   <div id="controls">
+    <div id="moneyPills">
+      <div class="moneyPill" id="creditBox" title="Ketuk untuk edit saldo"><div class="mpLbl">💰 SALDO</div><div class="mpVal" id="creditVal">Rp 100.000</div></div>
+      <div class="moneyPill"><div class="mpLbl">🏆 MENANG</div><div class="mpVal" id="winVal">Rp 0</div></div>
+      <div class="moneyPill" id="betBox" title="Ketuk untuk pilih taruhan"><div class="mpLbl">🪙 TARUHAN</div><div class="mpVal" id="betVal">Rp 4.000</div></div>
+    </div>
     <div id="spinRow">
+      <button class="pill" id="turboBtn" aria-label="Turbo"><span class="pillIco">⚡</span><span class="pillLbl">TURBO</span></button>
       <button class="betBtn" id="betMinus" aria-label="Taruhan turun">−</button>
       <button id="spinBtn" aria-label="Spin">⟳</button>
       <button class="betBtn" id="betPlus" aria-label="Taruhan naik">+</button>
+      <button class="pill" id="autoBtn" aria-label="Auto spin"><span class="pillIco">▶</span><span class="pillLbl" id="autoLbl">AUTO</span></button>
     </div>
     <div id="btnRow">
       <button class="pill" id="infoBtn" aria-label="Info pembayaran"><span class="pillIco">i</span><span class="pillLbl">INFO</span></button>
-      <button class="pill" id="autoBtn" aria-label="Auto spin"><span class="pillIco">⟳</span><span class="pillLbl" id="autoLbl">AUTO</span></button>
-      <button class="pill" id="turboBtn" aria-label="Turbo"><span class="pillIco">≫</span><span class="pillLbl">TURBO</span></button>
       <button class="pill" id="betBtn" aria-label="Pilih taruhan"><span class="pillIco">🪙</span><span class="pillLbl">TARUHAN</span></button>
       <button class="pill" id="soundBtn" aria-label="Suara on/off"><span class="pillIco" id="soundIco">🔊</span><span class="pillLbl">SUARA</span></button>
       <button class="pill" id="menuBtn" aria-label="Menu"><span class="pillIco">☰</span><span class="pillLbl">MENU</span></button>
     </div>
   </div>
   <div id="bottomBar">
-    <div id="moneyRow">
-      <div id="creditBox" title="Ketuk untuk edit saldo"><span class="lbl">KREDIT</span> <span id="creditVal">Rp 100.000,00</span></div>
-      <div id="betBox" title="Ketuk untuk pilih taruhan"><span class="lbl">TARUHAN</span> <span id="betVal">Rp 4.000,00</span></div>
-    </div>
-    <div id="simLbl">SIMULATOR HIBURAN • KREDIT VIRTUAL • v4.1</div>
+    <div id="simLbl">SIMULATOR HIBURAN • KREDIT VIRTUAL • v4.2</div>
   </div>
   <div class="overlay" id="modalOverlay"><div class="card" id="modalCard"></div></div>
   <div class="overlay" id="fsIntro">
-    <div id="fsIntroTitle">FREE SPIN!</div>
-    <div id="fsIntroSub">10 SPIN GRATIS</div>
+    <div id="fsIntroTitle">PUTARAN GRATIS!</div>
+    <div id="fsIntroSub">10 PUTARAN GRATIS</div>
   </div>
   <div class="overlay" id="bigWin">
     <div id="bigWinTitle">BIG WIN!</div>
@@ -370,7 +391,7 @@ function buildColumns(){
 }
 function measure(){
   const w=boardEl.clientWidth||Math.min(innerWidth,470);
-  state.colW=w/5;state.tileH=state.colW;
+  state.colW=w/5;state.tileH=state.colW*1.22;
   boardEl.style.height=(state.tileH*5)+"px";
   boardEl.style.setProperty("--th",state.tileH+"px");
 }
@@ -634,7 +655,7 @@ document.addEventListener("visibilitychange",()=>{
   else if(state.interacted&&state.sound)startMusic();
 });
 
-function refreshMoney(){$("creditVal").textContent=fmt(state.credit);$("betVal").textContent=fmt(bet());}
+function refreshMoney(){$("creditVal").textContent=fmtShort(state.credit);$("betVal").textContent=fmtShort(bet());const w=$("winVal");if(w)w.textContent=fmtShort(state.lastTotalWin||0);}
 function setBanner(html,pop){
   bannerEl.innerHTML=html;
   if(pop)bannerEl.animate([
@@ -1010,10 +1031,10 @@ async function spinOnce(isFS){
   }
   setMult(Math.min(level,3),isFS);
   state.credit+=totalWin;refreshMoney();
-  state.lastTotalWin=totalWin;
+  state.lastTotalWin=totalWin;refreshMoney();
   if(isFS){
     state.fs.win+=totalWin;
-    setBanner(`FREE SPIN ${state.fs.played}/${state.fs.total} • TOTAL <span class="amt">${fmtShort(state.fs.win)}</span>`);
+    setBanner(`SISA PUTARAN GRATIS ${state.fs.remaining} • TOTAL <span class="amt">${fmtShort(state.fs.win)}</span>`);
   }else if(totalWin>0){
     setBanner(`MENANG <span class="amt">${fmtShort(totalWin)}</span>`,true);
   }else{
@@ -1029,8 +1050,8 @@ async function spinOnce(isFS){
     }else{
       const award=fsAward(scatterCount);
       state.fs={active:true,remaining:award,played:0,total:award,win:0};
-      $("fsIntroTitle").textContent="FREE SPIN!";
-      $("fsIntroSub").textContent=award+" SPIN GRATIS";
+      $("fsIntroTitle").textContent="PUTARAN GRATIS!";
+      $("fsIntroSub").textContent=award+" PUTARAN GRATIS";
       sndScatter();await flyDragon();await waitOverlay("fsIntro",1700);
     }
   }
@@ -1044,7 +1065,7 @@ async function runFreeSpins(){
   while(state.fs.active&&state.fs.remaining>0){
     state.fs.remaining--;state.fs.played++;
     syncSpinBtn();
-    setBanner(`FREE SPIN ${state.fs.played}/${state.fs.total} • TOTAL <span class="amt">${fmtShort(state.fs.win)}</span>`);
+    setBanner(`SISA PUTARAN GRATIS ${state.fs.remaining} • TOTAL <span class="amt">${fmtShort(state.fs.win)}</span>`);
     await sleep(state.turbo?160:380);
     await spinOnce(true);
   }
@@ -1052,7 +1073,7 @@ async function runFreeSpins(){
   state.fs.active=false;syncSpinBtn();setMult(0,false);
   setMusicMode("bg");
   if(fsWin>0){
-    setBanner(`TOTAL FREE SPIN <span class="amt">${fmtShort(fsWin)}</span>`,true);
+    setBanner(`KEMENANGAN TOTAL <span class="amt">${fmtShort(fsWin)}</span>`,true);
     if(fsWin>=bet()*20)await bigWin(fsWin,fsWin>=bet()*50?"SUPER MEGA WIN!":fsWin>=bet()*35?"MEGA WIN!":"BIG WIN!");
   }
 }
