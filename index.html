@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Mahjong Hiburan — Simulator Kredit Virtual</title>
-<link rel="icon" href="assets/tiles/wild.webp?v=4.5">
+<link rel="icon" href="assets/tiles/wild.webp?v=5.1">
 <link rel="preload" as="image" href="assets/tiles/fa.webp">
 <link rel="preload" as="image" href="assets/tiles/zhong.webp">
 <link rel="preload" as="image" href="assets/tiles/bai.webp">
@@ -14,8 +14,8 @@
 <link rel="preload" as="image" href="assets/tiles/cir5.webp">
 <link rel="preload" as="image" href="assets/tiles/bam1.webp">
 <link rel="preload" as="image" href="assets/tiles/bam5.webp">
-<link rel="preload" as="image" href="assets/tiles/scatter.webp?v=4.5">
-<link rel="preload" as="image" href="assets/tiles/wild.webp?v=4.5">
+<link rel="preload" as="image" href="assets/tiles/scatter.webp?v=5.1">
+<link rel="preload" as="image" href="assets/tiles/wild.webp?v=5.1">
 <style>
   *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{height:100%}
@@ -386,7 +386,7 @@
     </div>
   </div>
   <div id="bottomBar">
-    <div id="simLbl">v5.0 WebGL</div>
+    <div id="simLbl">v5.1 WebGL</div>
   </div>
   <div class="overlay" id="modalOverlay"><div class="card" id="modalCard"></div></div>
   <div class="overlay" id="fsIntro">
@@ -434,7 +434,7 @@ const fmtShort=n=>"Rp "+Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g
 /* Set simbol PDF: aset ZIP yang cocok dipakai sebagai base kualitas gambar,
    aset kurang digambar ulang gaya tile ivory-emas yang sama, seragam 256x256. */
 function tileHTML(cell){
-  return `<img src="assets/tiles/${cell.sym}.webp${(cell.sym==="scatter"||cell.sym==="wild")?"?v=4.5":""}" alt="${NAMES[cell.sym]||cell.sym}" draggable="false">`;
+  return `<img src="assets/tiles/${cell.sym}.webp${(cell.sym==="scatter"||cell.sym==="wild")?"?v=5.1":""}" alt="${NAMES[cell.sym]||cell.sym}" draggable="false">`;
 }
 function makeTile(cell){
   const d=document.createElement("div");
@@ -538,9 +538,34 @@ function makeSweepCanvas(){
   g.addColorStop(0,"rgba(255,240,180,0)");g.addColorStop(.5,"rgba(255,255,240,.95)");
   g.addColorStop(1,"rgba(255,205,60,0)");x.fillStyle=g;x.fillRect(0,0,128,32);return c;
 }
+function makePlaceholderCanvas(key){
+  /* Placeholder tile: dipakai sebelum gambar asli termuat / bila gagal,
+     supaya sel tidak pernah hitam pekat. */
+  const c=document.createElement("canvas");c.width=c.height=256;
+  const x=c.getContext("2d");
+  if(key==="dragon")return c; /* transparan */
+  const g=x.createLinearGradient(0,0,0,256);
+  g.addColorStop(0,"#fff8e6");g.addColorStop(1,"#f3dfae");
+  x.fillStyle=g;
+  x.beginPath();x.roundRect(6,6,244,244,28);x.fill();
+  x.lineWidth=10;x.strokeStyle="#d99a16";x.stroke();
+  x.fillStyle=key==="scatter"?"#c81e1e":"#8a5a00";
+  x.textAlign="center";x.textBaseline="middle";
+  if(key==="scatter"){x.font="bold 120px serif";x.fillText("\u52dd",128,132);}
+  else if(key==="wild"){x.font="bold 64px sans-serif";x.fillText("WILD",128,132);}
+  else{x.font="bold 44px sans-serif";x.fillText(key.toUpperCase(),128,132);}
+  return c;
+}
 function loadTexImage(key,src){
+  const ph=makePlaceholderCanvas(key);
+  GL.img[key]=ph;
+  if(GL.mode==="webgl")uploadTex(key,ph);
   const im=new Image();
   im.onload=()=>{GL.img[key]=im;if(GL.mode==="webgl")uploadTex(key,im);};
+  im.onerror=()=>{ /* gambar gagal: placeholder tetap tampil, coba sekali lagi */
+    if(!im.dataset.retried){im.dataset.retried="1";
+      setTimeout(()=>{im.src=src+(src.includes("?")?"&":"?")+"r="+Date.now();},800);}
+  };
   im.src=src;
   if(im.decode)im.decode().catch(()=>{});
 }
@@ -552,13 +577,22 @@ function uploadTex(key,source){
   gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);
   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
-  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+  /* WebGL1: tekstur NPOT (scatter/wild 320x390, dragon SVG) TIDAK boleh
+     mipmap; kalau dipaksa, tekstur incomplete dan digambar HITAM PEKAT. */
+  const sw=source.naturalWidth||source.width||0,sh=source.naturalHeight||source.height||0;
+  const pot=v=>v>0&&(v&(v-1))===0;
+  const isPOT=pot(sw)&&pot(sh);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,
+    isPOT?gl.LINEAR_MIPMAP_LINEAR:gl.LINEAR);
   try{
     gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,source);
-    gl.generateMipmap(gl.TEXTURE_2D);
-  }catch(e){ /* tekstur tainted: jatuh ke Canvas2D */
-    GL.mode="canvas2d";GL.ctx2d=GL.canvas.getContext("2d");
+    if(isPOT)gl.generateMipmap(gl.TEXTURE_2D);
+  }catch(e){ /* satu tekstur gagal (tainted/belum decode): pertahankan
+     placeholder tile untuk key ini, JANGAN jatuhkan renderer / hitam. */
+    if(source&&source.tagName!=="CANVAS"){
+      try{uploadTex(key,makePlaceholderCanvas(key));}catch(_){}
+    }
   }
 }
 function initGL(){
@@ -598,7 +632,7 @@ function initGL(){
   GL.img.star=makeStarCanvas();GL.img.ring=makeRingCanvas();GL.img.sweep=makeSweepCanvas();
   if(GL.mode==="webgl")["glow","star","ring","sweep"].forEach(k=>uploadTex(k,GL.img[k]));
   [...SYMS,"scatter","wild"].forEach(s=>
-    loadTexImage(s,`assets/tiles/${s}.webp${(s==="scatter"||s==="wild")?"?v=4.5":""}`));
+    loadTexImage(s,`assets/tiles/${s}.webp${(s==="scatter"||s==="wild")?"?v=5.1":""}`));
   try{
     const svg=$("dragonSvg");
     const xml=new XMLSerializer().serializeToString(svg);
