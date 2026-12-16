@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Mahjong Hiburan — Simulator Kredit Virtual</title>
-<link rel="icon" href="assets/tiles/wild.webp?v=5.4">
+<link rel="icon" href="assets/tiles/wild.webp?v=5.6">
 <link rel="preload" as="image" href="assets/tiles/fa.webp">
 <link rel="preload" as="image" href="assets/tiles/zhong.webp">
 <link rel="preload" as="image" href="assets/tiles/bai.webp">
@@ -14,8 +14,8 @@
 <link rel="preload" as="image" href="assets/tiles/cir5.webp">
 <link rel="preload" as="image" href="assets/tiles/bam1.webp">
 <link rel="preload" as="image" href="assets/tiles/bam5.webp">
-<link rel="preload" as="image" href="assets/tiles/scatter.webp?v=5.4">
-<link rel="preload" as="image" href="assets/tiles/wild.webp?v=5.4">
+<link rel="preload" as="image" href="assets/tiles/scatter.webp?v=5.6">
+<link rel="preload" as="image" href="assets/tiles/wild.webp?v=5.6">
 <style>
   *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{height:100%}
@@ -33,7 +33,7 @@
   }
   #waysLbl{
     flex:0 0 auto;text-align:center;padding:5px 0 3px;z-index:3;position:relative;
-    font-family:Georgia,'Times New Roman',serif;font-style:italic;font-weight:900;
+    font-family:Arial,sans-serif;font-style:italic;font-weight:900;
     font-size:19px;letter-spacing:3px;color:rgba(255,214,150,.92);
     text-shadow:0 2px 0 rgba(120,20,8,.85),0 0 10px rgba(255,170,60,.55);
   }
@@ -51,7 +51,7 @@
   }
   #ribbon::before{left:14px}#ribbon::after{right:14px}
   .mult{
-    font-family:Georgia,'Times New Roman',serif;
+    font-family:Arial,sans-serif;
     font-size:31px;font-weight:900;font-style:italic;letter-spacing:.5px;
     color:rgba(122,38,4,.78);text-shadow:0 1px 0 rgba(255,220,170,.45);
     transition:transform .2s cubic-bezier(.2,1.4,.35,1),color .16s ease;will-change:transform;
@@ -237,7 +237,7 @@
   #spinBtn.countMode{border-radius:24px;background:linear-gradient(180deg,#2fbf4f,#0e8a34 55%,#065c22)}
   #spinBtn.countMode .fsCount{color:#ffe23d;font-size:44px;text-shadow:0 2.5px 0 #7a4d00,0 0 14px rgba(255,220,60,.8)}
   #spinBtn:active{transform:scale(.94)}
-  #spinBtn .fsCount{font-family:Georgia,serif;font-style:italic;font-size:38px;line-height:1;color:#ffe23d;text-shadow:0 2px 0 #7a4d00}
+  #spinBtn .fsCount{font-family:Arial,sans-serif;font-style:italic;font-size:38px;line-height:1;color:#ffe23d;text-shadow:0 2px 0 #7a4d00}
   #spinBtn .fsLbl{font-size:9px;letter-spacing:1px;color:#ffe9a8;text-shadow:0 1px 2px rgba(0,0,0,.6)}
   #spinBtn.spinning{animation:spinPulse .72s ease-in-out infinite alternate}
   @keyframes spinPulse{from{transform:scale(1)}to{transform:scale(1.035)}}
@@ -360,6 +360,79 @@
   @keyframes fsBtnPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
   #fsIntroHint{margin-top:12px;font-size:12px;letter-spacing:2px;color:rgba(255,255,255,.85);font-weight:700}
   button:disabled{opacity:.55;pointer-events:none}
+
+  /* === Font display chunky v5.6: membulat tebal miring, huruf rapat,
+     gradasi + outline + bayangan 3D berlapis, gaya video referensi.
+     Font sistem saja, tanpa font/aset provider. === */
+  :root{--disp:"Arial Rounded MT Bold","Helvetica Rounded","Arial Black","Roboto","Helvetica Neue",Arial,sans-serif}
+  #waysLbl,.mult,#banner,#banner .amt,.moneyPill .mpLbl,.moneyPill .mpVal,
+  .sideBox .sbTitle,.sideBox .sbPrice,.sideBox .sbSub,#spinBtn .fsCount,#spinBtn .fsLbl,
+  .pillLbl,.pillIco,.card h2,.btn,.chip,#betNow,#saldoInput,
+  #bigWinTitle,#bigWinAmt,#bigWinHint,#fsIntroTitle,#fsIntroSub,#fsStartBtn,#fsIntroHint{
+    font-family:var(--disp);font-weight:900;font-style:italic;letter-spacing:-.02em;
+  }
+  #waysLbl{font-size:20px;letter-spacing:2px;
+    background:linear-gradient(180deg,#fff6c0,#ffd83d 52%,#e08a00);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    -webkit-text-stroke:1px #6e2c00;
+    filter:drop-shadow(0 2px 0 #6e2c00) drop-shadow(0 0 8px rgba(255,190,0,.55))}
+  .mult{font-size:34px;color:rgba(94,26,2,.82);
+    text-shadow:0 1px 0 rgba(255,224,170,.55),0 3px 0 rgba(94,26,2,.35)}
+  .mult.on{-webkit-text-stroke:1.4px #6e2c00;
+    filter:drop-shadow(0 3px 0 #6e2c00) drop-shadow(0 0 9px rgba(255,210,0,.85))}
+  #banner{font-size:14px;padding-left:26px;padding-right:26px;letter-spacing:-.01em;color:#ffe9a8;
+    text-shadow:0 2px 0 #5e2404,0 3px 0 rgba(94,36,4,.55),0 5px 7px rgba(0,0,0,.5)}
+  #banner .amt{font-size:22px;-webkit-text-stroke:1.3px #6e2c00;
+    filter:drop-shadow(0 3px 0 #6e2c00) drop-shadow(0 0 7px rgba(255,190,0,.6))}
+  .moneyPill .mpLbl{font-size:9px;letter-spacing:.8px;color:#f0bc5e;
+    text-shadow:0 1.5px 0 rgba(60,26,0,.8)}
+  .moneyPill .mpVal{font-size:15.5px;color:#fff;
+    text-shadow:0 2px 0 rgba(60,26,0,.85),0 3px 5px rgba(0,0,0,.55)}
+  .sideBox .sbTitle{font-size:13.5px;letter-spacing:-.01em;
+    background:linear-gradient(180deg,#fff6c0,#ffd83d 55%,#e08a00);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    -webkit-text-stroke:.8px #6e2c00;
+    filter:drop-shadow(0 2px 0 #6e2c00) drop-shadow(0 3px 4px rgba(0,0,0,.55))}
+  .sideBox .sbPrice{font-size:12.5px;color:#dff1ff;
+    text-shadow:0 2px 0 rgba(20,40,80,.85),0 3px 5px rgba(0,0,0,.6)}
+  .sideBox .sbSub{font-size:8px;letter-spacing:.4px;color:#ffe9a8;
+    text-shadow:0 1.5px 0 rgba(60,26,0,.85)}
+  #spinBtn .fsCount{font-size:44px;color:#ffe23d;
+    -webkit-text-stroke:1.6px #7a4d00;
+    text-shadow:0 3px 0 #7a4d00,0 5px 8px rgba(0,0,0,.5)}
+  #spinBtn.countMode .fsCount{font-size:48px}
+  #spinBtn .fsLbl{font-size:9.5px;letter-spacing:.6px}
+  .pillLbl{font-size:9.5px;letter-spacing:.2px;text-shadow:0 1.5px 0 rgba(0,0,0,.65)}
+  .card h2{font-size:24px;letter-spacing:-.01em;text-shadow:0 2px 0 rgba(255,220,160,.9)}
+  .btn{font-size:17px;letter-spacing:.2px;text-shadow:0 2px 0 rgba(0,0,0,.35)}
+  .chip{font-size:14px}
+  #betNow{font-size:26px}
+  #bigWinTitle,#fsIntroTitle{
+    letter-spacing:-.025em;transform:skewX(-4deg);
+    -webkit-text-stroke:2.6px #6e2c00;
+    filter:drop-shadow(0 3px 0 #8a4d00) drop-shadow(0 6px 0 #6e2c00)
+           drop-shadow(0 10px 12px rgba(0,0,0,.55)) drop-shadow(0 0 24px rgba(255,200,40,.8));
+  }
+  #bigWinTitle{font-size:46px}
+  #bigWinTitle.tierBig,#bigWinTitle.tierMega{font-size:44px;width:356px;line-height:1.04}
+  #bigWinTitle.tierBig{-webkit-text-stroke:2.6px #06401d;
+    filter:drop-shadow(0 3px 0 #0a6e33) drop-shadow(0 6px 0 #06401d)
+           drop-shadow(0 10px 12px rgba(0,0,0,.55)) drop-shadow(0 0 24px rgba(60,255,140,.65))}
+  #bigWinTitle.tierMega{-webkit-text-stroke:2.6px #0a2a6e;
+    filter:drop-shadow(0 3px 0 #1663d9) drop-shadow(0 6px 0 #0a2a6e)
+           drop-shadow(0 10px 12px rgba(0,0,0,.55)) drop-shadow(0 0 24px rgba(110,195,255,.7))}
+  #bigWinAmt{font-size:58px;letter-spacing:-.025em;transform:skewX(-4deg);
+    -webkit-text-stroke:2.2px #6e2c00;
+    filter:drop-shadow(0 3px 0 #8a4d00) drop-shadow(0 6px 0 #6e2c00)
+           drop-shadow(0 10px 12px rgba(0,0,0,.55)) drop-shadow(0 0 20px rgba(255,200,40,.7))}
+  #fsIntroTitle{font-size:41px}
+  #fsIntroSub{font-size:29px;letter-spacing:-.02em;transform:skewX(-4deg);
+    -webkit-text-stroke:1.8px #6e2c00;
+    filter:drop-shadow(0 3px 0 #6e2c00) drop-shadow(0 6px 9px rgba(0,0,0,.5))}
+  #fsStartBtn{font-size:24px;letter-spacing:1px;
+    text-shadow:0 2.5px 0 rgba(4,61,30,.9),0 4px 6px rgba(0,0,0,.45)}
+  #bigWinHint,#fsIntroHint{font-size:13px;letter-spacing:1.6px;
+    text-shadow:0 2px 0 rgba(0,0,0,.75),0 3px 6px rgba(0,0,0,.6)}
 </style>
 </head>
 <body>
@@ -445,7 +518,7 @@
     </div>
   </div>
   <div id="bottomBar">
-    <div id="simLbl">v5.5 WebGL</div>
+    <div id="simLbl">v5.6 WebGL</div>
   </div>
   <div class="overlay" id="modalOverlay"><div class="card" id="modalCard"></div></div>
   <div class="overlay" id="fsIntro">
@@ -501,7 +574,7 @@ const fmtPill=n=>"Rp"+fmtCenter(n);
 /* Set simbol PDF: aset ZIP yang cocok dipakai sebagai base kualitas gambar,
    aset kurang digambar ulang gaya tile ivory-emas yang sama, seragam 256x256. */
 function tileHTML(cell){
-  return `<img src="assets/tiles/${cell.sym}.webp${(cell.sym==="scatter"||cell.sym==="wild")?"?v=5.4":""}" alt="${NAMES[cell.sym]||cell.sym}" draggable="false">`;
+  return `<img src="assets/tiles/${cell.sym}.webp${(cell.sym==="scatter"||cell.sym==="wild")?"?v=5.6":""}" alt="${NAMES[cell.sym]||cell.sym}" draggable="false">`;
 }
 function makeTile(cell){
   const d=document.createElement("div");
@@ -935,8 +1008,8 @@ function makePlaceholderCanvas(key){
   x.fillStyle=key==="scatter"?"#c81e1e":"#8a5a00";
   x.textAlign="center";x.textBaseline="middle";
   if(key==="scatter"){x.font="bold 120px serif";x.fillText("\u52dd",128,132);}
-  else if(key==="wild"){x.font="bold 64px sans-serif";x.fillText("WILD",128,132);}
-  else{x.font="bold 44px sans-serif";x.fillText(key.toUpperCase(),128,132);}
+  else if(key==="wild"){x.font="italic 900 64px Arial";x.fillText("WILD",128,132);}
+  else{x.font="italic 900 44px Arial";x.fillText(key.toUpperCase(),128,132);}
   return c;
 }
 function loadTexImage(key,src){
@@ -991,9 +1064,24 @@ function initGL(){
       void main(){vUv=aUv;vCol=aCol;
         gl_Position=vec4(aPos.x/uRes.x*2.0-1.0,1.0-aPos.y/uRes.y*2.0,0.0,1.0);}`;
     const fs=`precision mediump float;varying vec2 vUv;varying vec4 vCol;
-      uniform sampler2D uTex;uniform float uUseTex;
+      uniform sampler2D uTex;uniform float uUseTex;uniform float uBevel;
       void main(){vec4 c=vCol;
         if(uUseTex>0.5)c*=texture2D(uTex,vUv);
+        if(uBevel>0.5&&c.a>0.003){
+          /* Tile agak timbul: highlight atas/kiri, bayangan bawah/kanan,
+             garis bevel tepi. Mengikuti alpha tekstur, jadi scatter/WILD
+             transparan ikut timbul tanpa kotak. Tanpa bingkai emas. */
+          float top=smoothstep(0.20,0.0,vUv.y);
+          float bot=smoothstep(0.80,1.0,vUv.y);
+          float left=smoothstep(0.14,0.0,vUv.x);
+          float right=smoothstep(0.86,1.0,vUv.x);
+          float edge=min(min(vUv.x,1.0-vUv.x),min(vUv.y,1.0-vUv.y));
+          float rim=smoothstep(0.055,0.012,edge);
+          float shade=1.0-bot*0.26-right*0.13;
+          c.rgb*=shade;
+          c.rgb+=vec3(1.0,0.98,0.92)*c.a*(top*0.20+left*0.10+rim*top*0.22);
+          c.rgb*=1.0-rim*bot*0.30;
+        }
         gl_FragColor=c;}`;
     const sh=(type,src)=>{const s=gl.createShader(type);gl.shaderSource(s,src);
       gl.compileShader(s);return s;};
@@ -1004,7 +1092,8 @@ function initGL(){
     GL.prog=prog;
     GL.loc={pos:gl.getAttribLocation(prog,"aPos"),uv:gl.getAttribLocation(prog,"aUv"),
       col:gl.getAttribLocation(prog,"aCol"),res:gl.getUniformLocation(prog,"uRes"),
-      tex:gl.getUniformLocation(prog,"uTex"),useTex:gl.getUniformLocation(prog,"uUseTex")};
+      tex:gl.getUniformLocation(prog,"uTex"),useTex:gl.getUniformLocation(prog,"uUseTex"),
+      bevel:gl.getUniformLocation(prog,"uBevel")};
     GL.buf=gl.createBuffer();
     gl.enable(gl.BLEND);
     gl.uniform1i(GL.loc.tex,0);
@@ -1015,7 +1104,7 @@ function initGL(){
   GL.img.star=makeStarCanvas();GL.img.ring=makeRingCanvas();GL.img.sweep=makeSweepCanvas();
   if(GL.mode==="webgl")["glow","star","ring","sweep"].forEach(k=>uploadTex(k,GL.img[k]));
   [...SYMS,"scatter","wild"].forEach(s=>
-    loadTexImage(s,`assets/tiles/${s}.webp${(s==="scatter"||s==="wild")?"?v=5.4":""}`));
+    loadTexImage(s,`assets/tiles/${s}.webp${(s==="scatter"||s==="wild")?"?v=5.6":""}`));
   try{
     const svg=$("dragonSvg");
     const xml=new XMLSerializer().serializeToString(svg);
@@ -1048,7 +1137,8 @@ function flushBatch(){
   if(b.tex&&GL.tex[b.tex]){
     gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,GL.tex[b.tex]);
     gl.uniform1f(L.useTex,1);
-  }else gl.uniform1f(L.useTex,0);
+    gl.uniform1f(L.bevel,["glow","star","ring","sweep","dragon"].includes(b.tex)?0:1);
+  }else{gl.uniform1f(L.useTex,0);gl.uniform1f(L.bevel,0);}
   gl.drawArrays(gl.TRIANGLES,0,b.data.length/8);
   b.data.length=0;
 }
@@ -1078,7 +1168,13 @@ function drawQuad(cx,cy,w,h,opts){
     x.globalAlpha=alpha;
     x.globalCompositeOperation=opts.add?"lighter":"source-over";
     const im=opts.tex?GL.img[opts.tex]:null;
-    if(im)x.drawImage(im,-w/2,-h/2,w,h);
+    if(im){x.drawImage(im,-w/2,-h/2,w,h);
+      if(opts.bevel){ /* fallback 2D: highlight atas + bayangan bawah */
+        x.globalCompositeOperation="source-atop";
+        const gr=x.createLinearGradient(0,-h/2,0,h/2);
+        gr.addColorStop(0,"rgba(255,255,245,.28)");gr.addColorStop(.22,"rgba(255,255,245,0)");
+        gr.addColorStop(.8,"rgba(60,30,5,0)");gr.addColorStop(1,"rgba(60,30,5,.30)");
+        x.fillStyle=gr;x.fillRect(-w/2,-h/2,w,h);}}
     else{x.fillStyle=`rgb(${tint[0]*255|0},${tint[1]*255|0},${tint[2]*255|0})`;
       x.fillRect(-w/2,-h/2,w,h);}
     x.restore();
@@ -1118,12 +1214,14 @@ function drawSprite(sp,now){
     drawQuad(cx,cy,w*1.06,h*1.04,{tex:"glow",add:true,alpha:.5*pulse*alpha});
     drawQuad(cx,cy,w-2,h-2,{tint:[1,.85,.08],alpha:.98*alpha,sx:sp.sx,rot:sp.rot});
   }
-  if(!special)drawQuad(cx,cy+2.5,w-3,h-3,{tint:[.25,.03,.02],alpha:.35*alpha,sx:sp.sx,rot:sp.rot});
+  if(!special){drawQuad(cx,cy+4,w-3,h-3,{tint:[.16,.08,.03],alpha:.5*alpha,sx:sp.sx,rot:sp.rot});
+    drawQuad(cx,cy+(h-3)/2+1.5,w-5,3.5,{tint:[.72,.62,.48],alpha:.85*alpha,sx:sp.sx,rot:sp.rot});}
   let iw=w-2,ih=h-2;
   if(special){const ratio=320/390;ih=h*1.02;iw=ih*ratio;if(iw>w*1.04){iw=w*1.04;ih=iw/ratio;}}
   const bright=sp.bright||1;
+  if(special)drawQuad(cx,cy+4,iw*scale,ih*scale,{tex:sp.sym,alpha:.38*alpha,sx:sp.sx,rot:sp.rot,tint:[.12,.05,.02]});
   drawQuad(cx,cy,iw*scale,ih*scale,{tex:sp.sym,alpha,sx:sp.sx,rot:sp.rot,
-    tint:[bright,bright,bright]});
+    tint:[bright,bright,bright],bevel:true});
   if(sp.gold&&!special)
     drawQuad(cx,cy,iw*scale,ih*scale,{tint:[1,.72,.1],alpha:.2*alpha,sx:sp.sx,rot:sp.rot,add:true});
   if(sp.flipP!=null){
