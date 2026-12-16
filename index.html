@@ -40,7 +40,7 @@
   #ribbon{
     flex:0 0 auto;display:flex;align-items:center;justify-content:space-around;
     padding:6px 34px 8px;position:relative;z-index:3;margin:0 -6px;
-    background:repeating-linear-gradient(90deg,rgba(120,40,0,.16) 0 3px,transparent 3px 46px),linear-gradient(180deg,#f59a2e,#e06a12 42%,#c24e08 78%,#9c3a06);
+    background:repeating-linear-gradient(90deg,rgba(90,10,0,.22) 0 3px,transparent 3px 46px),linear-gradient(180deg,#e86a1e,#c93a0c 42%,#a81f08 78%,#7d1206);
     clip-path:polygon(0 50%,3.5% 0,96.5% 0,100% 50%,96.5% 100%,3.5% 100%);
     box-shadow:0 3px 10px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.45);
   }
@@ -177,7 +177,7 @@
   }
   #banner{
     flex:0 0 auto;text-align:center;padding:8px 34px;z-index:3;margin:6px 8px 2px;
-    background:linear-gradient(90deg,#0d6e2e 0,#149a44 7%,#8f0f14 13%,#c81e1e 50%,#8f0f14 87%,#149a44 93%,#0d6e2e 100%);
+    background:linear-gradient(90deg,#5e0a06 0,#8f1408 9%,#b8261a 50%,#8f1408 91%,#5e0a06 100%);
     border:2px solid #d99a1f;border-radius:12px;position:relative;clip-path:polygon(0 50%,2.6% 0,97.4% 0,100% 50%,97.4% 100%,2.6% 100%);
     box-shadow:0 3px 8px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,220,160,.5),inset 0 0 0 2px rgba(90,10,10,.8);
     font-family:Arial Black,Arial,Helvetica,sans-serif;font-style:italic;
@@ -191,8 +191,8 @@
   #banner{will-change:transform}
   #controls{
     flex:1 1 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;
-    background:radial-gradient(90% 66% at 50% 22%,rgba(255,205,130,.38),transparent 72%),
-      linear-gradient(180deg,#b06a28,#96521a 55%,#77400f);
+    background:radial-gradient(90% 66% at 50% 22%,rgba(255,180,90,.20),transparent 72%),
+      linear-gradient(180deg,#6e3410,#4d2008 55%,#2e1204);
     padding:9px 10px 7px;position:relative;overflow:hidden;
   }
   #controls::after{content:"";position:absolute;left:-10%;right:-10%;bottom:-58px;height:110px;
@@ -233,6 +233,9 @@
   .sideBox .sbSub{font-size:7.5px;font-weight:900;letter-spacing:.6px;color:#ffe9a8;text-shadow:0 1px 2px rgba(0,0,0,.6)}
   #buyBox.off{opacity:.45}
   #spinRow{gap:7px}
+  #spinBtn{transition:transform .12s ease,border-radius .25s ease}
+  #spinBtn.countMode{border-radius:24px;background:linear-gradient(180deg,#2fbf4f,#0e8a34 55%,#065c22)}
+  #spinBtn.countMode .fsCount{color:#ffe23d;font-size:44px;text-shadow:0 2.5px 0 #7a4d00,0 0 14px rgba(255,220,60,.8)}
   #spinBtn:active{transform:scale(.94)}
   #spinBtn .fsCount{font-family:Georgia,serif;font-style:italic;font-size:38px;line-height:1;color:#ffe23d;text-shadow:0 2px 0 #7a4d00}
   #spinBtn .fsLbl{font-size:9px;letter-spacing:1px;color:#ffe9a8;text-shadow:0 1px 2px rgba(0,0,0,.6)}
@@ -257,7 +260,7 @@
   .pill:active{transform:scale(.93)}
   .pill.on{background:linear-gradient(180deg,#c81e1e,#8f0f14);border-color:#ffe23d;color:#ffe23d;box-shadow:0 0 12px rgba(255,220,80,.8)}
   #bottomBar{
-    flex:0 0 auto;background:linear-gradient(180deg,#77400f,#5e2f0c);
+    flex:0 0 auto;background:linear-gradient(180deg,#3a1a06,#200d02);
     padding:2px 12px calc(5px + env(safe-area-inset-bottom));
     text-align:right;
   }
@@ -296,7 +299,19 @@
   .betStepper .stepBtn{width:48px;height:48px;border-radius:50%;border:3px solid #8a5a00;background:radial-gradient(circle at 35% 30%,#8a6a35,#5f4517);color:#fff;font-size:26px;font-weight:900;cursor:pointer}
   .betStepper .stepBtn:active{transform:scale(.92)}
   #betNow{font-size:24px;font-weight:900;color:#7d081d;min-width:170px;text-align:center}
-  #bigWin{background:radial-gradient(80% 60% at 50% 45%,rgba(120,40,0,.55),rgba(30,4,4,.88));flex-direction:column;cursor:pointer}
+  #bigWin{background:radial-gradient(80% 60% at 50% 45%,rgba(120,40,0,.45),rgba(20,2,2,.86));flex-direction:column;cursor:pointer}
+  #bigWinMedal{position:absolute;left:50%;top:46%;width:272px;height:272px;transform:translate(-50%,-50%);
+    border-radius:50%;pointer-events:none;
+    background:repeating-conic-gradient(from 0deg,rgba(255,190,40,.5) 0 7deg,rgba(255,110,0,.12) 7deg 14deg),
+      radial-gradient(circle,rgba(255,246,192,.92) 0,rgba(255,216,61,.88) 34%,rgba(255,157,0,.72) 58%,rgba(200,60,0,.35) 76%,transparent 78%);
+    -webkit-mask:radial-gradient(circle,#000 62%,transparent 78%);mask:radial-gradient(circle,#000 62%,transparent 78%);
+    animation:medalPulse 1.15s ease-in-out infinite alternate}
+  @keyframes medalPulse{from{opacity:.82}to{opacity:1}}
+  @keyframes medalSpin{to{rotate:360deg}}
+  #bigWinTitle,#bigWinAmt,#bigWinHint{position:relative;z-index:2}
+  #bigWinTitle.tierBig,#bigWinTitle.tierMega{white-space:normal;width:330px;line-height:1.08;font-size:40px}
+  #bigWinTitle.tierBig{background:linear-gradient(180deg,#d8ffd0,#3ddc5a 45%,#0a8a34 80%,#d8ffd0);-webkit-background-clip:text;background-clip:text}
+  #bigWinTitle.tierMega{background:linear-gradient(180deg,#eaf6ff,#6ec3ff 38%,#1663d9 78%,#bfe6ff);-webkit-background-clip:text;background-clip:text}
   #bigWinTitle,#fsIntroTitle{
     font-family:"Arial Black",Arial,Helvetica,sans-serif;
     font-size:42px;font-weight:900;font-style:italic;white-space:nowrap;letter-spacing:0;text-align:center;
@@ -430,7 +445,7 @@
     </div>
   </div>
   <div id="bottomBar">
-    <div id="simLbl">v5.4 WebGL</div>
+    <div id="simLbl">v5.5 WebGL</div>
   </div>
   <div class="overlay" id="modalOverlay"><div class="card" id="modalCard"></div></div>
   <div class="overlay" id="fsIntro">
@@ -440,7 +455,8 @@
     <div id="fsIntroHint">KETUK MULAI UNTUK MEMULAI</div>
   </div>
   <div class="overlay" id="bigWin">
-    <div id="bigWinTitle">BIG WIN!</div>
+    <div id="bigWinMedal"></div>
+    <div id="bigWinTitle">MENANG BESAR</div>
     <div id="bigWinAmt">Rp 0</div>
     <div id="bigWinHint">KETUK UNTUK LANJUT</div>
   </div>
@@ -1069,13 +1085,15 @@ function drawQuad(cx,cy,w,h,opts){
   }
 }
 function drawGradientBg(){
-  /* latar merah papan: 2 quad gradasi via tint berbeda tidak cukup,
-     pakai tekstur glow besar + quad dasar */
-  drawQuad(GL.W/2,GL.H/2,GL.W,GL.H,{tint:[0.78,0.17,0.12]});
-  drawQuad(GL.W/2,GL.H*0.3,GL.W*1.15,GL.H*0.85,
-    {tex:"glow",add:true,alpha:.34,tint:[1,.55,.35]});
-  drawQuad(GL.W/2,0,GL.W,26,{tint:[0,0,0],alpha:.16});
-  drawQuad(GL.W/2,GL.H,GL.W,30,{tint:[0,0,0],alpha:.2});
+  /* Audit video 13:28: papan hijau felt, tile putih polos rapat.
+     Background luar (stage merah/cokelat) tetap punya kita. */
+  drawQuad(GL.W/2,GL.H/2,GL.W,GL.H,{tint:[0.05,0.62,0.18]});
+  drawQuad(GL.W/2,GL.H*0.32,GL.W*1.15,GL.H*0.85,
+    {tex:"glow",add:true,alpha:.30,tint:[.45,1,.45]});
+  for(let c=1;c<5;c++)
+    drawQuad(c*state.colW,GL.H/2,2,GL.H,{tint:[0,.32,.08],alpha:.55});
+  drawQuad(GL.W/2,0,GL.W,26,{tint:[0,0,0],alpha:.20});
+  drawQuad(GL.W/2,GL.H,GL.W,30,{tint:[0,0,0],alpha:.24});
 }
 function cellCenter(c,r){return{x:c*state.colW+state.colW/2,y:rowY(c,r)+state.tileH/2};}
 function drawSprite(sp,now){
@@ -1084,8 +1102,8 @@ function drawSprite(sp,now){
   const special=sp.sym==="scatter"||sp.sym==="wild";
   if(GL.dim&&!sp.win&&sp.sym!=="scatter")alpha*=.42;
   if(sp.sym==="scatter"){
-    const pulse=1+Math.sin(now/170+sp.c)*0.055;
-    drawQuad(cx,cy,w*1.9*pulse,h*1.7*pulse,{tex:"glow",add:true,alpha:.75*alpha});
+    const pulse=1+Math.sin(now/150+sp.c)*0.07;
+    drawQuad(cx,cy,w*2.15*pulse,h*1.9*pulse,{tex:"glow",add:true,alpha:.9*alpha,tint:[1,.62,.18]});
     if(sp.ringP!=null&&sp.ringP<1)
       drawQuad(cx,cy,w*(0.8+sp.ringP*0.9),w*(0.8+sp.ringP*0.9),
         {tex:"ring",add:true,alpha:(1-sp.ringP)*alpha});
@@ -1098,7 +1116,7 @@ function drawSprite(sp,now){
   if(sp.gold&&!special){
     const pulse=.75+Math.sin(now/420+sp.c*1.3+sp.r)*.25;
     drawQuad(cx,cy,w*1.06,h*1.04,{tex:"glow",add:true,alpha:.5*pulse*alpha});
-    drawQuad(cx,cy,w-1,h-1,{tint:[1,.82,.18],alpha:.96*alpha,sx:sp.sx,rot:sp.rot});
+    drawQuad(cx,cy,w-2,h-2,{tint:[1,.85,.08],alpha:.98*alpha,sx:sp.sx,rot:sp.rot});
   }
   if(!special)drawQuad(cx,cy+2.5,w-3,h-3,{tint:[.25,.03,.02],alpha:.35*alpha,sx:sp.sx,rot:sp.rot});
   let iw=w-2,ih=h-2;
@@ -1782,7 +1800,8 @@ function waitFsConfirm(){
   });
 }
 async function bigWin(amount,title){
-  $("bigWinTitle").textContent=title||"BIG WIN!";
+  const tEl=$("bigWinTitle");tEl.textContent=title||"MENANG BESAR";
+  tEl.className=title&&title.indexOf("LUAR")>=0?"tierMega":title&&title.indexOf("BESAR")>=0?"tierBig":"";
   const amtEl=$("bigWinAmt");amtEl.textContent=fmtCenter(0);
   const stage=$("stage"),frag=document.createDocumentFragment(),coins=[];
   for(let i=0;i<22;i++){
@@ -1798,7 +1817,8 @@ async function bigWin(amount,title){
   stage.appendChild(frag);
   setTimeout(()=>coins.forEach(c=>c.remove()),3600);
   sndFanfare();logAudio("bigwin");
-  [0,.18,.36,.55,.78,1.05].forEach(d=>setTimeout(sndCoin,d*1000));
+  [0,.14,.28,.42,.58,.74,.92,1.12,1.34,1.58].forEach(d=>setTimeout(sndCoin,d*1000));
+  logAudio("bigwin:coin-shower");
   const p=waitOverlay("bigWin",3400);
   counterTo(amtEl,0,amount,1650,true);
   await p;
@@ -1862,7 +1882,7 @@ async function spinOnce(isFS){
     }
   }
   if(!state.fs.active&&totalWin>=bet()*20&&state.sessionWin<SCRIPT_TOTAL){
-    await bigWin(totalWin,totalWin>=bet()*50?"SUPER MEGA WIN!":totalWin>=bet()*35?"MEGA WIN!":"BIG WIN!");
+    await bigWin(totalWin,totalWin>=bet()*50?"MENANG LUAR BIASA":totalWin>=bet()*35?"MENANG LUAR BIASA":"MENANG BESAR");
   }
   return totalWin;
 }
@@ -1880,7 +1900,7 @@ async function runFreeSpins(){
   setMusicMode("bg");
   if(fsWin>0){
     setBanner(`KEMENANGAN TOTAL <span class="amt">${fmtCenter(fsWin)}</span>`,true);
-    if(fsWin>=bet()*20&&state.sessionWin<SCRIPT_TOTAL)await bigWin(fsWin,fsWin>=bet()*50?"SUPER MEGA WIN!":fsWin>=bet()*35?"MEGA WIN!":"BIG WIN!");
+    if(fsWin>=bet()*20&&state.sessionWin<SCRIPT_TOTAL)await bigWin(fsWin,fsWin>=bet()*50?"MENANG LUAR BIASA":fsWin>=bet()*35?"MENANG LUAR BIASA":"MENANG BESAR");
   }
 }
 
@@ -1941,6 +1961,7 @@ function syncSpinBtn(){
       {duration:Math.max(140,(1-t/850)*460),easing:"cubic-bezier(.2,.8,.3,1)"});
   }
   spinBtn.classList.toggle("spinning",state.spinning);
+  spinBtn.classList.toggle("countMode",!!(state.fs.active||state.auto));
 }
 function syncButtons(){
   $("turboBtn").classList.toggle("on",state.turbo);
