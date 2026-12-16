@@ -111,10 +111,25 @@
     box-shadow:0 0 13px 2px rgba(255,180,0,.75),inset 0 0 10px rgba(255,90,0,.45);
     animation:scatterRing .8s ease-out both;
   }
-  .tile.scatterGlow img{animation:scatterPulse .62s ease-in-out infinite alternate;will-change:transform}
-  @keyframes scatterPop{0%{transform:scale(.82)}38%{transform:scale(1.22) rotate(-3deg)}62%{transform:scale(1.1) rotate(2deg)}100%{transform:scale(1.06)}}
-  @keyframes scatterPulse{from{transform:scale(1.06) rotate(-1deg)}to{transform:scale(1.15) rotate(1deg)}}
-  @keyframes scatterRing{0%{transform:scale(.72);opacity:1}100%{transform:scale(1.28);opacity:0}}
+  .tile.scatterGlow img{animation:scatterPulse .58s ease-in-out infinite alternate;will-change:transform,filter}
+  .tile.scatterLand::before,.tile.scatterGlow::before{
+    content:"";position:absolute;inset:-9px;border-radius:50%;pointer-events:none;z-index:1;
+    background:radial-gradient(circle,rgba(255,225,120,.95) 0,rgba(255,180,0,.55) 42%,rgba(255,110,0,.22) 62%,transparent 74%);
+    animation:scatterHalo .58s ease-in-out infinite alternate;will-change:transform,opacity;
+  }
+  .tile.scatterLand img{position:relative;z-index:2}
+  @keyframes scatterHalo{from{transform:scale(.88);opacity:.55}to{transform:scale(1.12);opacity:1}}
+  @keyframes scatterPop{0%{transform:scale(.8);filter:brightness(1.7) saturate(1.3)}38%{transform:scale(1.26) rotate(-3deg);filter:brightness(1.45) saturate(1.25)}62%{transform:scale(1.12) rotate(2deg);filter:brightness(1.2)}100%{transform:scale(1.07);filter:brightness(1.08)}}
+  @keyframes scatterPulse{from{transform:scale(1.06) rotate(-1deg);filter:brightness(1.05)}to{transform:scale(1.17) rotate(1deg);filter:brightness(1.32) saturate(1.2)}}
+  @keyframes scatterRing{0%{transform:scale(.7);opacity:1}100%{transform:scale(1.34);opacity:0}}
+  /* Ubin emas + WILD: glow emas berdenyut pelan */
+  .tile.gold img{animation:goldGlow 1.15s ease-in-out infinite alternate}
+  @keyframes goldGlow{from{box-shadow:0 0 0 2px #ffd83d,0 0 7px 1px rgba(255,190,0,.6),0 1px 3px rgba(0,0,0,.35)}to{box-shadow:0 0 0 2.5px #ffe97a,0 0 15px 3px rgba(255,205,40,.95),0 1px 3px rgba(0,0,0,.35)}}
+  .tile.special[data-sym="wild"] img{animation:wildGlow 1s ease-in-out infinite alternate}
+  @keyframes wildGlow{from{filter:brightness(1.02)}to{filter:brightness(1.22) saturate(1.15)}}
+  /* Multiplier aktif berdenyut cahaya */
+  .mult.on{animation:multPulse .7s ease-in-out infinite alternate}
+  @keyframes multPulse{from{filter:drop-shadow(0 2px 0 #6e2c00) drop-shadow(0 0 5px rgba(255,210,0,.65))}to{filter:drop-shadow(0 2px 0 #6e2c00) drop-shadow(0 0 13px rgba(255,220,60,1))}}
   /* Naga emas-merah gambar sendiri terbang melintasi papan saat free spin */
   #dragonLayer{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:12;display:none}
   #dragonLayer.show{display:block}
@@ -126,6 +141,31 @@
   .tile.winFlip{animation:winFlip .42s cubic-bezier(.35,.05,.25,1) both;transform-origin:50% 50%;transform-style:preserve-3d;will-change:transform}
   .tile.flipReturn{animation:flipReturn .26s cubic-bezier(.35,.05,.25,1) both;transform-origin:50% 50%;transform-style:preserve-3d;will-change:transform}
   .tile.winFlip.goldFlip{animation-name:goldFlip}
+  /* Efek cahaya kartu menang membalik: kilatan emas menyapu permukaan,
+     glow tepi berdenyut, halo cahaya mengembang. Papan lain TIDAK meredup. */
+  .tile .flipLight{position:absolute;inset:0;border-radius:11px;overflow:hidden;pointer-events:none;z-index:3}
+  .tile .flipLight::before{content:"";position:absolute;top:-25%;bottom:-25%;left:-70%;width:58%;
+    background:linear-gradient(100deg,transparent,rgba(255,246,190,.28) 22%,rgba(255,255,235,.96) 50%,rgba(255,205,60,.55) 72%,transparent);
+    transform:skewX(-18deg);animation:flipSweep var(--flipMs,.4s) cubic-bezier(.3,.6,.3,1) both;will-change:transform,opacity}
+  .tile .flipLight::after{content:"";position:absolute;inset:0;border-radius:11px;
+    background:radial-gradient(90% 80% at 50% 45%,rgba(255,240,170,.9),rgba(255,190,40,.35) 55%,transparent 78%);
+    opacity:0;animation:flipFlash var(--flipMs,.4s) ease-in-out both}
+  @keyframes flipSweep{0%{transform:translateX(0) skewX(-18deg);opacity:0}16%{opacity:1}52%{opacity:1}100%{transform:translateX(340%) skewX(-18deg);opacity:0}}
+  @keyframes flipFlash{0%{opacity:0}38%{opacity:.25}50%{opacity:.95}66%{opacity:.35}100%{opacity:0}}
+  .tile .flipHalo{position:absolute;inset:-7px;border-radius:15px;pointer-events:none;z-index:2;
+    border:3px solid rgba(255,226,61,.95);
+    box-shadow:0 0 16px 4px rgba(255,205,60,.9),0 0 34px 8px rgba(255,160,0,.45),inset 0 0 14px rgba(255,220,90,.65);
+    opacity:0;animation:flipHalo var(--flipMs,.4s) ease-out both;will-change:transform,opacity}
+  @keyframes flipHalo{0%{transform:scale(.9);opacity:0}30%{opacity:1}55%{transform:scale(1.07);opacity:1}100%{transform:scale(1.16);opacity:0}}
+  .tile.winFlip.goldFlip .flipHalo{inset:-11px;border-width:4px;
+    box-shadow:0 0 22px 7px rgba(255,215,60,1),0 0 52px 14px rgba(255,150,0,.6),inset 0 0 20px rgba(255,235,150,.85)}
+  .tile.winFlip.goldFlip .flipLight::after{background:radial-gradient(95% 85% at 50% 45%,rgba(255,252,220,1),rgba(255,200,40,.55) 55%,transparent 80%)}
+  .spark.star{width:11px;height:11px;border-radius:0;z-index:7;
+    background:linear-gradient(180deg,#fffbe0,#ffd83d);box-shadow:0 0 9px 2px rgba(255,205,60,.95);
+    clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
+  @media (prefers-reduced-motion:reduce){
+    .tile .flipLight::before,.tile .flipLight::after,.tile .flipHalo{animation-duration:.01s}
+  }
   @keyframes goldFlip{0%{transform:translateY(var(--wy,0px)) rotateY(0deg) scale(1)}50%{transform:translateY(var(--wy,0px)) rotateY(88deg) scale(1.09)}100%{transform:translateY(var(--wy,0px)) rotateY(0deg) scale(1.03)}}
   @keyframes winFlip{0%{transform:translateY(var(--wy,0px)) rotateY(0deg) scale(1)}48%{transform:translateY(var(--wy,0px)) rotateY(88deg) scale(1.09)}52%{transform:translateY(var(--wy,0px)) rotateY(92deg) scale(1.09)}100%{transform:translateY(var(--wy,0px)) rotateY(180deg) scale(1.03)}}
   @keyframes flipReturn{0%{transform:translateY(var(--wy,0px)) rotateY(180deg) scale(1.03)}50%{transform:translateY(var(--wy,0px)) rotateY(90deg) scale(1.08)}100%{transform:translateY(var(--wy,0px)) rotateY(0deg) scale(1)}}
@@ -344,7 +384,7 @@
     </div>
   </div>
   <div id="bottomBar">
-    <div id="simLbl">v4.6</div>
+    <div id="simLbl">v4.7</div>
   </div>
   <div class="overlay" id="modalOverlay"><div class="card" id="modalCard"></div></div>
   <div class="overlay" id="fsIntro">
@@ -518,7 +558,15 @@ const sndStop=()=>{noiseHit(0.07,2600,0.16);beep(1450,0.07,"sine",0.05);beep(290
 const sndClack=()=>{noiseHit(0.06,2100,0.14);noiseHit(0.05,3400,0.09,0.045);beep(1150,0.05,"sine",0.04);};
 const sndLand=()=>{noiseHit(0.06,1800,0.11);beep(980,0.05,"sine",0.035);};
 const sndGong=()=>{[392,587,784,1175].forEach((f,i)=>beep(f,0.55-i*0.08,"sine",0.055-i*0.009,i*0.02));noiseHit(0.18,900,0.05);};
-const sndWin=()=>{[784,988,1175,1568].forEach((f,i)=>beep(f,0.16,"sine",0.05,i*0.07));};
+const sndWin=(level)=>{
+  logAudio("win"+Math.min(level||0,3));
+  const base=[784,988,1175,1568],lift=Math.pow(2,Math.min(level||0,3)*2/12);
+  base.forEach((f,i)=>beep(f*lift,0.18,"sine",0.055,i*0.065));
+  bell(2093*lift,0.26,0.045,0.7);
+  noiseHit(0.08,4200,0.05,0.02);
+};
+const sndCounterTick=()=>{beep(2637,0.035,"sine",0.018);noiseHit(0.025,5200,0.02);};
+const sndCoin=()=>{beep(2637,0.09,"square",0.022);beep(3520,0.14,"square",0.02,0.05);};
 const sndScatter=()=>{sndGong();beep(1568,0.22,"sine",0.06,0.12);beep(2093,0.28,"sine",0.05,0.24);};
 /* Scatter 1, 2, 3 efek suaranya beda, tanpa suara pemandu/TTS.
    state.audioLog mencatat handler yang terpanggil untuk verifikasi tes. */
@@ -780,10 +828,10 @@ function refreshMoney(){$("creditVal").textContent=fmtShort(state.credit);$("bet
 function setBanner(html,pop){
   bannerEl.innerHTML=html;
   if(pop)bannerEl.animate([
-    {transform:"scale(1)",opacity:.92},
-    {transform:"scale(1.028)",opacity:1,offset:.42},
-    {transform:"scale(1)",opacity:1}
-  ],{duration:280,easing:"cubic-bezier(.2,1.35,.35,1)"});
+    {transform:"scale(1)",opacity:.92,filter:"brightness(1)"},
+    {transform:"scale(1.032)",opacity:1,filter:"brightness(1.45)",offset:.42},
+    {transform:"scale(1)",opacity:1,filter:"brightness(1)"}
+  ],{duration:300,easing:"cubic-bezier(.2,1.35,.35,1)"});
 }
 const multEls=[...document.querySelectorAll(".mult")];
 let multKey="";
@@ -801,13 +849,14 @@ function setMult(level,isFS){
     {transform:"scale(1.34)"},{transform:"scale(1.15)"}
   ],{duration:240,easing:"cubic-bezier(.2,1.5,.35,1)"});
 }
-function counterTo(el,from,to,dur){
+function counterTo(el,from,to,dur,tick){
   return new Promise(res=>{
-    const t0=performance.now();let last=null;
+    const t0=performance.now();let last=null,lastTick=0;
     (function frame(t){
       const p=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-p,4);
       const value=Math.round(from+(to-from)*e);
-      if(value!==last){last=value;el.textContent=fmtShort(value);}
+      if(value!==last){last=value;el.textContent=fmtShort(value);
+        if(tick&&t-lastTick>85){lastTick=t;sndCounterTick();}}
       if(p<1)requestAnimationFrame(frame);else res();
     })(t0);
   });
@@ -870,7 +919,7 @@ async function animateReels(board){
     return anim.finished.then(()=>{
       sndStop();
       strip.querySelectorAll('.tile[data-final="1"]').forEach(t=>{
-        if(t.dataset.sym==="scatter")t.classList.add("scatterLand","scatterGlow");
+        if(t.dataset.sym==="scatter"){t.classList.add("scatterLand","scatterGlow");sparksAt(t,10,true);}
       });
       landedScatters[c]=colCells.filter(x=>x.sym==="scatter").length;
       if(landedScatters[c])col.classList.add("locked");
@@ -914,19 +963,26 @@ function evaluate(board,mult){
   }
   return wins;
 }
-function sparksAt(el){
+function sparksAt(el,count,star){
   const br=boardEl.getBoundingClientRect(),r=el.getBoundingClientRect();
-  for(let i=0;i<4;i++){
-    const s=document.createElement("div");s.className="spark";
+  for(let i=0;i<(count||4);i++){
+    const s=document.createElement("div");s.className="spark"+(star?" star":"");
     s.style.left=(r.left-br.left+r.width/2)+"px";
     s.style.top=(r.top-br.top+r.height/2)+"px";
     boardEl.appendChild(s);
     const ang=Math.random()*Math.PI*2,d=26+Math.random()*36;
     s.animate([
-      {transform:"translate3d(0,0,0) scale(1)",opacity:1},
-      {transform:`translate3d(${Math.cos(ang)*d}px,${Math.sin(ang)*d-10}px,0) scale(.3)`,opacity:0}
+      {transform:"translate3d(0,0,0) rotate(0deg) scale(1)",opacity:1},
+      {transform:`translate3d(${Math.cos(ang)*d}px,${Math.sin(ang)*d-10}px,0) rotate(160deg) scale(.3)`,opacity:0}
     ],{duration:440,easing:"cubic-bezier(.2,.75,.3,1)"}).finished.then(()=>s.remove()).catch(()=>s.remove());
   }
+}
+function addFlipLight(el,flipMs){
+  el.querySelectorAll(".flipLight,.flipHalo").forEach(n=>n.remove());
+  el.style.setProperty("--flipMs",flipMs+"ms");
+  const halo=document.createElement("span");halo.className="flipHalo";
+  const light=document.createElement("span");light.className="flipLight";
+  el.appendChild(halo);el.appendChild(light);
 }
 async function cascade(board,wins){
   const winKeys=new Set(),goldToWild=[];
@@ -935,17 +991,27 @@ async function cascade(board,wins){
     if(cell.gold&&cell.sym!=="wild")goldToWild.push({c,r,cell});
   }));
   const goldSet=new Set(goldToWild.map(x=>x.c+","+x.r));
-  boardEl.classList.add("dim");
+  /* Papan lain tidak meredup: hanya kartu menang yang bercahaya. */
+  boardEl.classList.remove("dim");
   sndClack();
   const flipMs=state.turbo?270:400;
   const returnMs=state.turbo?170:240;
   wins.forEach(w=>w.cells.forEach(({c,r,cell})=>{
     if(!cell.el)return;
+    const gold=goldSet.has(c+","+r);
     cell.el.style.setProperty("--wy",rowY(c,r)+"px");
     cell.el.classList.add("winCell","winFlip");
-    if(goldSet.has(c+","+r))cell.el.classList.add("goldFlip");
+    if(gold)cell.el.classList.add("goldFlip");
     cell.el.style.animationDuration=flipMs+"ms";
+    addFlipLight(cell.el,flipMs);
+    sparksAt(cell.el,gold?9:5,true);
   }));
+  /* Ledakan percikan bintang tepat saat kartu edge-on di tengah flip. */
+  setTimeout(()=>{
+    wins.forEach(w=>w.cells.forEach(({c,r,cell})=>{
+      if(cell.el)sparksAt(cell.el,goldSet.has(c+","+r)?10:6,true);
+    }));
+  },Math.round(flipMs/2));
   /* Ubin emas diganti WILD tepat saat kartu edge-on di tengah flip,
      lalu sisi belakangnya terbuka sebagai WILD yang terbaca normal. */
   setTimeout(()=>{
@@ -955,6 +1021,7 @@ async function cascade(board,wins){
       cell.el.classList.remove("gold");
       cell.el.classList.add("special");
       cell.el.innerHTML=tileHTML(cell);cell.el.dataset.sym="wild";
+      addFlipLight(cell.el,Math.round(flipMs/2));
     });
   },Math.round(flipMs/2));
   await sleep(flipMs+16);
@@ -1033,6 +1100,7 @@ async function cascade(board,wins){
   setTimeout(sndLand,state.turbo?190:320);
   await Promise.all(fallJobs);
   document.querySelectorAll(".tile.settled").forEach(el=>{
+    el.querySelectorAll(".flipLight,.flipHalo").forEach(n=>n.remove());
     el.style.animationDuration="";
     el.classList.remove("winCell","winFlip","goldFlip","flipReturn","falling");
   });
@@ -1120,9 +1188,10 @@ async function bigWin(amount,title){
   }
   stage.appendChild(frag);
   setTimeout(()=>coins.forEach(c=>c.remove()),3600);
-  sndFanfare();
+  sndFanfare();logAudio("bigwin");
+  [0,.18,.36,.55,.78,1.05].forEach(d=>setTimeout(sndCoin,d*1000));
   const p=waitOverlay("bigWin",3400);
-  counterTo(amtEl,0,amount,1650);
+  counterTo(amtEl,0,amount,1650,true);
   await p;
 }
 
@@ -1145,8 +1214,8 @@ async function spinOnce(isFS){
     const winAmt=wins.reduce((a,w)=>a+w.amount,0);
     const prev=totalWin;totalWin+=winAmt;
     setBanner(`MENANG <span class="amt" id="winAmt">${fmtShort(prev)}</span>`,true);
-    sndWin();
-    counterTo($("winAmt"),prev,totalWin,state.turbo?260:520);
+    sndWin(level);
+    counterTo($("winAmt"),prev,totalWin,state.turbo?260:520,true);
     await cascade(board,wins);
     level++;
     if(level>12)break;
