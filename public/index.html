@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
+  <title>MAHJONG SIM — 1024 CARA (Virtual)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,700;1,700&family=Fredoka:wght@700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <main class="phone-frame">
+    <div class="screen" id="screen">
+      <header class="top-header">
+        <div class="ways-label">1024 CARA</div>
+        <div class="mult-strip" id="multBar">
+          <div class="mult-node active" data-m="1">x1</div>
+          <div class="mult-node" data-m="2">x2</div>
+          <div class="mult-node" data-m="3">x3</div>
+          <div class="mult-node" data-m="5">x5</div>
+        </div>
+        <div class="header-tools">
+          <span class="badge-virtual">VIRTUAL</span>
+          <button id="soundBtn" class="icon-btn" type="button" aria-label="Sound">🔊</button>
+        </div>
+      </header>
+
+      <section class="board-frame">
+        <div class="board-grid" id="grid"></div>
+        <div class="win-strip" id="winStrip">
+          <span id="winStripLabel">MENANG</span>
+          <strong id="winStripAmount" class="num-arcade">0</strong>
+        </div>
+      </section>
+
+      <div class="free-counter" id="freeCounter" hidden>
+        <span>SISA PUTARAN GRATIS:</span>
+        <strong id="freeLeft" class="num-arcade">0</strong>
+      </div>
+
+      <section class="hud-bar">
+        <button class="hud-pill hud-clickable" id="balanceBox" type="button" title="Klik untuk atur saldo virtual">
+          <span class="hud-sub">SALDO ✎</span>
+          <strong id="balance" class="num-arcade">100.000</strong>
+        </button>
+        <div class="hud-pill">
+          <span class="hud-sub">WIN</span>
+          <strong id="winTotal" class="num-arcade">0</strong>
+        </div>
+        <div class="hud-pill">
+          <span class="hud-sub">BET</span>
+          <strong id="betVal" class="num-arcade">100</strong>
+        </div>
+      </section>
+
+      <section class="control-dock">
+        <button id="turboBtn" class="dock-btn" type="button" title="Turbo">⚡</button>
+        <button id="resetBtn" class="dock-btn" type="button" title="Reset">↺</button>
+        <button id="spinBtn" class="spin-orb num-arcade" type="button">SPIN</button>
+        <button id="autoBtn" class="dock-btn" type="button" title="Auto">∞</button>
+        <button id="balQuickBtn" class="dock-btn" type="button" title="Atur Saldo">+</button>
+      </section>
+
+      <div class="coin-rain" id="coinRain" aria-hidden="true"></div>
+
+      <!-- Big Win / Super Win Celebration Overlay -->
+      <div class="celebration-overlay" id="celebrationOverlay" hidden>
+        <div class="celebration-card">
+          <div class="celeb-title" id="celebTitle">MENANG BESAR</div>
+          <div class="celeb-amount num-arcade" id="celebAmount">0</div>
+        </div>
+      </div>
+
+      <!-- Free Spins Intro Modal -->
+      <div class="modal-backdrop" id="freeSpinsModal" hidden>
+        <div class="modal-card fs-card">
+          <div class="fs-title">PUTARAN GRATIS YANG DIMENANGKAN</div>
+          <div class="fs-count num-arcade" id="fsCount">10</div>
+          <div class="fs-sub">SEMUA PENGALI DIGANDAKAN!</div>
+          <button id="startFreeSpinsBtn" class="btn-mulai" type="button">MULAI</button>
+        </div>
+      </div>
+
+      <!-- Balance Modal -->
+      <div class="modal-backdrop" id="balanceModal" hidden>
+        <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+          <div class="modal-header">
+            <h2 id="modalTitle">ATUR SALDO VIRTUAL</h2>
+            <button id="closeModalBtn" class="modal-close" type="button" aria-label="Tutup">✕</button>
+          </div>
+          <p class="modal-sub">Preset 100.000 – 100.000.000 (atau 12.000 untuk uji skrip 3x Scatter)</p>
+          <div class="preset-grid">
+            <button type="button" class="preset-btn num-arcade" data-amt="12000">12.000 (Skrip)</button>
+            <button type="button" class="preset-btn num-arcade" data-amt="100000">100.000</button>
+            <button type="button" class="preset-btn num-arcade" data-amt="500000">500.000</button>
+            <button type="button" class="preset-btn num-arcade" data-amt="1000000">1.000.000</button>
+            <button type="button" class="preset-btn num-arcade" data-amt="10000000">10.000.000</button>
+            <button type="button" class="preset-btn num-arcade" data-amt="100000000">100.000.000</button>
+          </div>
+          <label class="input-label" for="customBalanceInput">Atau input nominal manual:</label>
+          <input id="customBalanceInput" class="balance-input num-arcade" type="number" min="1000" max="100000000" step="1000" value="1000000" />
+          <div class="modal-actions">
+            <button type="button" class="btn-side" id="addBalanceBtn">+ Tambah</button>
+            <button type="button" class="btn-apply" id="setBalanceBtn">Terapkan</button>
+          </div>
+        </div>
+      </div>
+
+      <footer class="footer-note">
+        Simulasi hiburan uang virtual • Tanpa deposit / withdraw / uang nyata
+      </footer>
+    </div>
+  </main>
+  <script src="/game.js" defer></script>
+</body>
+</html>
