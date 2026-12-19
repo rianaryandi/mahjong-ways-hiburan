@@ -152,6 +152,12 @@ function renderBoard(dropSet = new Set()) {
       const img = document.createElement("img");
       img.src = `/assets/tiles/${slug}.png`;
       img.alt = slug;
+      img.onerror = () => {
+        img.onerror = null;
+        img.src = "data:image/svg+xml," + encodeURIComponent(
+          `<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128"><rect width="128" height="128" rx="16" fill="#fef3c7"/><text x="64" y="72" font-size="18" text-anchor="middle" fill="#7c2d12" font-family="sans-serif">${slug}</text></svg>`
+        );
+      };
       el.appendChild(img);
       gridEl.appendChild(el);
     }
