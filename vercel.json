@@ -1,5 +1,6 @@
 {
   "version": 2,
+  "outputDirectory": "public",
   "cleanUrls": true,
   "headers": [
     {
@@ -15,6 +16,5 @@
         }
       ]
     }
-  ],
-  "outputDirectory": "public"
+  ]
 }
